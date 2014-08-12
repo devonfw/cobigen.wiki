@@ -1,1 +1,1 @@
-Welcome to the tools-cobigen wiki!
+## CobiGen - Code-based incremental Generator
