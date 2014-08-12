@@ -1,5 +1,8 @@
+As a generic generation tool, CobiGen has been established as the basis for a new Shared Service. 
 
-Als universelles Werkzeug existiert für den CobiGen ein Shared Service, welcher **die Entwicklung eines projektspezifischen Generators zum Festpreis** anbietet.
+**The service offer:
+development of a project-specific generator at a fixed price**
+
 Der Shared Service übernimmt die Erstellung der benötigten Templates im Projekt und die Konfiguration des CobiGen an die projektspezifischen Anforderungen.
 
 **Vorraussetzung** für die Nutzung des Shared Service ist
