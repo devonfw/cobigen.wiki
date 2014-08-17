@@ -1,5 +1,6 @@
 === link:Home[Overview]
 * link:License-Agreement[License Agreement]
+* link:Shared-Service[Shared Service]
 
 === Eclipse Plug-in
 * link:Installation-&-Usage[Installation & Usage]
