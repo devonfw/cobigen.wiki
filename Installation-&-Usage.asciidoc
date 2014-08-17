@@ -1,6 +1,8 @@
+:toc:
+toc::[]
+
 == Eclipse Plug-In Installation
 
-[horizontal]
 . Download the latest release from https://github.com/oasp/tools-cobigen/releases +
 Once installed, a new menu entry named "CobiGen" will show up in the _Package Explorer's_ context menu. In the sub menu. In the sub menu there will the _Generate..._ command, which will start the generation wizard of CobiGen. For now, this may be greyed out.
 
