@@ -1,4 +1,4 @@
-## Eclipse Plug-In Installation
+== Eclipse Plug-In Installation
 
 1. Download the latest release from https://github.com/oasp/tools-cobigen/releases
 
@@ -8,7 +8,7 @@ Once installed, a new menu entry named "CobiGen" will show up in the _Package Ex
 
 Dependent on your context configuration menu entry _Generate..._ may be greyed out or not. See TODO for more information about the context configuration or TODO for troubleshooting.
 
-## Usage
+== Usage
 
 Selecting the menu entry _Generate..._ the generation wizard will be opened:
 
