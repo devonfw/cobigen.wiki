@@ -8,4 +8,4 @@
 === Template Development
 
 === CobiGen Development
-* link:doc-conventions[Documentation]
+* link:Conventions-&-Hints-for-Wiki-Documentation[Documentation]
