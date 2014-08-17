@@ -37,5 +37,14 @@ Using the _Finish_ button, the generation will be performed. Finally, CobiGen ru
 
 === Batch mode
 
+Are there multiple input elements selected, e.g., Java files, CobiGen will be started in batch mode. For the generation wizard dialog this means, that the generation preview will be contrained to the first selected input element. It does _not_ preview the generation for each element of the selection or of a complex input. The selection of the files to be generated will be generated for each input element analogously afterwards.
 
+image:images/generate_wizard_page1_batch.png[]
+
+Thus the color encoding differs also a little bit:
+* *yellow:* files, which are configured to be merged.
+* *red:* files, which are not configured with any merge strategy and thus will be created if the file does not exist or overwritten if the file already exists
+* no color:* files, which will be ignored during generation
+
+Initially all possible files to be generated will be selected.
 
