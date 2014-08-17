@@ -7,3 +7,5 @@
 
 === Template Development
 
+=== CobiGen Development
+* link:doc-conventions[Documentation]
