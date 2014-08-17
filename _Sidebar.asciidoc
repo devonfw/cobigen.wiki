@@ -1,7 +1,8 @@
 === link:Home[Overview]
+* link:License-Agreement[License Agreement]
 
 === Eclipse Plug-in
-* link:Installation-&-Usage[Usage]
+* link:Installation-&-Usage[Installation & Usage]
 
 === Template Development
 
