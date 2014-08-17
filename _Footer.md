@@ -1,0 +1,1 @@
+The documentation of GobiGen is subject to the terms and conditions of the Capgemini CobiGen License Agreement.
