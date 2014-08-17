@@ -22,3 +22,8 @@ On the right side of the wizard all files, which might be effected by the genera
 * **red:** files, which are currently existent in the file system. These files will be overwritten if manually selected.
 * **no color:** files, which are currently existent in the file system. Additionally files, which were unselected and thus will be ignored during generation.
 
+Selecting an increment on the left side will initialize the selection of all shown files to be generated on the right side, whereas green and yellow categorized files will be selected intially. A manual modification of the pre-selection can be performed by switching to the customization tree using the _Customize_ button on the right lower corner.
+
+Unsing the _Finish_ button, the generation will be performed.
+
+
