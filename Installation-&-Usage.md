@@ -12,7 +12,7 @@ Dependent on your context configuration menu entry _Generate..._ may be greyed o
 
 Selecting the menu entry _Generate..._ the generation wizard will be opened:
 
-TODO generation wizard picture
+![CobiGen Generation Wizard (Page 1)](https://github.com/oasp/tools-cobigen/blob/master/cobigen-wiki/images/generate_wizard_page1.png)
 
 The left side of the wizard shows all available increments, which can be selected to be generated. Increments are a container like concept encompassing multiple files to be generated, which should result in a semantically closed generation output.
 On the right side of the wizard all files, which might be effected by the generation. Dependent on the increment selection on the left side, potenially effected files will be shown on the right side. The type of modification of each file will be encoded into following color scheme if the files are selected for generation:
