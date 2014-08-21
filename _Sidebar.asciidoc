@@ -9,3 +9,4 @@
 
 === CobiGen Development
 * link:Conventions-&-Hints-for-Wiki-Documentation[Documentation]
+* link:IDE-Setup[IDE-Setup]
