@@ -1,3 +1,13 @@
+=== Licensing
+
+==== Capgemini internal usage
+CobiGen is freely usable for all employees of the Capgemini Deutschland GmbH. This includes working students, who have concluded a contract with the Capgemini Deutschland GmbH.
+
+==== Distribution to third parties
+Distributing CobiGen to third parties, also includes employees of different companies of the Capgemini group, could only be done by concluding a software license contract for CobiGen with the third party. The software license contract can be found (TODO: just write Malte Brunnlieb, if this TODO is not fixed yet).
+
+=== License Agreement
+
 The usage of this software is subject to the terms and conditions of the Capgemini CobiGen License Agreement. To the extent that CobiGen contains software licensed under open source licenses, the respective license terms apply. The rights for using the open source software are granted directly by the respective owner of those rights as set forth in the corresponding open source license terms. To the extent CobiGen contains Capgemini proprietary code, non-transferrable use rights are granted by Capgemini as set forth in the CobiGen License Agreement.
 
 *Please contact me (Malte Brunnlieb) for retrieving the Licence Agreement, if needed.*
