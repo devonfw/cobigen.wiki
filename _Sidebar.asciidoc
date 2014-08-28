@@ -3,7 +3,7 @@
 * link:Shared-Service[Shared Service]
 
 === Eclipse Plug-in
-* link:Installation-&-Usage[Installation & Usage]
+* link:Installation-and-Usage[Installation and Usage]
 
 === Template Development
 
