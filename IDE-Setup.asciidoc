@@ -34,3 +34,5 @@ You should have a structure like this
 . Run the newly created script +eclipse-master.bat+
 . In Eclipse select +File > Import... > Import existing Maven Projects+ and then choose the cloned projects of cobigen from your workspace. *Do not* import the cobigen-eclipse* projects as maven projects. This is not possible due to the Manifest-first build approach of the eclipse plug-in. You might also not want to import all the parent pom projects as well...
 . Now select +File > Import... > Import existing Projects+ in category general and import the cobigen-eclipse* projects as normal eclipse projects. Their eclipse configuration is commited to git.
+
+. Finally as long as the Bug https://github.com/oasp/oasp4j-ide/issues/2[oasp/oasp4j-ide#2] has not been resolved and released, you should also install all Eclipse SDK bundles. For that just search in all provided updatesites in the _Install new Software..._ wizard.
