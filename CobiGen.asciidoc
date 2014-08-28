@@ -19,6 +19,6 @@ include::Shared-Service.asciidoc[]
 
 == Eclipse Plug-in
 :leveloffset: 2
-include::Installation-&-Usage.asciidoc[]
+include::Installation-and-Usage.asciidoc[]
 
 :leveloffset: 0

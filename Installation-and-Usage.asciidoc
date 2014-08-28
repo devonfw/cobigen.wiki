@@ -1,18 +1,16 @@
 :toc:
 toc::[]
 
-=== Eclipse Plug-In Installation
-
 ____
 *Remark:* CobiGen is preinstalled in the https://github.com/oasp/oasp4j-ide[oasp/oasp4j-ide].
 ____
 
-==== Preconditions
+=== Preconditions
 
 * Eclipse ab 3.8 / 4.2 (Juno)
 * Eclipse wird gestartet mit Java 7
 
-==== Installation
+=== Installation
 
 . Open the eclipse installation dialog +
 menu bar -> _Help_ -> _Install new Software..._
