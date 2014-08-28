@@ -9,16 +9,16 @@ This document contains the documentation of the CobiGen core module as well as a
 :toc:
 
 :leveloffset: 1
-include::License-Agreement[License Agreement]
+include::License-Agreement.asciidoc[]
 
 <<<<
 
-include::Shared-Service[Shared Service]
+include::Shared-Service.asciidoc[]
 
 :leveloffset: 0
 
 == Eclipse Plug-in
 :leveloffset: 2
-include::Installation-&-Usage[Installation & Usage]
+include::Installation-&-Usage.asciidoc[]
 
 :leveloffset: 0
