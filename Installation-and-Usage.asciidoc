@@ -1,18 +1,18 @@
 :toc:
 toc::[]
 
-== Eclipse Plug-In Installation
+=== Eclipse Plug-In Installation
 
 ____
 *Remark:* CobiGen is preinstalled in the https://github.com/oasp/oasp4j-ide[oasp/oasp4j-ide].
 ____
 
-=== Preconditions
+==== Preconditions
 
 * Eclipse ab 3.8 / 4.2 (Juno)
 * Eclipse wird gestartet mit Java 7
 
-=== Installation
+==== Installation
 
 . Open the eclipse installation dialog +
 menu bar -> _Help_ -> _Install new Software..._
@@ -24,11 +24,11 @@ Select _CobiGen Eclipse Plug-in_ -> _Next_ -> _Next_ -> accept the license -> _F
 . Checkout your project's templates folder or use the current templates released with CobiGen (https://github.com/oasp/tools-cobigen/tree/master/cobigen-templates) +
 Dependent on your context configuration menu entry _Generate..._ may be greyed out or not. See TODO for more information about the context configuration or TODO for troubleshooting.
 
-== Usage
+=== Usage
 
 CobiGen has two different generation modes depending on the input selected for generation. The first one is the _simple mode_, which will be started if the input contains only one input artifact, e.g. for Java an input artifact currently is a Java file. The second one is the _batch  mode_, which will be started if the input contains multiple input artifacts, e.g. for Java this means a list of files. In general this means also that the batch mode might be started when selecting complex models as inputs, which contain multiple input artifacts. The latter scenario has only been covered in the research group,yet.
 
-=== Simple Mode
+==== Simple Mode
 
 Selecting the menu entry _Generate..._ the generation wizard will be opened:
 
@@ -50,7 +50,7 @@ ____
 
 Using the _Finish_ button, the generation will be performed. Finally, CobiGen runs the eclipse internal _organize imports_ and _format source code_ for all generated sources and modified sources. Thus it is possible, that---especially _organize imports_ opens a dialog if some types could not be determined automatically. This dialog can be easily closed by pressing on _Continue_. If the generation is finished, the _Success!_ dialog will pop up.
 
-=== Batch mode
+==== Batch mode
 
 Are there multiple input elements selected, e.g., Java files, CobiGen will be started in batch mode. For the generation wizard dialog this means, that the generation preview will be contrained to the first selected input element. It does _not_ preview the generation for each element of the selection or of a complex input. The selection of the files to be generated will be generated for each input element analogously afterwards.
 
