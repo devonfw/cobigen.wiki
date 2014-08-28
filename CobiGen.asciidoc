@@ -10,6 +10,9 @@ This document contains the documentation of the CobiGen core module as well as a
 
 :leveloffset: 1
 include::License-Agreement[License Agreement]
+
+<<<<
+
 include::Shared-Service[Shared Service]
 
 :leveloffset: 0
