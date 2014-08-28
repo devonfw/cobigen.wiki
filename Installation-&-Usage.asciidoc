@@ -3,9 +3,24 @@ toc::[]
 
 == Eclipse Plug-In Installation
 
-. Download the latest release from https://github.com/oasp/tools-cobigen/releases +
-Once installed, a new menu entry named "CobiGen" will show up in the _Package Explorer's_ context menu. In the sub menu. In the sub menu there will the _Generate..._ command, which will start the generation wizard of CobiGen. For now, this may be greyed out.
+____
+*Remark:* CobiGen is preinstalled in the https://github.com/oasp/oasp4j-ide[oasp/oasp4j-ide].
+____
 
+=== Preconditions
+
+* Eclipse ab 3.8 / 4.2 (Juno)
+* Eclipse wird gestartet mit Java 7
+
+=== Installation
+
+. Open the eclipse installation dialog +
+menu bar -> _Help_ -> _Install new Software..._
+. Open CobiGen's updatesite as archive +
+_Add..._ -> _Archive..._ -> Set _location_ to "jar:file:////de-file10/ClientPE/CobiGenerator/Releases/stable/cobigen-eclipse.zip!/" -> Choose an appropriate name -> _OK_
+. Follow the installation wizard +
+Select _CobiGen Eclipse Plug-in_ -> _Next_ -> _Next_ -> accept the license -> _Finish_ -> _OK_ -> _Yes_
+. Once installed, a new menu entry named "CobiGen" will show up in the _Package Explorer's_ context menu. In the sub menu. In the sub menu there will the _Generate..._ command, which will start the generation wizard of CobiGen. For now, this may be greyed out.
 . Checkout your project's templates folder or use the current templates released with CobiGen (https://github.com/oasp/tools-cobigen/tree/master/cobigen-templates) +
 Dependent on your context configuration menu entry _Generate..._ may be greyed out or not. See TODO for more information about the context configuration or TODO for troubleshooting.
 
