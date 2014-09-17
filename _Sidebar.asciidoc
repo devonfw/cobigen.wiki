@@ -9,4 +9,6 @@
 
 === CobiGen Development
 * link:Conventions-&-Hints-for-Wiki-Documentation[Documentation]
+* link:License-tracking-of-dependencies[License tracking of dependencies]
 * link:IDE-Setup[IDE-Setup]
+
