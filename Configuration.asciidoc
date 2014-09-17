@@ -1,0 +1,53 @@
+= Configuration
+
+CobiGen will be configured using a configuration folder containing 
+
+* one context configuration
+* x template folder
+* one templates configuration per template folder
+* y templates in each template folder
+
+Thus the folder structure might look like this:
+
+```
+CobiGen_templates
+ |- templateFolder1
+    |- templates.xml
+ |- templateFolder2
+    |- templates.xml
+ |- context.xml
+```
+
+== Context configuration (+context.xml+)
+
+The context configuration always has the following root structure:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<contextConfiguration xmlns="http://capgemini.com" 
+                      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+                      version="1.0">	
+    <triggers>
+        ...
+    </triggers>
+</contextConfiguration>
+```
+
+The context configuration has a version attribute, which should match the XSD version the context configuration is an instance of. It should not state the version of the currently release version of CobiGen.
+Currently there is only one version v1.0. For further version there will be a changelog here later on.
+
+As children of the +<triggers>+-node you can define different triggers. By defining a +<trigger>+ you declare a mapping between special inputs and a +templateFolder+, which contains all templates which are worth to be generated with the given input.
+
+```xml
+<trigger id="persistenceEntity" type="java" templateFolder="persistenceEntity_templates" >
+    <matcher type="fqn" value="((.+\.)?([^\.]+))\.([^\.]+)\.persistence\.api\.([^\.]+)">
+        <variableAssignment type="regex" key="rootPackage" value="1" />
+        <variableAssignment type="regex" key="domain" value="3" />
+	<variableAssignment type="regex" key="component" value="4" />
+	<variableAssignment type="regex" key="pojoName" value="5" />
+    </matcher>
+</trigger>
+```
+
+
+== Templates configuration (+templates.xml+)
