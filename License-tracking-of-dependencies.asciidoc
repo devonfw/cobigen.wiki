@@ -1,9 +1,9 @@
 :toc:
 toc::[]
 
-= License tracking of dependencies
+= License Tracking of Dependencies
 
-== current releases
+== Current Releases
 
 === CobiGen v1.0.0 (cobigen-core)
 
