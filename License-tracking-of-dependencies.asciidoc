@@ -72,7 +72,7 @@ toc::[]
 | cobigen-textmerger | v1.0.0 | |
 |=============================================
 
-== changelog
+== Changelog
 === CobiGen v1.1.0 (cobigen-core)
 
 [options="header"]
