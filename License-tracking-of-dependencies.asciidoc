@@ -3,11 +3,6 @@ toc::[]
 
 = License tracking of dependencies
 
-.*to be discussed:*
-
-* test dependencies
-* transitive dependencies
-
 == current releases
 
 === CobiGen v1.0.0 (cobigen-core)
