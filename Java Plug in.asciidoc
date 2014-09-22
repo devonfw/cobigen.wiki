@@ -3,10 +3,10 @@
 :toc:
 toc::[]
 
-== API
+== Trigger
 The Java Plug-in currently provides the following extensions in the `context.xml`:
 
-* Trigger type: 'Java'
+* type 'Java'
 +
 .Example of a java trigger definition
 [source,xml]
@@ -16,7 +16,8 @@ The Java Plug-in currently provides the following extensions in the `context.xml
 +
 This trigger type enables java source files as inputs.
 
-* Matcher type: 'fqn' -> full qualified name matching
+== Matcher 
+* type 'fqn' -> full qualified name matching
 +
 .Example of a java trigger definition with a full qualified name matcher
 [source,xml]
@@ -28,7 +29,7 @@ This trigger type enables java source files as inputs.
 +
 This trigger will be enabled if the full qualified name (`fqn`) of the declaring input class matches the given regular expression (`value`). 
 
-* Matcher type: 'package' -> package name of the input
+* type 'package' -> package name of the input
 +
 .Example of a java trigger definition with a package name matcher
 [source,xml]
@@ -40,7 +41,7 @@ This trigger will be enabled if the full qualified name (`fqn`) of the declaring
 +
 This trigger will be enabled if the package name (`package`) of the declaring input class matches the given regular expression (`value`). 
 
-* Matcher type: 'expression'
+* type 'expression'
 +
 .Example of a java trigger definition with a package name matcher
 [source,xml]
@@ -52,9 +53,8 @@ This trigger will be enabled if the package name (`package`) of the declaring in
 +
 This trigger will be enabled if the expression evaluates to true. The only valid expression currently is `instanceof fqn`.
 
+== Variable assignments
 Furthermore, it provides the ability to extract information from each input for further processing in the templates. This can be done using two different mechanisms:
-
-* Variable assignments
 +
 [source,xml]
 <trigger id="rf_persistenceEntity" type="java" templateFolder="rf_persistenceEntity_templates">
