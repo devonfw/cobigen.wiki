@@ -1,0 +1,68 @@
+= CobiGen - Java Plug-in
+
+:toc:
+toc::[]
+
+== API
+The Java Plug-in currently provides the following extensions in the `context.xml`:
+
+* Trigger type: 'Java'
++
+.Example of a java trigger definition
+[source,xml]
+<trigger id="rf_persistenceEntity" type="java" templateFolder="rf_persistenceEntity_templates">
+    ...
+</trigger>
++
+This trigger type enables java source files as inputs.
+
+* Matcher type: 'fqn' -> full qualified name matching
++
+.Example of a java trigger definition with a full qualified name matcher
+[source,xml]
+<trigger id="rf_persistenceEntity" type="java" templateFolder="rf_persistenceEntity_templates">
+    <matcher type="fqn" value="(.+)\.persistence\.([^\.]+)\.entity\.([^\.]+)">
+        ...
+    </matcher>
+</trigger>
++
+This trigger will be enabled if the full qualified name (`fqn`) of the declaring input class matches the given regular expression (`value`). 
+
+* Matcher type: 'package' -> package name of the input
++
+.Example of a java trigger definition with a package name matcher
+[source,xml]
+<trigger id="rf_persistenceEntity" type="java" templateFolder="rf_persistenceEntity_templates">
+    <matcher type="package" value="(.+)\.persistence\.([^\.]+)\.entity">
+        ...
+    </matcher>
+</trigger>
++
+This trigger will be enabled if the package name (`package`) of the declaring input class matches the given regular expression (`value`). 
+
+* Matcher type: 'expression'
++
+.Example of a java trigger definition with a package name matcher
+[source,xml]
+<trigger id="rf_persistenceEntity" type="java" templateFolder="rf_persistenceEntity_templates">
+    <matcher type="package" value="instanceof java.lang.String">
+        ...
+    </matcher>
+</trigger>
++
+This trigger will be enabled if the expression evaluates to true. The only valid expression currently is `instanceof fqn`.
+
+Furthermore, it provides the ability to extract information from each input for further processing in the templates. This can be done using two different mechanisms:
+
+* Variable assignments
++
+[source,xml]
+<trigger id="rf_persistenceEntity" type="java" templateFolder="rf_persistenceEntity_templates">
+    <matcher type="fqn" value="(.+)\.persistence\.([^\.]+)\.entity\.([^\.]+)">
+        <variableAssignment type="regex" key="rootPackage" value="1" />
+        <variableAssignment type="regex" key="component" value="2" />
+        <variableAssignment type="regex" key="pojoName" value="3" />
+    </matcher>
+</trigger>
+
+
