@@ -3,9 +3,11 @@
 :toc:
 toc::[]
 
+== Context configuration extension
+
 The Java Plug-in currently provides the following extensions in the `context.xml`:
 
-== Trigger types
+=== Trigger types
 * type 'java'
 +
 .Example of a java trigger definition
@@ -16,7 +18,7 @@ The Java Plug-in currently provides the following extensions in the `context.xml
 +
 This trigger type enables java source files as inputs.
 
-== Matcher types
+=== Matcher types
 * type 'fqn' -> full qualified name matching
 +
 .Example of a java trigger definition with a full qualified name matcher
@@ -53,7 +55,7 @@ This trigger will be enabled if the package name (`package`) of the declaring in
 +
 This trigger will be enabled if the expression evaluates to true. The only valid expression currently is `instanceof fqn`.
 
-== VariableAssignment types
+=== VariableAssignment types
 Furthermore, it provides the ability to extract information from each input for further processing in the templates. The values assigned by variable assignments will be made available in template and the `destinationPath` of context.xml through the namespace `variables.<key>`. The Java Plug-in currently provides two different mechanisms:
 
 * type 'regex' -> regular expression group
@@ -79,3 +81,11 @@ This variable assignment assigns the value of the given regular expression group
 </trigger>
 
 This variable assignment assigns the `value` to the `key` as a constant.
+
+== Java input reader
+
+TODO current model 
+
+== Java Merge
+
+TODO describe processing
