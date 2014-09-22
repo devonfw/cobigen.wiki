@@ -10,7 +10,7 @@ The Java Plug-in currently provides the following extensions in the `context.xml
 +
 .Example of a java trigger definition
 [source,xml]
-<trigger id="rf_persistenceEntity" type="java" templateFolder="rf_persistenceEntity_templates">
+<trigger id="..." type="java" templateFolder="...">
     ...
 </trigger>
 +
@@ -21,7 +21,7 @@ This trigger type enables java source files as inputs.
 +
 .Example of a java trigger definition with a full qualified name matcher
 [source,xml]
-<trigger id="rf_persistenceEntity" type="java" templateFolder="rf_persistenceEntity_templates">
+<trigger id="..." type="java" templateFolder="...">
     <matcher type="fqn" value="(.+)\.persistence\.([^\.]+)\.entity\.([^\.]+)">
         ...
     </matcher>
@@ -33,7 +33,7 @@ This trigger will be enabled if the full qualified name (`fqn`) of the declaring
 +
 .Example of a java trigger definition with a package name matcher
 [source,xml]
-<trigger id="rf_persistenceEntity" type="java" templateFolder="rf_persistenceEntity_templates">
+<trigger id="..." type="java" templateFolder="...">
     <matcher type="package" value="(.+)\.persistence\.([^\.]+)\.entity">
         ...
     </matcher>
@@ -45,7 +45,7 @@ This trigger will be enabled if the package name (`package`) of the declaring in
 +
 .Example of a java trigger definition with a package name matcher
 [source,xml]
-<trigger id="rf_persistenceEntity" type="java" templateFolder="rf_persistenceEntity_templates">
+<trigger id="..." type="java" templateFolder="...">
     <matcher type="package" value="instanceof java.lang.String">
         ...
     </matcher>
