@@ -3,9 +3,9 @@
 :toc:
 toc::[]
 
-== Trigger types
 The Java Plug-in currently provides the following extensions in the `context.xml`:
 
+== Trigger types
 * type 'java'
 +
 .Example of a java trigger definition
