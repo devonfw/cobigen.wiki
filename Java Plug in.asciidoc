@@ -82,10 +82,10 @@ This variable assignment assigns the value of the given regular expression group
 
 This variable assignment assigns the `value` to the `key` as a constant.
 
-== Java input reader
+== Java template model
 
 TODO current model 
 
-== Java Merge
+== Merging of java sources
 
 TODO describe processing
