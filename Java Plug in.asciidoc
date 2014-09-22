@@ -69,7 +69,7 @@ Furthermore, it provides the ability to extract information from each input for 
 
 This variable assignment assigns the value of the given regular expression group number to the given `key`.
 
-* constants
+* type 'constant' -> constant parameter
 +
 [source,xml]
 <trigger id="..." type="java" templateFolder="...">
