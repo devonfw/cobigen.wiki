@@ -82,7 +82,11 @@ This variable assignment assigns the value of the given regular expression group
 
 This variable assignment assigns the `value` to the `key` as a constant.
 
-== Java template model
+== Java input reader
+
+=== Possible inputs
+
+=== Template object model
 
 TODO current model 
 
