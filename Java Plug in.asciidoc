@@ -46,7 +46,7 @@ This trigger will be enabled if the package name (`package`) of the declaring in
 .Example of a java trigger definition with a package name matcher
 [source,xml]
 <trigger id="..." type="java" templateFolder="...">
-    <matcher type="package" value="instanceof java.lang.String">
+    <matcher type="expression" value="instanceof java.lang.String">
         ...
     </matcher>
 </trigger>
@@ -55,14 +55,24 @@ This trigger will be enabled if the expression evaluates to true. The only valid
 
 == Variable assignments
 Furthermore, it provides the ability to extract information from each input for further processing in the templates. This can be done using two different mechanisms:
+
+* regular expression group
 +
 [source,xml]
-<trigger id="rf_persistenceEntity" type="java" templateFolder="rf_persistenceEntity_templates">
+<trigger id="..." type="java" templateFolder="...">
     <matcher type="fqn" value="(.+)\.persistence\.([^\.]+)\.entity\.([^\.]+)">
         <variableAssignment type="regex" key="rootPackage" value="1" />
         <variableAssignment type="regex" key="component" value="2" />
         <variableAssignment type="regex" key="pojoName" value="3" />
+        <variableAssignment type="constant" key="domain" value="restaurant" />
     </matcher>
 </trigger>
 
-
+* constants
++
+[source,xml]
+<trigger id="..." type="java" templateFolder="...">
+    <matcher type="fqn" value="(.+)\.persistence\.([^\.]+)\.entity\.([^\.]+)">
+        <variableAssignment type="constant" key="domain" value="restaurant" />
+    </matcher>
+</trigger>
