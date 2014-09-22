@@ -6,7 +6,7 @@ toc::[]
 == Trigger types
 The Java Plug-in currently provides the following extensions in the `context.xml`:
 
-* type 'Java'
+* type 'java'
 +
 .Example of a java trigger definition
 [source,xml]
