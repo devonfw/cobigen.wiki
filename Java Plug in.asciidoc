@@ -54,9 +54,9 @@ This trigger will be enabled if the package name (`package`) of the declaring in
 This trigger will be enabled if the expression evaluates to true. The only valid expression currently is `instanceof fqn`.
 
 == Variable assignments
-Furthermore, it provides the ability to extract information from each input for further processing in the templates. This can be done using two different mechanisms:
+Furthermore, it provides the ability to extract information from each input for further processing in the templates. The values assigned by variable assignments will be made available in template and the `destinationPath` of context.xml through the namespace `variables.<key>`. The Java Plug-in currently provides two different mechanisms:
 
-* regular expression group
+* type 'regex' -> regular expression group
 +
 [source,xml]
 <trigger id="..." type="java" templateFolder="...">
@@ -64,9 +64,10 @@ Furthermore, it provides the ability to extract information from each input for 
         <variableAssignment type="regex" key="rootPackage" value="1" />
         <variableAssignment type="regex" key="component" value="2" />
         <variableAssignment type="regex" key="pojoName" value="3" />
-        <variableAssignment type="constant" key="domain" value="restaurant" />
     </matcher>
 </trigger>
+
+This variable assignment assigns the value of the given regular expression group number to the given `key`.
 
 * constants
 +
@@ -76,3 +77,5 @@ Furthermore, it provides the ability to extract information from each input for 
         <variableAssignment type="constant" key="domain" value="restaurant" />
     </matcher>
 </trigger>
+
+This variable assignment assigns the `value` to the `key` as a constant.
