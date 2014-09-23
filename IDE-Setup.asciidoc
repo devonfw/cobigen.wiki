@@ -10,7 +10,7 @@ set MAIN_BRANCH=master
 set SETTINGS_REL_PATH=tools-cobigen\ide-settings
 rem this is optional if you want to keep the maven repository in the default location
 set M2_REPO=%USERPROFILE%/.m2/repository
-. Clone the git repositories into +workspaces\master\+ +
+. Create a new directory 'master' in 'workspaces' (+workspaces\master\+) and clone the git repositories into it.  +
 You should have a structure like this
 +
 * +conf+
@@ -28,7 +28,7 @@ You should have a structure like this
 * +variables.bat+
 * +variables-customized.bat+
 +
-. Run the script +update-all-workspaces.bat+
+. Run the script +create-or-update-workspace.bat+
 . Run the newly created script +eclipse-master.bat+
 . In Eclipse select +File > Import... > Import existing Maven Projects+ and then choose the cloned projects of cobigen from your workspace. *Do not* import the cobigen-eclipse* projects as maven projects. This is not possible due to the Manifest-first build approach of the eclipse plug-in. You might also not want to import all the parent pom projects as well...
 . Now select +File > Import... > Import existing Projects+ in category general and import the cobigen-eclipse* projects as normal eclipse projects. Their eclipse configuration is commited to git.
