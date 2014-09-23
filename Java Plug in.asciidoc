@@ -3,6 +3,8 @@
 :toc:
 toc::[]
 
+The CobiGen Java Plug-in comes with a new input reader for java artifacts, new java related trigger and matchers, as well as a merging mechanism for java sources.
+
 == Context configuration extension
 
 The Java Plug-in currently provides the following extensions in the `context.xml`:
@@ -83,10 +85,10 @@ This variable assignment assigns the value of the given regular expression group
 This variable assignment assigns the `value` to the `key` as a constant.
 
 == Java input reader
-
-=== Possible inputs
+The Cobigen Java Plug-in implements an input reader for parsed java sources as well as for java `Class<?>` objects (loaded by reflection). So API user can pass `Class<?>` objects as well as `JavaClass` objects for generation. The latter depends on http://qdox.codehaus.org/[QDox], which will be used for parsing and merging java sources. For getting the right parsed java inputs you can easily use the `JavaParserUtil`, which provides static functionality to parse java files and get the appropriate `JavaClass` object.
 
 === Template object model
+No matter whether you use reflection objects or parsed java classes as input, you will get the following object model for template creation:
 
 TODO current model 
 
