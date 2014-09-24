@@ -3,13 +3,11 @@
 :toc:
 toc::[]
 
-The CobiGen Java Plug-in comes with a new input reader for java artifacts, new java related trigger and matchers, as well as a merging mechanism for java sources.
+The CobiGen Java Plug-in comes with a new input reader for java artifacts, new java related trigger and matchers, as well as a merging mechanism for Java sources.
 
-== Context configuration extension
+== Trigger extension
+The Java Plug-in provides a new trigger for Java related inputs. It accepts different representations as inputs (see TODO LINK(Java input reader)) and provides additional matching and variable assignment mechanisms. The configuration in the `context.xml` for this trigger looks like this:
 
-The Java Plug-in currently provides the following extensions in the `context.xml`:
-
-=== Trigger types
 * type 'java'
 +
 .Example of a java trigger definition
@@ -18,9 +16,11 @@ The Java Plug-in currently provides the following extensions in the `context.xml
     ...
 </trigger>
 +
-This trigger type enables java source files as inputs.
+This trigger type enables Java elements as inputs.
 
-=== Matcher types
+== Matcher types
+With the trigger you might define matchers, which restrict the input upon specific aspects:
+
 * type 'fqn' -> full qualified name matching
 +
 .Example of a java trigger definition with a full qualified name matcher
@@ -57,7 +57,7 @@ This trigger will be enabled if the package name (`package`) of the declaring in
 +
 This trigger will be enabled if the expression evaluates to true. The only valid expression currently is `instanceof fqn`.
 
-=== VariableAssignment types
+== VariableAssignment types
 Furthermore, it provides the ability to extract information from each input for further processing in the templates. The values assigned by variable assignments will be made available in template and the `destinationPath` of context.xml through the namespace `variables.<key>`. The Java Plug-in currently provides two different mechanisms:
 
 * type 'regex' -> regular expression group
@@ -87,11 +87,46 @@ This variable assignment assigns the `value` to the `key` as a constant.
 == Java input reader
 The Cobigen Java Plug-in implements an input reader for parsed java sources as well as for java `Class<?>` objects (loaded by reflection). So API user can pass `Class<?>` objects as well as `JavaClass` objects for generation. The latter depends on http://qdox.codehaus.org/[QDox], which will be used for parsing and merging java sources. For getting the right parsed java inputs you can easily use the `JavaParserUtil`, which provides static functionality to parse java files and get the appropriate `JavaClass` object.
 
+Furthermore, due to restrictions on both inputs according to model building (see below), it is also possible to provide and array of length two as an input, which contains the `Class<?>` as well as the `JavaClass` object of the same class.
+
 === Template object model
 No matter whether you use reflection objects or parsed java classes as input, you will get the following object model for template creation:
 
-TODO current model 
+* pojo
+  * name (String :: Simple name of the input class)
+  * package (String :: Package name of the input class)
+  * canonicalName (String :: Full qualified name of the input class)
+  * annotations (Map<String, Object> :: Annotations, which will be represented by a mapping of the full qualified type of an annotation to its value. To gain template compatibility, the key will be stored with '_' instead of '.' in the full qualified annotation type. Furthermore, the annotation might be recursively defined and thus be accessed using the same type of mapping. Example `${pojo.annotations.javax_persistence_Id}`)
+  * attributes (List<Map<String, Object>> :: List of fields of the input class)
+    * attr (Map<String, Object> :: List element)
+	  * name (String :: Name of the Java field)
+	  * type (String :: Type of the Java field)
+	  * canonicalType (String :: Full qualified type declaration of the Java field's type)
+	  * isId ('Deprecated' :: boolean :: true if the Java field or its setter or its getter is annotated with the javax.persistence.Id annotation, false otherwise. Equivalent to `${pojo.attributes[i].annotations.javax_persistence_Id?has_content}`)
+	  * annotations (see pojo.annotations with the remark, that for fields all annotations of its setter and getter will also be collected)
+  * methods (List<Map<String, Object>> :: The list of all methods, whereas one method will be represented by a set of property mappings
+    * method (Map<String, Object> :: List element)
+	  * name (String :: Name of the method)
+	  * javaDoc (String :: JavaDoc comment without surrounding /** */ syntax. Only set if existent in the input. Keep mind, that JavaDoc could only be retrieved from input in case of a parsed Java input like a `JavaClass` object due to the fact that JavaDoc will be deleted in compiled Java and thus cannot be retrieved via reflection.)
+	  * annotations (see pojo.annotations)
 
-== Merging of java sources
+Furthermore, when providing a `Class<?>` object as input, the Java Plug-in will provide additional util functionalities in the clobal FreeMarker variables: 
 
-TODO describe processing
+. `.globals.utils.isAbstract(String fqn)` (Checks whether the type with the given full qualified name is an abstract class. Returns a boolean value.)
+. `.globals.utils.isSubtypeOf(String subType, String superType)` (Checks whether the `subType` declared by its full qualified name is a sub type of the `superType` declared by its full qualified name. Equals the Java expression `subType instanceof superType`.)
+
+== Merger extensions
+
+The Java Plug-in provides two additional merging strategies for Java sources, which can be configured in the `templates.xml`:
+
+* Merge strategy `javamerge` (merges two Java resources and keeps the existing Java elements on conflicts)
+* Merge strategy `javamerge_override` (merges two Java resources and overrides the existing Java elements on conflicts)
+
+In general merging of two Java sources will be processed as follows:
+
+Precondition of processing a merge of generated contents and existing ones is a common Java root class resp. surrounding class. If this is the case this class and all further inner classes will be merged recursively. Therefore, the following Java elements will be merged and conflicts will be resolved according to the configured merge strategy:
+
+* `extends` and `implements` relations of a class: Conflicts can only occur for the extends relation.
+* Annotations of a class: Conflicted if an annotation declaration already exists.
+* Fields of a class: Conflicted if there is already a field with the same name in the existing sources. (Will be replaced / ignored in total, also including annotations)
+* Methods of a class: Conflicted if there is already a method with the same signature in the existing sources. (Will be replaced / ignored in total, also including annotations)
