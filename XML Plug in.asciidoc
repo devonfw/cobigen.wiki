@@ -1,3 +1,6 @@
+:toc:
+toc::[]
+
 = XML Plug-in
 The CobiGen XML Plug-in currently only provides different merge mechanisms for XML result documents.
 
