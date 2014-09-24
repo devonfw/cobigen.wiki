@@ -1,7 +1,0 @@
-= Helpful Links
-
-== FreeMarker (http://freemarker.org/)
-
-Expressions Cheat Sheet http://freemarker.org/docs/dgui_template_exp.html#exp_cheatsheet
-
-Complete Language reference http://freemarker.org/docs/ref.html

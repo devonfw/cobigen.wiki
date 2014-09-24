@@ -1,19 +1,19 @@
 === link:Home[Overview]
-* link:License-Agreement[License Agreement]
-* link:Shared-Service[Shared Service]
+* link:mgmt_license-agreement[License Agreement]
+* link:mgmt_shared-service[Shared Service]
 
 === Eclipse Plug-in
-* link:Installation-and-Usage[Installation and Usage]
+* link:cobigen-eclipse_installation_and_usage[Installation and Usage]
 
 === Template Development
-* link:Helpful-Links[Helpful Links]
-* link:Java-Plug-in[Java Plug-in]
-* link:coding-XML-Plug-in[XML Plug-in]
-* link:Property-Plug-in[Property Plug-in]
-* link:Text-Merger-Plug-in[Text Merger Plug-in]
+* link:cobigen-templates_helpful-links[Helpful Links]
+* link:cobigen-javaplugin[Java Plug-in]
+* link:cobigen-xmlplugin[XML Plug-in]
+* link:cobigen-propertyplugin[Property Plug-in]
+* link:cobigen-textmerger[Text Merger Plug-in]
 
 === CobiGen Development
-* link:Conventions-&-Hints-for-Wiki-Documentation[Documentation]
-* link:License-tracking-of-dependencies[License tracking of dependencies]
-* link:IDE-Setup[IDE-Setup]
+* link:cobigen-documentation[Documentation]
+* link:mgmt_dependency-and-license-tracking[License tracking of dependencies]
+* link:mgmt_ide-setup[IDE-Setup]
 
