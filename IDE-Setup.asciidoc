@@ -1,4 +1,7 @@
-=== IDE Setup
+:toc:
+toc::[]
+
+= IDE Setup
 
 We are using the ClientPE for development. To get started follow these steps:
 
