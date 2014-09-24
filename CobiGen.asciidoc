@@ -10,15 +10,28 @@ This document contains the documentation of the CobiGen core module as well as a
 
 :leveloffset: 1
 include::License-Agreement.asciidoc[]
-
 <<<<
-
 include::Shared-Service.asciidoc[]
 
 :leveloffset: 0
-
 == Eclipse Plug-in
-:leveloffset: 2
+:leveloffset: 1
 include::Installation-and-Usage.asciidoc[]
+
+:leveloffset: 0
+== Template Development
+:leveloffset: 1
+include:Helpful-Links[]
+include:Java-Plug-in[]
+include:coding-XML-Plug-in[]
+include:Property-Plug-in[]
+include:Text-Merger-Plug-in[]
+
+:leveloffset: 0
+== CobiGen Development
+:leveloffset: 1
+include:Conventions-&-Hints-for-Wiki-Documentation[]
+include:License-tracking-of-dependencies[]
+include:IDE-Setup[]
 
 :leveloffset: 0
