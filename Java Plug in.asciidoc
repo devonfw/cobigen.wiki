@@ -18,7 +18,7 @@ The Java Plug-in provides a new trigger for Java related inputs. It accepts diff
 +
 This trigger type enables Java elements as inputs.
 
-== Matcher types
+=== Matcher types
 With the trigger you might define matchers, which restrict the input upon specific aspects:
 
 * type 'fqn' -> full qualified name matching
@@ -57,7 +57,7 @@ This trigger will be enabled if the package name (`package`) of the declaring in
 +
 This trigger will be enabled if the expression evaluates to true. The only valid expression currently is `instanceof fqn`.
 
-== VariableAssignment types
+=== VariableAssignment types
 Furthermore, it provides the ability to extract information from each input for further processing in the templates. The values assigned by variable assignments will be made available in template and the `destinationPath` of context.xml through the namespace `variables.<key>`. The Java Plug-in currently provides two different mechanisms:
 
 * type 'regex' -> regular expression group
@@ -84,12 +84,12 @@ This variable assignment assigns the value of the given regular expression group
 
 This variable assignment assigns the `value` to the `key` as a constant.
 
-== Java input reader
+=== Java input reader
 The Cobigen Java Plug-in implements an input reader for parsed java sources as well as for java `Class<?>` objects (loaded by reflection). So API user can pass `Class<?>` objects as well as `JavaClass` objects for generation. The latter depends on http://qdox.codehaus.org/[QDox], which will be used for parsing and merging java sources. For getting the right parsed java inputs you can easily use the `JavaParserUtil`, which provides static functionality to parse java files and get the appropriate `JavaClass` object.
 
 Furthermore, due to restrictions on both inputs according to model building (see below), it is also possible to provide and array of length two as an input, which contains the `Class<?>` as well as the `JavaClass` object of the same class.
 
-=== Template object model
+==== Template object model
 No matter whether you use reflection objects or parsed java classes as input, you will get the following object model for template creation:
 
 * pojo
