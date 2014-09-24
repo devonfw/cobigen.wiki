@@ -9,6 +9,7 @@
 * link:Helpful-Links[Helpful Links]
 * link:Java-Plug-in[Java Plug-in]
 * link:XML-Plug-in[XML Plug-in]
+* link:Property-Plug-in[Property Plug-in]
 
 === CobiGen Development
 * link:Conventions-&-Hints-for-Wiki-Documentation[Documentation]
