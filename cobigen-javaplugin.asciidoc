@@ -103,13 +103,22 @@ No matter whether you use reflection objects or parsed java classes as input, yo
 **** *canonicalType* ('String' :: Full qualified type declaration of the Java field's type)
 **** '*isId*' ('Deprecated' :: 'boolean' :: true if the Java field or its setter or its getter is annotated with the javax.persistence.Id annotation, false otherwise. Equivalent to `${pojo.attributes[i].annotations.javax_persistence_Id?has_content}`)
 **** *annotations* (see pojo.annotations with the remark, that for fields all annotations of its setter and getter will also be collected)
-** *methods* ('List<Map<String, Object>>' :: The list of all methods, whereas one method will be represented by a set of property mappings
+** *methods* ('List<Map<String, Object>>' :: The list of all methods, whereas one method will be represented by a set of property mappings)
 *** method ('Map<String, Object>' :: List element)
 **** *name* ('String' :: Name of the method)
 **** *javaDoc* ('String' :: JavaDoc comment without surrounding /** */ syntax. Only set if existent in the input. Keep mind, that JavaDoc could only be retrieved from input in case of a parsed Java input like a `JavaClass` object due to the fact that JavaDoc will be deleted in compiled Java and thus cannot be retrieved via reflection.)
 **** *annotations* (see pojo.annotations)
+** *extendedType* ('Map<String, Object>' :: The supertype, represented by a set of mappings (since cobigen-javaplugin v1.1.0)
+*** *name* ('String' :: Simple name of the supertype)
+*** *canonicalName* ('String' :: Full qualified name of the supertype)
+*** *package* ('String' :: Package name of the supertype)
+** *implementedTypes* ('List<Map<String, Object>>' :: A list of all implementedTypes (interfaces) represented by a set of mappings (since cobigen-javaplugin v1.1.0)
+*** *interface* ('Map<String, Object>' :: List element)
+**** *name* ('String' :: Simple name of the supertype)
+**** *canonicalName* ('String' :: Full qualified name of the supertype)
+**** *package* ('String' :: Package name of the supertype)
 
-Furthermore, when providing a `Class<?>` object as input, the Java Plug-in will provide additional util functionalities in the clobal FreeMarker variables: 
+Furthermore, when providing a `Class<?>` object as input, the Java Plug-in will provide additional util functionalities in the global FreeMarker variables: 
 
 . `.globals.utils.isAbstract(String fqn)` (Checks whether the type with the given full qualified name is an abstract class. Returns a boolean value.)
 . `.globals.utils.isSubtypeOf(String subType, String superType)` (Checks whether the `subType` declared by its full qualified name is a sub type of the `superType` declared by its full qualified name. Equals the Java expression `subType instanceof superType`.)
