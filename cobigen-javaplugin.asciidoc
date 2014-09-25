@@ -114,9 +114,9 @@ No matter whether you use reflection objects or parsed java classes as input, yo
 *** *package* ('String' :: Package name of the supertype)
 ** *implementedTypes* ('List<Map<String, Object>>' :: A list of all implementedTypes (interfaces) represented by a set of mappings (since cobigen-javaplugin v1.1.0)
 *** *interface* ('Map<String, Object>' :: List element)
-**** *name* ('String' :: Simple name of the supertype)
-**** *canonicalName* ('String' :: Full qualified name of the supertype)
-**** *package* ('String' :: Package name of the supertype)
+**** *name* ('String' :: Simple name of the interface)
+**** *canonicalName* ('String' :: Full qualified name of the interface)
+**** *package* ('String' :: Package name of the interface)
 
 Furthermore, when providing a `Class<?>` object as input, the Java Plug-in will provide additional util functionalities in the global FreeMarker variables: 
 
