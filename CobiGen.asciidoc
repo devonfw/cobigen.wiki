@@ -21,7 +21,7 @@ include::mgmt_shared-service[]
 include::cobigen-core_configuration[]
 
 :leveloffset: 0
-== CobiGen Plug-ins
+== Plug-ins
 :leveloffset: 2
 include::cobigen-javaplugin[]
 
