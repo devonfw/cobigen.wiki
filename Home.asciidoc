@@ -23,9 +23,10 @@ Due to a template-based generation approach, CobiGen is able to generate any tex
 
 **Features & Characteristics:**
 
-* Contents could not only be generted into newly created files, but also into existing files, i.e., methods into existing java classes. Merging of contents into existing files will be done using structural merge mechanisms.
- * Structural merge mechanisms are currently implemented for Java, XML (rudimentärily), Java Property Syntax
- * Conflicts can be resolved individually but automatically by former configuration for each template
+* Generate code as newly create files
+* Merging of code if the file to generate already exists. E.g. generate new methods into existing java classes. Merging of contents into existing files will be done using structural merge mechanisms.
+* Structural merge mechanisms are currently implemented for Java, XML (rudimentary), Java Property Syntax
+* Conflicts can be resolved individually but automatically by former configuration for each template
 * CobiGen provides an Eclipse integration
 * CobiGen comes with an extensive documentation for users and developers
 * Projects using CobiGen will benefit from all maintenance updates 
