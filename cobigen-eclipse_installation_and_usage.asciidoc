@@ -8,8 +8,8 @@ ____
 
 == Preconditions
 
-* Eclipse ab 3.8 / 4.2 (Juno)
-* Eclipse wird gestartet mit Java 7
+* Eclipse since 3.8 / 4.2 (Juno)
+* Eclipse is running with Java 7
 
 == Installation
 
