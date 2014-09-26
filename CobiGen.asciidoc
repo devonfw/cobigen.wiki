@@ -16,6 +16,11 @@ include::mgmt_license-agreement[]
 include::mgmt_shared-service[]
 
 :leveloffset: 0
+== CobiGen
+:leveloffset: 2
+include::cobigen-core_configuration[]
+
+:leveloffset: 0
 == Eclipse Plug-in
 :leveloffset: 2
 include::cobigen-eclipse_installation_and_usage[]
