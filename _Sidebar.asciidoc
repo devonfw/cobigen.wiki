@@ -2,6 +2,9 @@
 * link:mgmt_license-agreement[License Agreement]
 * link:mgmt_shared-service[Shared Service]
 
+=== CobiGen
+* link:cobigen-core_configuration[Configuration]
+
 === Eclipse Plug-in
 * link:cobigen-eclipse_installation_and_usage[Installation and Usage]
 
