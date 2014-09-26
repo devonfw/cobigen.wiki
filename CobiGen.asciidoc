@@ -39,12 +39,3 @@ include::cobigen-propertyplugin[]
 include::cobigen-textmerger[]
 
 :leveloffset: 0
-== CobiGen Development
-:leveloffset: 2
-include::cobigen-documentation[]
-
-include::mgmt_dependency-and-license-tracking[]
-
-include::mgmt_ide-setup[]
-
-:leveloffset: 0
