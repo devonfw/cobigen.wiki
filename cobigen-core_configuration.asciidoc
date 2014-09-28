@@ -79,9 +79,11 @@ Finally, a `<matcher>` node can have multiple `<variableAssignment>` nodes as ch
                       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
                       version="1.0">
     <triggers>
-        <matcher type="..." value="...">
-            <variableAssignment type="..." variable="..." value="..." />
-        </matcher>
+        <trigger id="..." type="..." templateFolder="..." >
+            <matcher type="..." value="...">
+                <variableAssignment type="..." variable="..." value="..." />
+            </matcher>
+        </trigger>
     </triggers>
 </contextConfiguration>
 ```
