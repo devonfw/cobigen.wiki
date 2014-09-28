@@ -131,3 +131,17 @@ A template declaration consist of multiple information:
 * The attribute `targetCharset` can be _optionally_ specified and declares the encoding with which the contents will be written into the destination file. This also includes reading an existing file at the destination path for merging its contents with the newly generated ones. Default: _UTF-8_
 
 === <increment> node
+The `<increments>` node groups multiple `<increment>` nodes, which can be seen as a collection of templates to be generated. An increment will be defined by a unique `id` and a human readable `description`.
+
+```xml
+<increments>
+    <increment id="..." description="...">
+        <incrementRef idref="..." />
+        <templateRef idref="..." />
+    </increment>
+</increments>
+```
+
+An increment might contain multiple increments and/or templates, which will be referenced using `<incrementRef>` resp. `<templateRef>` nodes. These nodes only declare the attribute `idref`, which will refence an increment resp. a template by its id.
+
+Currently, increments are a technical instrument to improve the usability of CobiGen-using tools like the eclipse plug-in.
