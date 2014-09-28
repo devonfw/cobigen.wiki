@@ -94,3 +94,40 @@ Finally, a `<matcher>` node can have multiple `<variableAssignment>` nodes as ch
 
 == Templates configuration (`templates.xml`)
 
+The template configuration specifies, which templates exist and under which cicumstances it will be generated. The configuration root structure looks as follows:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<templatesConfiguration xmlns="http://capgemini.com" 
+                        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+                        version="1.0">
+	<templates>
+            ...
+	</templates>
+	<increments>
+            ...
+	</increments>
+</templatesConfiguration>
+```
+The root node `<templatesConfiguration>` mainly specifies one attribute. The attribute `version` provides further usability support and will be handled analogous to the `version` attribute of the xref:Context-configuration-(`context.xml`)[context configuration]. The node `<templatesConfiguration>` allows two different grouping nodes as children. First, there is the `<templates>` node, which groups all declarations of templates. Second, there is the `<increments>` node, which groups all declarations about increments.
+
+=== <template> node
+
+The `<templates>` node groups multiple `<template>` declarations, which enables further generation. Each template file should be registered at least once as a template to be considered.
+
+```xml
+<templates>
+    <template id="..." destinationPath="..." templateFile="..." mergeStrategy="..." targetCharset="..." />
+    ...
+</templates>
+```
+
+A template declaration consist of multiple information:
+
+* The attribute `id` specifies an unique ID within the templates configuration, which will later be reused in the xref:<increments>-node[increment definitions].
+* The attribute `destinationPath` specifies the destination path the template will be generated to. It is possible to use all variables defined by xref:<variableAssignment>-node[variable assignments] within the path declaration using the FreeMarker syntax `${variables.*}`. While resolving the variable expressions, each dot within the value will be automatically replaced by a slash. This behavior is accounted for by the transformations of Java packages to paths as CobiGen has first been developed in the context of the Java world.
+* The attribute `templateFile` describes the relative path dependent on the template folder specified in the xref:<trigger>-node[trigger] to the template file to be generated.
+* The attribute `mergeStrategy` can be _optionally_ specified and declares the type of merge mechanism to be used, when the `destinationPath` points to an already existing file. Available merge strategies can be obtained from the different plug-in's documentations. Default: _not set_ (means not mergable)
+* The attribute `targetCharset` can be _optionally_ specified and declares the encoding with which the contents will be written into the destination file. This also includes reading an existing file at the destination path for merging its contents with the newly generated ones. Default: _UTF-8_
+
+=== <increment> node
