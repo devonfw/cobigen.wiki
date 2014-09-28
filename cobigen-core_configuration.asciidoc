@@ -101,12 +101,12 @@ The template configuration specifies, which templates exist and under which cicu
 <templatesConfiguration xmlns="http://capgemini.com" 
                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
                         version="1.0">
-	<templates>
+    <templates>
             ...
-	</templates>
-	<increments>
+    </templates>
+    <increments>
             ...
-	</increments>
+    </increments>
 </templatesConfiguration>
 ```
 The root node `<templatesConfiguration>` mainly specifies one attribute. The attribute `version` provides further usability support and will be handled analogous to the `version` attribute of the xref:Context-configuration-(`context.xml`)[context configuration]. The node `<templatesConfiguration>` allows two different grouping nodes as children. First, there is the `<templates>` node, which groups all declarations of templates. Second, there is the `<increments>` node, which groups all declarations about increments.
