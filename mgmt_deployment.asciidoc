@@ -1,0 +1,21 @@
+:toc:
+toc::[]
+
+= Deployment
+
+*Tasks:*
+* Perform integration tests
+** especially for cobigen-eclipse, if cobigen internal dependencies have been changed
+* Final Review
+** Check for changed dependencies and document them if necessary (especially if internal cobigen dependendencies have been changed)
+*** as dependencies have been changed, check new dependencies with legal and create new licensing document for new version
+** Check if all tests are running green & there are no ignored ones left (as there are ignored ones, please case check them)
+** Check running maven build
+* Create documentation
+** Possibly update latest versions of components in the introduction (not yet listed)
+* Merge development branch to master branch
+** higher version number to release version
+* Deployment
+** Deploy to OASP Nexus
+** Deploy to network drive
+** Close Milestone and deploy to new GitHub Release
