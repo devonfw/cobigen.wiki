@@ -4,18 +4,28 @@ toc::[]
 = Deployment
 
 *Tasks:*
-* Perform integration tests
-** especially for cobigen-eclipse, if cobigen internal dependencies have been changed
-* Final Review
-** Check for changed dependencies and document them if necessary (especially if internal cobigen dependendencies have been changed)
-*** as dependencies have been changed, check new dependencies with legal and create new licensing document for new version
-** Check if all tests are running green & there are no ignored ones left (as there are ignored ones, please case check them)
-** Check running maven build
-* Create documentation
-** Possibly update latest versions of components in the introduction (not yet listed)
-* Merge development branch to master branch
-** higher version number to release version
-* Deployment
-** Deploy to OASP Nexus
-** Deploy to network drive
-** Close Milestone and deploy to new GitHub Release
+
+. Preparation
+.. Check for changed dependencies and document them if necessary (especially if internal cobigen dependendencies have been changed). _As dependencies have been changed:_
+... check new dependencies with legal and create new licensing document for new version
+... document the changes in the link:mgmt_dependency-and-license-tracking[ChangeLog of the dependency tracking].
+.. Check running maven build
+.. Check if all tests are green and if there are no ignored ones left. As there are ignored ones, please check them if they can be removed or they only should be temporarily ignored. In the latter case fix them!
+.. Deploy snapshot build to OASP Nexus
+
+. Merge development branch to master branch
+.. Perform final Review of merged contents
+... if ok - push
+... if not - abort merge and fix on dev branch
+.. higher version number to release version
+
+. Perform integration tests
+.. especially for cobigen-eclipse if cobigen internal dependencies have been changed
+
+. Check/Update documentation according to changelog to be released
+
+. Deployment
+.. Create a tag according to the naming conventions
+.. Deploy release build to OASP Nexus
+.. Deploy release build to network drive
+.. Close milestone and create new release on GitHub
