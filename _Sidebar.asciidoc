@@ -17,7 +17,7 @@
 * link:cobigen-textmerger[Text Merger Plug-in]
 
 === CobiGen Development
-* link:mgmt_deployment[Deployment]
+* link:mgmt__release_and_deployment_process[Release and Deployment Process]
 * link:cobigen-documentation[Documentation]
 * link:mgmt_dependency-and-license-tracking[License tracking of dependencies]
 * link:mgmt_ide-setup[IDE-Setup]
