@@ -21,7 +21,7 @@ CobiGen_templates
  |- context.xml
 ```
 
-== Context configuration (`context.xml`)
+== Context configuration - context.xml
 
 The context configuration always has the following root structure:
 
@@ -39,7 +39,7 @@ The context configuration always has the following root structure:
 
 The context configuration has a `version` attribute, which should match the XSD version the context configuration is an instance of. It should not state the version of the currently released version of CobiGen. This attribute should be maintained by the context configuration developers. If configured correctly, it will provide a better feedback for the user and thus higher user experience. Currently there is only the version v1.0. For further version there will be a changelog later on.
 
-=== <trigger> node
+=== trigger node
 
 As children of the `<triggers>` node you can define different triggers. By defining a `<trigger>` you declare a mapping between special inputs and a `templateFolder`, which contains all templates, which are worth to be generated with the given input.
 
@@ -54,7 +54,7 @@ As children of the `<triggers>` node you can define different triggers. By defin
 * The attribute `type` declares a specific _trigger interpreter_, which might be provided by additional plug-ins. A _trigger interpreter_ has to provide an _input reader_, which reads specific inputs and creates a template object model out of it to be processed by the FreeMarker template engine later on. Have a look at the plug-in's documentation of your interest and see, which trigger types and thus inputs are currently supported.
 * The attribute `templateFolder` declares the relative path to the template folder, which will be used if the trigger gets activated.
 
-=== <matcher> node
+=== matcher node
 
 A trigger will become activated if one of its _matcher_ matches a provided input. Thus additionally to an _input reader_, a _trigger interpreter_ has to define at least one _matcher_ to be fully functional. A `<matcher>` node declares a specific characteristics a valid input should have.
 
@@ -68,7 +68,7 @@ A trigger will become activated if one of its _matcher_ matches a provided input
 * The attribute `type` declares a specific type of _matcher_, which has to be provided by the surrounding _trigger interpreter_. Have a look at the plug-in's documentation, which also provides the used trigger type for more information about valid matcher and their functionalities.
 * The attribute `value` might contain any information necessary for processing the _matcher's_ functionality. Have a look at the relevant plug-in's documentation for more detail.
 
-=== <variableAssignment> node
+=== variableAssignment node
 
 Finally, a `<matcher>` node can have multiple `<variableAssignment>` nodes as children. _Variable assignments_ allow to parametrize the generation by additional values, which will be added to the object model for template processing. The variables declared using _variable assignments_, will be made accessible in the templates.xml as well in the object model for template processing via the namespace `variables.*`.
 
@@ -92,7 +92,7 @@ Finally, a `<matcher>` node can have multiple `<variableAssignment>` nodes as ch
 * The attribute `variable` declares the namespace under which the resolved value will be accessible later on.
 * The attribute `value` might declare a constant value to be assigned or any hint for value resolution done by the _trigger interpreter_ providing plug-in.
 
-== Templates configuration (`templates.xml`)
+== Templates configuration - templates.xml
 
 The template configuration specifies, which templates exist and under which cicumstances it will be generated. The configuration root structure looks as follows:
 
@@ -111,7 +111,7 @@ The template configuration specifies, which templates exist and under which cicu
 ```
 The root node `<templatesConfiguration>` mainly specifies one attribute. The attribute `version` provides further usability support and will be handled analogous to the `version` attribute of the xref:Context-configuration-(`context.xml`)[context configuration]. The node `<templatesConfiguration>` allows two different grouping nodes as children. First, there is the `<templates>` node, which groups all declarations of templates. Second, there is the `<increments>` node, which groups all declarations about increments.
 
-=== <template> node
+=== template node
 
 The `<templates>` node groups multiple `<template>` declarations, which enables further generation. Each template file should be registered at least once as a template to be considered.
 
@@ -137,7 +137,7 @@ A template declaration consist of multiple information:
 * The attribute `mergeStrategy` can be _optionally_ specified and declares the type of merge mechanism to be used, when the `destinationPath` points to an already existing file. Available merge strategies can be obtained from the different plug-in's documentations. Default: _not set_ (means not mergable)
 * The attribute `targetCharset` can be _optionally_ specified and declares the encoding with which the contents will be written into the destination file. This also includes reading an existing file at the destination path for merging its contents with the newly generated ones. Default: _UTF-8_
 
-=== <increment> node
+=== increment node
 The `<increments>` node groups multiple `<increment>` nodes, which can be seen as a collection of templates to be generated. An increment will be defined by a unique `id` and a human readable `description`.
 
 ```xml
