@@ -21,9 +21,9 @@ CobiGen_templates
  |- context.xml
 ```
 
-== Context configuration - context.xml
+== Context configuration
 
-The context configuration always has the following root structure:
+The context configuration (`context.xml`) always has the following root structure:
 
 .context configuration
 ```xml
@@ -92,9 +92,9 @@ Finally, a `<matcher>` node can have multiple `<variableAssignment>` nodes as ch
 * The attribute `variable` declares the namespace under which the resolved value will be accessible later on.
 * The attribute `value` might declare a constant value to be assigned or any hint for value resolution done by the _trigger interpreter_ providing plug-in.
 
-== Templates configuration - templates.xml
+== Templates configuration
 
-The template configuration specifies, which templates exist and under which cicumstances it will be generated. The configuration root structure looks as follows:
+The template configuration (`templates.xml`) specifies, which templates exist and under which circumstances it will be generated. The configuration root structure looks as follows:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -109,7 +109,7 @@ The template configuration specifies, which templates exist and under which cicu
     </increments>
 </templatesConfiguration>
 ```
-The root node `<templatesConfiguration>` mainly specifies one attribute. The attribute `version` provides further usability support and will be handled analogous to the `version` attribute of the xref:Context-configuration-(`context.xml`)[context configuration]. The node `<templatesConfiguration>` allows two different grouping nodes as children. First, there is the `<templates>` node, which groups all declarations of templates. Second, there is the `<increments>` node, which groups all declarations about increments.
+The root node `<templatesConfiguration>` mainly specifies one attribute. The attribute `version` provides further usability support and will be handled analogous to the `version` attribute of the xref:context-configuration[context configuration]. The node `<templatesConfiguration>` allows two different grouping nodes as children. First, there is the `<templates>` node, which groups all declarations of templates. Second, there is the `<increments>` node, which groups all declarations about increments.
 
 === template node
 
@@ -124,16 +124,16 @@ The `<templates>` node groups multiple `<template>` declarations, which enables 
 
 A template declaration consist of multiple information:
 
-* The attribute `id` specifies an unique ID within the templates configuration, which will later be reused in the xref:<increments>-node[increment definitions].
-* The attribute `destinationPath` specifies the destination path the template will be generated to. It is possible to use all variables defined by xref:<variableAssignment>-node[variable assignments] within the path declaration using the FreeMarker syntax `${variables.*}`. While resolving the variable expressions, each dot within the value will be automatically replaced by a slash. This behavior is accounted for by the transformations of Java packages to paths as CobiGen has first been developed in the context of the Java world. Furthermore, the destination path variable resolution provides the following additional built-in operators analogue to the FreeMarker syntax:
+* The attribute `id` specifies an unique ID within the templates configuration, which will later be reused in the xref:increment-node[increment definitions].
+* The attribute `destinationPath` specifies the destination path the template will be generated to. It is possible to use all variables defined by xref:variableassignment-node[variable assignments] within the path declaration using the FreeMarker syntax `${variables.*}`. While resolving the variable expressions, each dot within the value will be automatically replaced by a slash. This behavior is accounted for by the transformations of Java packages to paths as CobiGen has first been developed in the context of the Java world. Furthermore, the destination path variable resolution provides the following additional built-in operators analogue to the FreeMarker syntax:
 ** `?cap_first` analogue to http://freemarker.org/docs/ref_builtins_string.html#ref_builtin_cap_first[FreeMarker]
 ** `?uncap_first` analogue to http://freemarker.org/docs/ref_builtins_string.html#ref_builtin_uncap_first[FreeMarker]
 ** `?lower_case` analogue to http://freemarker.org/docs/ref_builtins_string.html#ref_builtin_lower_case[FreeMarker]
 ** `?upper_case` analogue to http://freemarker.org/docs/ref_builtins_string.html#ref_builtin_upper_case[FreeMarker]
 ** `?replace(regex, replacement)` - Replaces all occurrences of the regular expression `regex` in the variable's value with the given `replacement` string. (since cobigen-core v1.1.0)
 ** `?removeSuffix(suffix)` - Removes the given `suffix` in the variable's value iff the variable's value ends with the given `suffix`. Otherwise nothing will happen. (since cobigen-core v1.1.0)
-** `?removePraefix(praefix)` - Analogue to `?removeSuffix` but removes the praefix of the variable's value. (since cobigen-core v1.1.0)
-* The attribute `templateFile` describes the relative path dependent on the template folder specified in the xref:<trigger>-node[trigger] to the template file to be generated.
+** `?removePrefix(prefix)` - Analogue to `?removeSuffix` but removes the prefix of the variable's value. (since cobigen-core v1.1.0)
+* The attribute `templateFile` describes the relative path dependent on the template folder specified in the xref:trigger-node[trigger] to the template file to be generated.
 * The attribute `mergeStrategy` can be _optionally_ specified and declares the type of merge mechanism to be used, when the `destinationPath` points to an already existing file. Available merge strategies can be obtained from the different plug-in's documentations. Default: _not set_ (means not mergable)
 * The attribute `targetCharset` can be _optionally_ specified and declares the encoding with which the contents will be written into the destination file. This also includes reading an existing file at the destination path for merging its contents with the newly generated ones. Default: _UTF-8_
 
@@ -149,6 +149,6 @@ The `<increments>` node groups multiple `<increment>` nodes, which can be seen a
 </increments>
 ```
 
-An increment might contain multiple increments and/or templates, which will be referenced using `<incrementRef>` resp. `<templateRef>` nodes. These nodes only declare the attribute `idref`, which will refence an increment resp. a template by its id.
+An increment might contain multiple increments and/or templates, which will be referenced using `<incrementRef>` resp. `<templateRef>` nodes. These nodes only declare the attribute `idref`, which will reference an increment resp. a template by its id.
 
 Currently, increments are a technical instrument to improve the usability of CobiGen-using tools like the eclipse plug-in.
