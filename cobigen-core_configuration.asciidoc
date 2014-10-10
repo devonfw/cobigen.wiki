@@ -132,8 +132,8 @@ A template declaration consist of multiple information:
 ** `?upper_case` analogue to http://freemarker.org/docs/ref_builtins_string.html#ref_builtin_upper_case[FreeMarker]
 ** `?replace(regex, replacement)` - Replaces all occurrences of the regular expression `regex` in the variable's value with the given `replacement` string. (since cobigen-core v1.1.0)
 ** `?removeSuffix(suffix)` - Removes the given `suffix` in the variable's value iff the variable's value ends with the given `suffix`. Otherwise nothing will happen. (since cobigen-core v1.1.0)
-** `?removePraefix(praefix)` - Analogue to `?removeSuffix` but removes the praefix of the variable's value.
-* The attribute `templateFile` describes the relative path dependent on the template folder specified in the xref:<trigger>-node[trigger] to the template file to be generated. (since cobigen-core v1.1.0)
+** `?removePraefix(praefix)` - Analogue to `?removeSuffix` but removes the praefix of the variable's value. (since cobigen-core v1.1.0)
+* The attribute `templateFile` describes the relative path dependent on the template folder specified in the xref:<trigger>-node[trigger] to the template file to be generated.
 * The attribute `mergeStrategy` can be _optionally_ specified and declares the type of merge mechanism to be used, when the `destinationPath` points to an already existing file. Available merge strategies can be obtained from the different plug-in's documentations. Default: _not set_ (means not mergable)
 * The attribute `targetCharset` can be _optionally_ specified and declares the encoding with which the contents will be written into the destination file. This also includes reading an existing file at the destination path for merging its contents with the newly generated ones. Default: _UTF-8_
 
