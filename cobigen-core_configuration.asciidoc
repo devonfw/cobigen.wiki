@@ -92,6 +92,32 @@ Finally, a `<matcher>` node can have multiple `<variableAssignment>` nodes as ch
 * The attribute `variable` declares the namespace under which the resolved value will be accessible later on.
 * The attribute `value` might declare a constant value to be assigned or any hint for value resolution done by the _trigger interpreter_ providing plug-in.
 
+=== containerMatcher node
+The `<containerMatcher>` node is an additional matcher for matching containers of multiple input objects.
+Such a container might be a package, which encloses multiple types or---more generic---a model, which encloses multiple elements. A container matcher can be declared side by side with other matchers:
+
+.container matcher declaration
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<contextConfiguration xmlns="http://capgemini.com" 
+                      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+                      version="1.0">
+    <triggers>
+        <trigger id="..." type="..." templateFolder="..." >
+            <containerMatcher type="..." value="..." />
+            <matcher type="..." value="...">
+                <variableAssignment type="..." variable="..." value="..." />
+            </matcher>
+        </trigger>
+    </triggers>
+</contextConfiguration>
+```
+
+The semantics of a container matchers are the following:
+* A `<containerMatcher>` does not declare any `<variableAssignment>` nodes
+* A `<containerMatcher>` matches an input if and only if one of its enclosed elements matches a `<matcher>` of the same `<trigger>`
+* Inputs, which match a `<containerMatcher>` will cause a generation for each enclosed element
+
 == Templates configuration
 
 The template configuration (`templates.xml`) specifies, which templates exist and under which circumstances it will be generated. The configuration root structure looks as follows:
