@@ -56,6 +56,19 @@ This trigger will be enabled if the package name (`package`) of the declaring in
 +
 This trigger will be enabled if the expression evaluates to true. The only valid expression currently is `instanceof fqn`.
 
+=== ContainerMatcher types
+Additionally, the java plugin provides the ability to match packages (containers) as follows:
+
+* type 'package'
++
+.Example of a java trigger definition with a container matcher for packages
+[source,xml]
+<trigger id="..." type="java" templateFolder="...">
+    <containerMatcher type="package" value="com\.example\.app\.component1\.persistence.entity" />
+</trigger>
++The container matcher matches packages provided by the type `com.capgemini.cobigen.javaplugin.inputreader.to.PackageFolder` with a regular expression stated in the `value` attribute. (See link:cobigen-core_configuration#containermatcher-node[containerMatcher semantics] to get more information about containerMatchers itself.)
+
+
 === VariableAssignment types
 Furthermore, it provides the ability to extract information from each input for further processing in the templates. The values assigned by variable assignments will be made available in template and the `destinationPath` of context.xml through the namespace `variables.<key>`. The Java Plug-in currently provides two different mechanisms:
 
