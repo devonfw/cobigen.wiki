@@ -132,10 +132,10 @@ No matter whether you use reflection objects or parsed java classes as input, yo
 **** *javaDoc* ('String' :: JavaDoc comment without surrounding /** */ syntax. Only set if existent in the input. Keep mind, that JavaDoc could only be retrieved from input in case of a parsed Java input like a `JavaClass` object due to the fact that JavaDoc will be deleted in compiled Java and thus cannot be retrieved via reflection.)
 **** *annotations* (see pojo.annotations)
 
-Furthermore, when providing a `Class<?>` object as input, the Java Plug-in will provide additional util functionalities in the global FreeMarker variables: 
+Furthermore, when providing a `Class<?>` object as input, the Java Plug-in will provide additional functionalities in the FreeMarker variables: 
 
-. `.globals.utils.isAbstract(String fqn)` (Checks whether the type with the given full qualified name is an abstract class. Returns a boolean value.)
-. `.globals.utils.isSubtypeOf(String subType, String superType)` (Checks whether the `subType` declared by its full qualified name is a sub type of the `superType` declared by its full qualified name. Equals the Java expression `subType instanceof superType`.)
+. `isAbstract(String fqn)` (Checks whether the type with the given full qualified name is an abstract class. Returns a boolean value.)
+. `isSubtypeOf(String subType, String superType)` (Checks whether the `subType` declared by its full qualified name is a sub type of the `superType` declared by its full qualified name. Equals the Java expression `subType instanceof superType`.)
 
 == Merger extensions
 
