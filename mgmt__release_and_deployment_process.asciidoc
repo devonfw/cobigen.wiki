@@ -40,7 +40,7 @@ toc::[]
 ***1. Preparation***
 * [ ] Check for changed dependencies and document them if necessary (especially if internal cobigen dependendencies have been changed). _As dependencies have been changed:_
   * [ ] check new dependencies with legal and create new licensing document for new version
-  * [ ] document the changes in the [ChangeLog of the dependency tracking](https://github.com/oasp/tools-cobigen/wiki/mgmt_deployment).
+  * [ ] document the changes in the [ChangeLog of the dependency tracking](https://github.com/oasp/tools-cobigen/wiki/mgmt_dependency-and-license-tracking).
 * [ ] Check running maven build
 * [ ] Check if all tests are green and if there are no ignored ones left. As there are ignored ones, please check them if they can be removed or they only should be temporarily ignored. In the latter case fix them!
 * [ ] Deploy snapshot build to OASP Nexus
