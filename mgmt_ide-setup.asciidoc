@@ -13,6 +13,10 @@ set MAIN_BRANCH=master
 set SETTINGS_REL_PATH=tools-cobigen\ide-settings
 rem this is optional if you want to keep the maven repository in the default location
 set M2_REPO=%USERPROFILE%/.m2/repository
+set OASP_NEXUS_USER=
+set OASP_NEXUS_PASSWD=
++
+The +OASP_NEXUS_USER+ and +OASP_NEXUS_PASSWD+ can be retrieved from the developers of CobiGen.
 . Create a new directory 'master' in 'workspaces' (+workspaces\master\+) and clone the git repositories into it.  +
 You should have a structure like this
 +
