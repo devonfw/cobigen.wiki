@@ -114,6 +114,7 @@ Such a container might be a package, which encloses multiple types or---more gen
 ```
 
 The semantics of a container matchers are the following:
+
 * A `<containerMatcher>` does not declare any `<variableAssignment>` nodes
 * A `<containerMatcher>` matches an input if and only if one of its enclosed elements matches a `<matcher>` of the same `<trigger>`
 * Inputs, which match a `<containerMatcher>` will cause a generation for each enclosed element
