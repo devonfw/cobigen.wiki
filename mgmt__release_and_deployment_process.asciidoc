@@ -28,7 +28,7 @@ toc::[]
 . Deployment
 .. Create a tag according to the naming conventions
 .. Deploy release build to OASP Nexus
-.. Deploy release build to network drive
+.. Deploy release build to network drive (only for Eclipse Plug-in)
 .. Close milestone and create new release on GitHub
 
 . Follow-up
@@ -60,7 +60,7 @@ toc::[]
 ***4. Deployment***
 * [ ] Create a tag according to the naming conventions
 * [ ] Deploy release build to OASP Nexus
-* [ ] Deploy release build to network drive
+* [ ] Deploy release build to network drive (only for Eclipse Plug-in)
 * [ ] Close milestone and create new release on GitHub
 
 ***5. Follow-up***
