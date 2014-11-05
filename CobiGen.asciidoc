@@ -4,14 +4,19 @@
 == Introduction
 This document contains the documentation of the CobiGen core module as well as all CobiGen plug-ins and the CobiGen eclipse integration.
 
-Authors: Malte Brunnlieb <malte.brunnlieb@capgemini.com>
-         Fabian Kreis <fabian.kreis@capgemini.com>
+**Current:**
 
-Current: 
-* Eclipse Plug-in v1.1.0
-* Eclipse Plug-in v1.1.0
-* Eclipse Plug-in v1.1.0
-* Eclipse Plug-in v1.1.0
+* CobiGen - Eclipse Plug-in v1.1.0
+** CobiGen v1.1.0
+** Cobigen - Java Plug-in v1.1.1
+** CobiGen - XML Plug-in v1.0.1
+** CobiGen - Property Plug-in v1.0.0
+** CobiGen - Text Merger v1.0.0
+
+**Authors:**
+
+* Malte Brunnlieb <malte.brunnlieb@capgemini.com>
+* Fabian Kreis <fabian.kreis@capgemini.com>
 
 :toc:
 
