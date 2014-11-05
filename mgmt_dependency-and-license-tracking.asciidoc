@@ -96,3 +96,12 @@ toc::[]
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
 | added | JDOM | 1.1.3 | "Apache-style open source license" | http://www.jdom.org/docs/faq.html#a0030
 |=============================================
+
+=== cobigen-eclipse v1.1.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| changed | cobigen-core | 1.1.0 |  | 
+| changed | cobigen-javaplugin | 1.1.1 |  | 
+| changed | cobigen-xmlplugin | 1.0.1 |  | 
+|=============================================
