@@ -3,41 +3,11 @@ toc::[]
 
 = Release and Deployment Process
 
-*Tasks:*
-
-. Preparation
-.. Check for changed dependencies and document them if necessary (especially if internal cobigen dependendencies have been changed). _As dependencies have been changed:_
-... check new dependencies with legal and create new licensing document for new version
-... document the changes in the link:mgmt_dependency-and-license-tracking[ChangeLog of the dependency tracking].
-.. Check running maven build
-.. Check if all tests are green and if there are no ignored ones left. As there are ignored ones, please check them if they can be removed or they only should be temporarily ignored. In the latter case fix them!
-.. Deploy snapshot build to OASP Nexus
-
-. Merging
-.. Merge development branch to master branch
-... Perform final Review of merged contents
-.... if ok - push
-.... if not - abort merge and fix on dev branch
-.. Increase version number to release version
-
-. Testing / Consolidation
-.. Perform integration tests
-... especially for cobigen-eclipse if cobigen internal dependencies have been changed
-.. Check/Update documentation according to changelog to be released
-
-. Deployment
-.. Create a tag according to the naming conventions
-.. Deploy release build to OASP Nexus
-.. Deploy release build to network drive (only for Eclipse Plug-in)
-.. Close milestone and create new release on GitHub
-
-. Follow-up
-.. Merge master branch back to development branch which previously had been merged into master
-
 .*Template for release tasks (markdown)*
 ```markdown
 **Release tasks:**
 ***1. Preparation***
+* [ ] Check CURRENT_VERSION field and adapt VersionValidator (only cobigen-core)
 * [ ] Check for changed dependencies and document them if necessary (especially if internal cobigen dependendencies have been changed). _As dependencies have been changed:_
   * [ ] check new dependencies with legal and create new licensing document for new version
   * [ ] document the changes in the [ChangeLog of the dependency tracking](https://github.com/oasp/tools-cobigen/wiki/mgmt_dependency-and-license-tracking).
@@ -59,7 +29,7 @@ toc::[]
 
 ***4. Deployment***
 * [ ] Create a tag according to the naming conventions
-* [ ] Deploy release build to OASP Nexus
+* [ ] Deploy release build to OASP Nexus (only non-eclipse releases)
 * [ ] Deploy release build to network drive (only for Eclipse Plug-in)
 * [ ] Close milestone and create new release on GitHub
 
