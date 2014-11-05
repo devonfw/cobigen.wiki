@@ -1,12 +1,10 @@
 = Code-based incremental Generator
 Malte Brunnlieb <malte.brunnlieb@capgemini.com>
-v0.1
+Current: Eclipse Plug-in v1.1.0
 
 [preface]
 == Introduction
 This document contains the documentation of the CobiGen core module as well as all CobiGen plug-ins and the CobiGen eclipse integration.
-
-Current: Eclipse Plug-in v1.1.0
 
 :toc:
 
