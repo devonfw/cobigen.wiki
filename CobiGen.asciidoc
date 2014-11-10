@@ -1,4 +1,4 @@
-= Code-based incremental Generator
+= CobiGen -- Code-based incremental Generator
 
 [preface]
 == Introduction
