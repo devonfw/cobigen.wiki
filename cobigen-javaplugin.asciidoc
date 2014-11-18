@@ -119,8 +119,8 @@ No matter whether you use reflection objects or parsed java classes as input, yo
 **** *name* ('String' :: Simple name of the interface)
 **** *canonicalName* ('String' :: Full qualified name of the interface)
 **** *package* ('String' :: Package name of the interface)
-** *attributes* ('List<Map<String, Object>>' :: List of fields of the input class)
-*** attr ('Map<String, Object>' :: List element)
+** *fields* ('List<Map<String, Object>>' :: List of fields of the input class) [red]#(renamed since cobigen-javaplugin v1.2.0; previously *attributes*)#
+*** field ('Map<String, Object>' :: List element)
 **** *name* ('String' :: Name of the Java field)
 **** *type* ('String' :: Type of the Java field)
 **** *canonicalType* ('String' :: Full qualified type declaration of the Java field's type)
@@ -134,8 +134,8 @@ No matter whether you use reflection objects or parsed java classes as input, yo
 
 Furthermore, when providing a `Class<?>` object as input, the Java Plug-in will provide additional functionalities as template methods: 
 
-. `isAbstract(String fqn)` (Checks whether the type with the given full qualified name is an abstract class. Returns a boolean value.) (since cobigen-javaplugin v1.1.1)
-. `isSubtypeOf(String subType, String superType)` (Checks whether the `subType` declared by its full qualified name is a sub type of the `superType` declared by its full qualified name. Equals the Java expression `subType instanceof superType` and so also returns a boolean value.) (since cobigen-javaplugin v1.1.1)
+. `isAbstract(String fqn)` (Checks whether the type with the given full qualified name is an abstract class. Returns a boolean value.) _(since cobigen-javaplugin v1.1.1)_
+. `isSubtypeOf(String subType, String superType)` (Checks whether the `subType` declared by its full qualified name is a sub type of the `superType` declared by its full qualified name. Equals the Java expression `subType instanceof superType` and so also returns a boolean value.) _(since cobigen-javaplugin v1.1.1)_
 
 == Merger extensions
 
