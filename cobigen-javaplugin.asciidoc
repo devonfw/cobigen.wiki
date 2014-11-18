@@ -110,16 +110,16 @@ No matter whether you use reflection objects or parsed java classes as input, yo
 ** *package* ('String' :: Package name of the input class)
 ** *canonicalName* ('String' :: Full qualified name of the input class)
 ** *annotations* ('Map<String, Object>' :: Annotations, which will be represented by a mapping of the full qualified type of an annotation to its value. To gain template compatibility, the key will be stored with '_' instead of '.' in the full qualified annotation type. Furthermore, the annotation might be recursively defined and thus be accessed using the same type of mapping. Example `${pojo.annotations.javax_persistence_Id}`)
-** *extendedType* ('Map<String, Object>' :: The supertype, represented by a set of mappings (since cobigen-javaplugin v1.1.0)
+** *extendedType* ('Map<String, Object>' :: The supertype, represented by a set of mappings _(since cobigen-javaplugin v1.1.0)_
 *** *name* ('String' :: Simple name of the supertype)
 *** *canonicalName* ('String' :: Full qualified name of the supertype)
 *** *package* ('String' :: Package name of the supertype)
-** *implementedTypes* ('List<Map<String, Object>>' :: A list of all implementedTypes (interfaces) represented by a set of mappings (since cobigen-javaplugin v1.1.0)
+** *implementedTypes* ('List<Map<String, Object>>' :: A list of all implementedTypes (interfaces) represented by a set of mappings _(since cobigen-javaplugin v1.1.0)_
 *** *interface* ('Map<String, Object>' :: List element)
 **** *name* ('String' :: Simple name of the interface)
 **** *canonicalName* ('String' :: Full qualified name of the interface)
 **** *package* ('String' :: Package name of the interface)
-** *fields* ('List<Map<String, Object>>' :: List of fields of the input class) [red]#(renamed since cobigen-javaplugin v1.2.0; previously *attributes*)#
+** *fields* ('List<Map<String, Object>>' :: List of fields of the input class) _(renamed since cobigen-javaplugin v1.2.0; previously *attributes*)_
 *** field ('Map<String, Object>' :: List element)
 **** *name* ('String' :: Name of the Java field)
 **** *type* ('String' :: Type of the Java field)
