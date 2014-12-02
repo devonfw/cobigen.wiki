@@ -60,7 +60,7 @@ The XML input reader will create the following object model for template creatio
 ** *\_text_* ('String' :: Concatenated text content (PCDATA) of the root node)
 ** *TextNodes* ('List<String>' :: List of all the root's text node contents)
 ** *\_at_\~EXAMPLEATTR1~* ('String' :: String representation of the attribute's value)
-** *\_at_~EXAMPLEATTR2~* ('String' :: String representation of the attribute's value)
+** *\_at_\~EXAMPLEATTR2~* ('String' :: String representation of the attribute's value)
 ** *\_at_...*
 ** *Attributes* ('List<Map<String, Object>>' :: List of the root's attributes
 *** at ('Map<String, Object>' :: List element)
@@ -70,8 +70,8 @@ The XML input reader will create the following object model for template creatio
 *** *\_nodeName_* ('String' :: Simple name of the current node)
 *** *\_text_* ('String' :: Concatenated text content (PCDATA) of the current node)
 *** *TextNodes* ('List<String>' :: List of all the node's text node contents)
-*** *\_at_~EXAMPLEATTR11~* ('String' :: String representation of the attribute's value)
-*** *\_at_~EXAMPLEATTR12~* ('String' :: String representation of the attribute's value)
+*** *\_at_\~EXAMPLEATTR11~* ('String' :: String representation of the attribute's value)
+*** *\_at_\~EXAMPLEATTR12~* ('String' :: String representation of the attribute's value)
 *** *\_at_...*
 *** *Attributes* ('List<Map<String, Object>>' :: List of the node's attributes
 **** at ('Map<String, Object>' :: List element)
