@@ -97,8 +97,8 @@ In contrast to the java input reader, this xml input reader does currently not p
 == Merger extensions
 There are two merge strategies for XML documents, which can be configured in the templates.xml:
 
-* Merge strategy `javamerge` (merges two XML documents and keeps the existing XML elements on conflicts)
-* Merge strategy `javamerge_override` (merges two XML documents and overrides the existing XML elements on conflicts)
+* Merge strategy `xmlmerge` (merges two XML documents and keeps the existing XML elements on conflicts)
+* Merge strategy `xmlmerge_override` (merges two XML documents and overrides the existing XML elements on conflicts)
 
 As XML is a meta-language, it is not possible to compare all the different XML-based languages in a correct semanitcally way. Thus the current merge algorithm is based on some documents, which have been interesting to be merged in the past, like, spring bean specifications and xml specifications of named queries.
 
