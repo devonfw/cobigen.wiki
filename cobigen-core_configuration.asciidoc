@@ -203,7 +203,22 @@ A template-scan will result in the following default configuration of templates.
 
 === templateExtension node
 
+Additionally to the xref:template-scan-node[template-scan declaration] it is easily possible to rewrite specific attributes for any scanned and automatically configured template.
 
+.example configuration of a templateExtension
+```xml
+<templates>
+    <templateExtension idref="prefix_FooClass.java" mergeStrategy="javamerge" />
+</templates>
+
+<template-scans>
+    <template-scan templatePath="foo" templateIdPrefix="prefix_" destinationPath="src/main/java/foo"/>
+</template-scans>
+```
+
+Lets assume, that the above example declares a `template-scan` for the folder `foo`, which contains a file `FooClass.java.ftl` in any folder depth. Thus the template scan will automatically create a virtual xref:template-node[template] declaration with `id=prefix_FooClass.java` and further xref:template-scan-node[default configuration].
+
+Using the `templateExtension` declaration above will reference the scanned template by the attribute `idref` and overrides the `mergeStrategy` of the automatically configured template by the value `javamerge`. Thus we are able to minimize the needed templates configuration.
 
 === increment node
 The `<increments>` node groups multiple `<increment>` nodes, which can be seen as a collection of templates to be generated. An increment will be defined by a unique `id` and a human readable `description`.
