@@ -124,7 +124,7 @@ The semantics of a container matchers are the following:
 The template configuration (`templates.xml`) specifies, which templates exist and under which circumstances it will be generated. There are two possible configuration styles:
 
 1. Configure the template meta-data for each template file by xref:template-node[template nodes]
-2. Configure xref:template-scan-node[template-scan nodes] to automatically retrieve a default configuration for all files within a configured folder and possibly modify the automatically configured templates using xref:templateExtension-node[templateExtension nodes]
+2. _(since cobigen-core-v1.2.0)_: Configure xref:template-scan-node[template-scan nodes] to automatically retrieve a default configuration for all files within a configured folder and possibly modify the automatically configured templates using xref:templateExtension-node[templateExtension nodes]
 
 To get an intuition of the idea, the following will intially describe the first (more extensive) configuration style. Such an configuration root structure looks as follows:
 
@@ -148,6 +148,7 @@ The root node `<templatesConfiguration>` mainly specifies one attribute. The att
 
 The `<templates>` node groups multiple `<template>` declarations, which enables further generation. Each template file should be registered at least once as a template to be considered.
 
+.example template configuration
 ```xml
 <templates>
     <template id="..." destinationPath="..." templateFile="..." mergeStrategy="..." targetCharset="..." />
@@ -171,6 +172,8 @@ A template declaration consist of multiple information:
 * The attribute `targetCharset` can be _optionally_ specified and declares the encoding with which the contents will be written into the destination file. This also includes reading an existing file at the destination path for merging its contents with the newly generated ones. Default: _UTF-8_
 
 === template-scan node
+_(since cobigen-core-v1.2.0)_
+
 The second configuration style for template meta-data is driven by initially scanning all available templates and automatically configure them with a default set of meta-data. A scanning configuration might look like this:
 
 .Example of template-scan configuration
@@ -178,12 +181,29 @@ The second configuration style for template meta-data is driven by initially sca
 <?xml version="1.0" encoding="UTF-8"?>
 <templatesConfiguration xmlns="http://capgemini.com" 
                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-                        version="1.0">
+                        version="1.2">
     <template-scans>
         <template-scan templatePath="templates" templateIdPrefix="prefix_" destinationPath="src/main/java"/>
     </template-scans>
 </templatesConfiguration>
 ```
+You can specify multiple `<template-scan ...>` nodes for different `templatePath`s and different `templateIdPrefix`es. 
+
+* The `templatePath` specifys the relative path from the `templates.xml` to the root folder from which the template scan should be performed. 
+* The `templateIdPrefix` defines a common id prefix, which will be added to all found and automatically configured templates.
+* The `destinationPath` defines the root folder all found templates should be generated to, whereas the root folder will be a prefix for all found and automatically configured templates.
+
+A template-scan will result in the following default configuration of templates. For each file found, new xref:template-node[template] will be created virtually with the following default values:
+
+* `id`: file name without `.ftl` extension prefixed by `templateIdPrefix` from `template-scan`
+* `destinationPath`: relative file path of the file found with the prefix defined by `destinationPath` from `template-scan`
+* `templateFile`: relative path to the file found
+* `mergeStrategy`: _not set_ (means not mergable)
+* `targetCharset`:  _UTF-8_
+
+=== templateExtension node
+
+
 
 === increment node
 The `<increments>` node groups multiple `<increment>` nodes, which can be seen as a collection of templates to be generated. An increment will be defined by a unique `id` and a human readable `description`.
