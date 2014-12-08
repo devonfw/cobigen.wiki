@@ -121,7 +121,12 @@ The semantics of a container matchers are the following:
 
 == Templates configuration
 
-The template configuration (`templates.xml`) specifies, which templates exist and under which circumstances it will be generated. The configuration root structure looks as follows:
+The template configuration (`templates.xml`) specifies, which templates exist and under which circumstances it will be generated. There are two possible configuration styles:
+
+1. Configure the template meta-data for each template file by xref:template-node[template nodes]
+2. Configure xref:template-scan-node[template-scan nodes] to automatically retrieve a default configuration for all files within a configured folder and possibly modify the automatically configured templates using xref:templateExtension-node[templateExtension nodes]
+
+To get an intuition of the idea, the following will intially describe the first (more extensive) configuration style. Such an configuration root structure looks as follows:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
