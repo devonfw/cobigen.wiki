@@ -197,7 +197,7 @@ A template-scan will result in the following default configuration of templates.
 
 * `id`: file name without `.ftl` extension prefixed by `templateIdPrefix` from `template-scan`
 * `destinationPath`: relative file path of the file found with the prefix defined by `destinationPath` from `template-scan`. Furthermore,
-** it is possible to use the syntax for accessing and modifying variables as described for the attribute `destinationPath` of the xref:template-node[template node]
+** it is possible to use the syntax for accessing and modifying variables as described for the attribute `destinationPath` of the xref:template-node[template node], besides the only difference, that due to file system restrictions you have to replace all `?`-signs (for built-ins) with `#`-signs.
 ** the files to be scanned, should provide their final file-ending by the following file naming convention: `<filename>.<fileending>.ftl` Thus the file-ending `.ftl` will be removed after generation.
 * `templateFile`: relative path to the file found
 * `mergeStrategy`: _not set_ (means not mergable)
