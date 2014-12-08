@@ -196,7 +196,9 @@ You can specify multiple `<template-scan ...>` nodes for different `templatePath
 A template-scan will result in the following default configuration of templates. For each file found, new xref:template-node[template] will be created virtually with the following default values:
 
 * `id`: file name without `.ftl` extension prefixed by `templateIdPrefix` from `template-scan`
-* `destinationPath`: relative file path of the file found with the prefix defined by `destinationPath` from `template-scan`
+* `destinationPath`: relative file path of the file found with the prefix defined by `destinationPath` from `template-scan`. Furthermore,
+** it is possible to use the syntax for accessing and modifying variables as described for the attribute `destinationPath` of the xref:template-node[template node]
+** the files to be scanned, should provide their final file-ending by the following file naming convention: `<filename>.<fileending>.ftl` Thus the file-ending `.ftl` will be removed after generation.
 * `templateFile`: relative path to the file found
 * `mergeStrategy`: _not set_ (means not mergable)
 * `targetCharset`:  _UTF-8_
