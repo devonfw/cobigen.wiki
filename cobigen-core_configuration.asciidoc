@@ -128,6 +128,7 @@ The template configuration (`templates.xml`) specifies, which templates exist an
 
 To get an intuition of the idea, the following will intially describe the first (more extensive) configuration style. Such an configuration root structure looks as follows:
 
+.extensive template configuration
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <templatesConfiguration xmlns="http://capgemini.com" 
@@ -168,6 +169,21 @@ A template declaration consist of multiple information:
 * The attribute `templateFile` describes the relative path dependent on the template folder specified in the xref:trigger-node[trigger] to the template file to be generated.
 * The attribute `mergeStrategy` can be _optionally_ specified and declares the type of merge mechanism to be used, when the `destinationPath` points to an already existing file. Available merge strategies can be obtained from the different plug-in's documentations. Default: _not set_ (means not mergable)
 * The attribute `targetCharset` can be _optionally_ specified and declares the encoding with which the contents will be written into the destination file. This also includes reading an existing file at the destination path for merging its contents with the newly generated ones. Default: _UTF-8_
+
+=== template-scan node
+The second configuration style for template meta-data is driven by initially scanning all available templates and automatically configure them with a default set of meta-data. A scanning configuration might look like this:
+
+.Example of template-scan configuration
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<templatesConfiguration xmlns="http://capgemini.com" 
+                        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+                        version="1.0">
+    <template-scans>
+        <template-scan templatePath="templates" templateIdPrefix="prefix_" destinationPath="src/main/java"/>
+    </template-scans>
+</templatesConfiguration>
+```
 
 === increment node
 The `<increments>` node groups multiple `<increment>` nodes, which can be seen as a collection of templates to be generated. An increment will be defined by a unique `id` and a human readable `description`.
