@@ -119,4 +119,5 @@ toc::[]
 |=============================================
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
 | added | mmm-util-core | 5.0.0 | Apache License 2.0 | https://github.com/m-m-m/mmm/wiki/FAQ#will-mmm-ever-change-its-license-in-later-releases
+| updated | cobigen-core | 1.2.0 |  | 
 |=============================================
