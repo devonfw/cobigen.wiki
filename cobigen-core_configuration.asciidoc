@@ -204,6 +204,7 @@ A `template-scan` will result in the following **default configuration of templa
 * `targetCharset`:  _UTF-8_
 
 === templateExtension node
+_(since cobigen-core-v1.2.0)_
 
 Additionally to the xref:template-scan-node[template-scan declaration] it is easily possible to rewrite specific attributes for any scanned and automatically configured template.
 
