@@ -110,7 +110,7 @@ toc::[]
 [options="header"]
 |=============================================
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
-| updated | cobigen-core | 1.1.0 |  | 
+| updated | cobigen-core | 1.2.0 |  | 
 |=============================================
 
 
