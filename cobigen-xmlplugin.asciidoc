@@ -57,7 +57,7 @@ Due to the heterogeneous structure an xml document can have, the xml input reade
 
 The XML input reader will create the following object model for template creation (`~EXAMPLEROOT~, ~EXAMPLENODE1~, ~EXAMPLENODE2~, ~EXAMPLEATTR1~,...` are just used here as examples. Of course they will be replaced later by the actual node or attribute names):
 
-* *\~EXAMPLEROOT~*
+* *\~EXAMPLEROOT~* ('Map<String, Object>' :: common element structure)
 ** *\_nodeName_* ('String' :: Simple name of the root node)
 ** *\_text_* ('String' :: Concatenated text content (PCDATA) of the root node)
 ** *TextNodes* ('List<String>' :: List of all the root's text node contents)
@@ -68,31 +68,17 @@ The XML input reader will create the following object model for template creatio
 *** at ('Map<String, Object>' :: List element)
 **** *\_attName_* ('String' :: Name of the attribute)
 **** *\_attValue_* ('String' :: String representation of the attribute's value)
-** *EXAMPLENODE1~* ('Map<String, Object>' :: One of the root's child nodes, with the common element sub structure)
-*** *\_nodeName_* ('String' :: Simple name of the current node)
-*** *\_text_* ('String' :: Concatenated text content (PCDATA) of the current node)
-*** *TextNodes* ('List<String>' :: List of all the node's text node contents)
-*** *\_at_\~EXAMPLEATTR11~* ('String' :: String representation of the attribute's value)
-*** *\_at_\~EXAMPLEATTR12~* ('String' :: String representation of the attribute's value)
-*** *\_at_...*
-*** *Attributes* ('List<Map<String, Object>>' :: List of the node's attributes
-**** at ('Map<String, Object>' :: List element)
-***** *\_attName_* ('String' :: Name of the attribute)
-***** *\_attValue_* ('String' :: String representation of the attribute's value)
-*** *EXAMPLENODE11~* ('Map<String, Object>' :: One of the nodes's child nodes)
-**** ...common element sub structure...
-*** *EXAMPLENODE12~* ('Map<String, Object>' :: One of the nodes's child nodes)
-**** ...common element sub structure...
-*** *EXAMPLENODE...*
-*** *Children* ('List<Map<String, Object>>' :: List of the nodes's child elements
-**** child ('Map<String, Object>' :: List element)
-***** ...common element sub structure...
-** *EXAMPLENODE2~* ('Map<String, Object>' :: One of the root's child nodes)
-*** ...common element sub structure...
-** *EXAMPLENODE...*
 ** *Children* ('List<Map<String, Object>>' :: List of the root's child elements
 *** child ('Map<String, Object>' :: List element)
 **** ...common element sub structure...
+** *\~EXAMPLENODE1~* ('Map<String, Object>' :: One of the root's child nodes)
+*** ...common element structure...
+** *\~EXAMPLENODE2~* ('Map<String, Object>' :: One of the root's child nodes)
+*** ...common element sub structure...
+*** *\~EXAMPLENODE21~* ('Map<String, Object>' :: One of the nodes's child nodes)
+**** ...common element structure...
+*** *\~EXAMPLENODE...~*
+** *\~EXAMPLENODE...~*
 
 In contrast to the java input reader, this xml input reader does currently not provide any additional template methods.
 
