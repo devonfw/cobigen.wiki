@@ -130,3 +130,10 @@ toc::[]
 | updated | cobigen-javaplugin | 1.2.0 |  | 
 | updated | cobigen-xmlplugin | 2.0.0 |  | 
 |=============================================
+
+=== cobigen-eclipse v1.2.1
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| updated | cobigen-javaplugin | 1.2.1 |  | 
+|=============================================
