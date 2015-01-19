@@ -104,7 +104,7 @@ Such a container might be a package, which encloses multiple types or---more gen
                       version="1.0">
     <triggers>
         <trigger id="..." type="..." templateFolder="..." >
-            <containerMatcher type="..." value="..." />
+            <containerMatcher type="..." value="..." retrieveObjectsRecursively="..." />
             <matcher type="..." value="...">
                 <variableAssignment type="..." variable="..." value="..." />
             </matcher>
@@ -112,6 +112,10 @@ Such a container might be a package, which encloses multiple types or---more gen
     </triggers>
 </contextConfiguration>
 ```
+* The attribute `type` declares a specific type of _matcher_, which has to be provided by the surrounding _trigger interpreter_. Have a look at the plug-in's documentation, which also provides the used trigger type for more information about valid matcher and their functionalities.
+* The attribute `value` might contain any information necessary for processing the _matcher's_ functionality. Have a look at the relevant plug-in's documentation for more detail.
+* The attribute `retrieveObjectsRecursively` (_boolean_) states, whether the children of the input should be retrieved recursively to find matching inputs for generation.
+
 
 The semantics of a container matchers are the following:
 
