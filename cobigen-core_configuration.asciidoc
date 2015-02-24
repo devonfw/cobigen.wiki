@@ -56,17 +56,25 @@ As children of the `<triggers>` node you can define different triggers. By defin
 
 === matcher node
 
-A trigger will become activated if one of its _matcher_ matches a provided input. Thus additionally to an _input reader_, a _trigger interpreter_ has to define at least one _matcher_ to be fully functional. A `<matcher>` node declares a specific characteristics a valid input should have.
+A trigger will be activated if its matchers hold the following formula: 
+
+`!(NOT || ... || NOT) && AND && ... && AND && (OR || ... || OR)`
+
+Whereas NOT/AND/OR describes the accumulationType of a _matcher_ (see below) and e.g. `NOT` means 'a _matcher_ with accumulationType NOT matches a given input'. Thus additionally to an _input reader_, a _trigger interpreter_ has to define at least one set of _matchers_, which are satisfyable, to be fully functional. A `<matcher>` node declares a specific characteristics a valid input should have.
 
 .matcher configuration
 ```xml
-<matcher type="..." value="...">
+<matcher type="..." value="..." accumulationType="...">
     ...
 </matcher>
 ```
 
 * The attribute `type` declares a specific type of _matcher_, which has to be provided by the surrounding _trigger interpreter_. Have a look at the plug-in's documentation, which also provides the used trigger type for more information about valid matcher and their functionalities.
 * The attribute `value` might contain any information necessary for processing the _matcher's_ functionality. Have a look at the relevant plug-in's documentation for more detail.
+* The attribute `accumulationType` specifies how the matcher will influence the trigger activation. Valid values are:
+** OR (default): if any matcher of accumulation type OR _matches_, the trigger will be activated as long as there are no further matchers with different accumulation types
+** AND: if any matcher with AND accumulation type does _not match_, the trigger will _not_ be activated 
+** NOT: if any matcher with NOT accumulation type _matches_, the trigger will _not_ be activated
 
 === variableAssignment node
 
@@ -120,7 +128,7 @@ Such a container might be a package, which encloses multiple types or---more gen
 The semantics of a container matchers are the following:
 
 * A `<containerMatcher>` does not declare any `<variableAssignment>` nodes
-* A `<containerMatcher>` matches an input if and only if one of its enclosed elements matches a `<matcher>` of the same `<trigger>`
+* A `<containerMatcher>` matches an input if and only if one of its enclosed elements satisfies a set of `<matcher>` nodes of the same `<trigger>`
 * Inputs, which match a `<containerMatcher>` will cause a generation for each enclosed element
 
 == Templates configuration
@@ -241,4 +249,3 @@ The `<increments>` node groups multiple `<increment>` nodes, which can be seen a
 
 An increment might contain multiple increments and/or templates, which will be referenced using `<incrementRef>` resp. `<templateRef>` nodes. These nodes only declare the attribute `idref`, which will reference an increment resp. a template by its id.
 
-Currently, increments are a technical instrument to improve the usability of CobiGen-using tools like the eclipse plug-in.
