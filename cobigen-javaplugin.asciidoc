@@ -54,7 +54,10 @@ This trigger will be enabled if the package name (`package`) of the declaring in
     </matcher>
 </trigger>
 +
-This trigger will be enabled if the expression evaluates to true. The only valid expression currently is `instanceof fqn`.
+This trigger will be enabled if the expression evaluates to true. Valid expressions are
+
+* `instanceof fqn`: checks an 'is a' relation of the input type
+* `isAbstract`: checks, whether the input type is declared abstract
 
 === ContainerMatcher types
 Additionally, the java plugin provides the ability to match packages (containers) as follows:
@@ -110,6 +113,8 @@ No matter whether you use reflection objects or parsed java classes as input, yo
 ** *package* ('String' :: Package name of the input class)
 ** *canonicalName* ('String' :: Full qualified name of the input class)
 ** *annotations* ('Map<String, Object>' :: Annotations, which will be represented by a mapping of the full qualified type of an annotation to its value. To gain template compatibility, the key will be stored with '_' instead of '.' in the full qualified annotation type. Furthermore, the annotation might be recursively defined and thus be accessed using the same type of mapping. Example `${pojo.annotations.javax_persistence_Id}`)
+** *javaDoc* ('Map<String, String>') :: A generic way of addressing all available javaDoc doclets and comments. The only fixed variable is `comment` (see below). All other provided variables depend on the doclets found while parsing. The value of a doclet can be accessed by the doclets name (e.g. `${...javaDoc.author}`). doclets, which are declared multiple times, e.g., like `@param` are currently not handled sufficiently. By accessing you will get the value of the last occurrence.
+*** *comment* ('String' :: javaDoc comment, which does not include any doclets)
 ** *extendedType* ('Map<String, Object>' :: The supertype, represented by a set of mappings _(since cobigen-javaplugin v1.1.0)_
 *** *name* ('String' :: Simple name of the supertype)
 *** *canonicalName* ('String' :: Full qualified name of the supertype)
@@ -125,13 +130,14 @@ No matter whether you use reflection objects or parsed java classes as input, yo
 **** *type* ('String' :: Type of the Java field)
 **** *canonicalType* ('String' :: Full qualified type declaration of the Java field's type)
 **** '*isId*' ('Deprecated' :: 'boolean' :: true if the Java field or its setter or its getter is annotated with the javax.persistence.Id annotation, false otherwise. Equivalent to `${pojo.attributes[i].annotations.javax_persistence_Id?has_content}`)
+**** *javaDoc* (see pojo.javaDoc)
 **** *annotations* (see pojo.annotations with the remark, that for fields all annotations of its setter and getter will also be collected)
 ** *methodAccessibleFields* ('List<Map<String, Object>>' :: List of fields of the input class or its inherited classes, which are accessible using setter and getter methods)
 *** same as for _field_
 ** *methods* ('List<Map<String, Object>>' :: The list of all methods, whereas one method will be represented by a set of property mappings)
 *** method ('Map<String, Object>' :: List element)
 **** *name* ('String' :: Name of the method)
-**** *javaDoc* ('String' :: JavaDoc comment without surrounding /** */ syntax. Only set if existent in the input. Keep mind, that JavaDoc could only be retrieved from input in case of a parsed Java input like a `JavaClass` object due to the fact that JavaDoc will be deleted in compiled Java and thus cannot be retrieved via reflection.)
+**** *javaDoc* (see pojo.javaDoc)
 **** *annotations* (see pojo.annotations)
 
 Furthermore, when providing a `Class<?>` object as input, the Java Plug-in will provide additional functionalities as template methods: 
