@@ -65,7 +65,7 @@ For generation using the CobiGen maven plug-in, the CobiGen configuration can be
             <dependencies>
                 <dependency>
                     <groupId>com.capgemini</groupId>
-                    <artifactId>cobigen-templates</artifactId>
+                    <artifactId>cobigen-templates-XYZ</artifactId>
                     <version>VERSION-YOU-LIKE</version>
                 </dependency>
             </dependencies>
@@ -74,6 +74,8 @@ For generation using the CobiGen maven plug-in, the CobiGen configuration can be
     </plugins>
 </build>
 ```
++
+We currently provide a generic deployed version of the templates on the oasp-nexus for Register Factory (`<artifactId>cobigen-templates-RF</artifactId>`) and for the OASP itself (`<artifactId>cobigen-templates-OASP</artifactId>`).
 
 = Build Configuration
 
