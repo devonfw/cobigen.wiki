@@ -5,6 +5,9 @@
 === CobiGen
 * link:cobigen-core_configuration[Configuration]
 
+=== Maven Build Plug-in
+* link:cobigen-maven_configuration[Configuration]
+
 === Eclipse Plug-in
 * link:cobigen-eclipse_installation_and_usage[Installation and Usage]
 * link:cobigen-eclipse_logging[Logging]
