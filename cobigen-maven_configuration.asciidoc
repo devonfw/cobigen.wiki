@@ -75,7 +75,7 @@ For generation using the CobiGen maven plug-in, the CobiGen configuration can be
 </build>
 ```
 +
-We currently provide a generic deployed version of the templates on the oasp-nexus for Register Factory (`<artifactId>cobigen-templates-RF</artifactId>`) and for the OASP itself (`<artifactId>cobigen-templates-OASP</artifactId>`).
+We currently provide a generic deployed version of the templates on the oasp-nexus for Register Factory (`<artifactId>cobigen-templates-rf</artifactId>`) and for the OASP itself (`<artifactId>cobigen-templates-oasp</artifactId>`).
 
 = Build Configuration
 
