@@ -1,7 +1,7 @@
 :toc:
 toc::[]
 
-= Build Integration
+= Maven Build Integration
 
 For maven integration of CobiGen you can include the following build plugin into your build:
 
@@ -77,7 +77,7 @@ For generation using the CobiGen maven plug-in, the CobiGen configuration can be
 +
 We currently provide a generic deployed version of the templates on the oasp-nexus for Register Factory (`<artifactId>cobigen-templates-rf</artifactId>`) and for the OASP itself (`<artifactId>cobigen-templates-oasp</artifactId>`).
 
-= Build Configuration
+== Build Configuration
 
 Using the following configuration you will be able to customize your generation as follows:
 
