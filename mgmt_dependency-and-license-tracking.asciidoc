@@ -149,9 +149,9 @@ toc::[]
 [options="header"]
 |=============================================
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
-| added | maven-core | 3.0 |  | 
-| added | maven-compat | 3.0 |  | 
-| added | maven-plugin-api | 3.0 |  | 
+| added | maven-core | 3.0 | Apache License 2.0 | http://maven.apache.org/ref/3.0/maven-core/
+| added | maven-compat | 3.0 | Apache License 2.0 | http://maven.apache.org/ref/3.0/maven-compat/
+| added | maven-plugin-api | 3.0 | Apache License 2.0 | http://maven.apache.org/ref/3.0/maven-plugin-api/
 | added | cobigen-core | 2.0.0 |  | 
 | added | cobigen-xmlplugin | 2.1.0 |  | 
 | added | cobigen-javaplugin | 1.3.0 |  | 
