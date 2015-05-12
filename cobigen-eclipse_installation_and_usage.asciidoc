@@ -16,7 +16,7 @@ ____
 . Open the eclipse installation dialog +
 menu bar -> _Help_ -> _Install new Software..._
 . Open CobiGen's updatesite as archive +
-_Add..._ -> _Archive..._ -> Set _location_ to "jar:file:////de-file10/ClientPE/CobiGenerator/Releases/stable/cobigen-eclipse.zip!/" -> Choose an appropriate name -> _OK_
+_Add..._ -> _Archive..._ -> Set _location_ to "jar:file:////de-file10/ClientPE/OASP/CobiGenerator/Releases/stable/cobigen-eclipse.zip!/" -> Choose an appropriate name -> _OK_
 . Follow the installation wizard +
 Select _CobiGen Eclipse Plug-in_ -> _Next_ -> _Next_ -> accept the license -> _Finish_ -> _OK_ -> _Yes_
 . Once installed, a new menu entry named "CobiGen" will show up in the _Package Explorer's_ context menu. In the sub menu. In the sub menu there will the _Generate..._ command, which will start the generation wizard of CobiGen. For now, this may be greyed out.
