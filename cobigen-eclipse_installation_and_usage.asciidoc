@@ -20,8 +20,8 @@ _Add..._ -> _Archive..._ -> Set _location_ to "jar:file:////de-file10/ClientPE/O
 . Follow the installation wizard +
 Select _CobiGen Eclipse Plug-in_ -> _Next_ -> _Next_ -> accept the license -> _Finish_ -> _OK_ -> _Yes_
 . Once installed, a new menu entry named "CobiGen" will show up in the _Package Explorer's_ context menu. In the sub menu. In the sub menu there will the _Generate..._ command, which will start the generation wizard of CobiGen. For now, this may be greyed out.
-. Checkout (clone) your project's templates folder or use the current templates released with CobiGen (https://github.com/oasp/tools-cobigen/tree/master/cobigen-templates) and then choose +Import -> General -> Existing Projects into Workspace+ to import the templates into your workspace. +
-Dependent on your context configuration menu entry _Generate..._ may be greyed out or not. See TODO for more information about the context configuration or TODO for troubleshooting.
+. Checkout (clone) your project's templates folder or use the current templates released with CobiGen (https://github.com/devonfw/tools-cobigen/tree/master/cobigen-templates) and then choose +Import -> General -> Existing Projects into Workspace+ to import the templates into your workspace. +
+Dependent on your context configuration menu entry _Generate..._ may be greyed out or not. See link:cobigen-core_configuration#context-configuration[context configuration chapter] for more information about valid selections for generation.
 
 == Usage
 
