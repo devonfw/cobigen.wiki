@@ -201,6 +201,7 @@ The second configuration style for template meta-data is driven by initially sca
 ```
 You can specify multiple `<template-scan ...>` nodes for different `templatePath`s and different `templateIdPrefix`es. 
 
+* The `name` can be specified to later on reference the templates found by a template-scan within an xref:increment-node[increment]. _(since cobigen-core-v2.1.)_
 * The `templatePath` specifys the relative path from the `templates.xml` to the root folder from which the template scan should be performed. 
 * The `templateIdPrefix` defines a common id prefix, which will be added to all found and automatically configured templates.
 * The `destinationPath` defines the root folder all found templates should be generated to, whereas the root folder will be a prefix for all found and automatically configured templates.
@@ -243,9 +244,9 @@ The `<increments>` node groups multiple `<increment>` nodes, which can be seen a
     <increment id="..." description="...">
         <incrementRef idref="..." />
         <templateRef idref="..." />
+        <templateScanRef ref="..." />
     </increment>
 </increments>
 ```
 
-An increment might contain multiple increments and/or templates, which will be referenced using `<incrementRef>` resp. `<templateRef>` nodes. These nodes only declare the attribute `idref`, which will reference an increment resp. a template by its id.
-
+An increment might contain multiple increments and/or templates, which will be referenced using `<incrementRef ...>`, `<templateRef ...>`, resp. `<templateScanRef ...>` nodes. These nodes only declare the attribute `idref` or `ref` respectively, which will reference an increment, a template, or a template-scan by its `id` or `name`.
