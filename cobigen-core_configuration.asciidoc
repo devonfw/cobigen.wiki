@@ -89,7 +89,7 @@ Finally, a `<matcher>` node can have multiple `<variableAssignment>` nodes as ch
     <triggers>
         <trigger id="..." type="..." templateFolder="..." >
             <matcher type="..." value="...">
-                <variableAssignment type="..." variable="..." value="..." />
+                <variableAssignment type="..." key="..." value="..." />
             </matcher>
         </trigger>
     </triggers>
@@ -97,7 +97,7 @@ Finally, a `<matcher>` node can have multiple `<variableAssignment>` nodes as ch
 ```
 
 * The attribute `type` declares the type of _variable assignment_ to be processed by the _trigger interpreter_ providing plug-in. This attribute enables _variable assignments_ with different dynamic value resolutions.
-* The attribute `variable` declares the namespace under which the resolved value will be accessible later on.
+* The attribute `key` declares the namespace under which the resolved value will be accessible later on.
 * The attribute `value` might declare a constant value to be assigned or any hint for value resolution done by the _trigger interpreter_ providing plug-in.
 
 === containerMatcher node
