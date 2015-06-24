@@ -5,7 +5,7 @@ toc::[]
 
 We are using the ClientPE for development. To get started follow these steps:
 
-. Download the latest +client-pe-software-\*.zip+ and +client-pe-scripts-*.zip+ from +\\de-file10\ClientPE\Releases+
+. Download the latest +client-pe-software-\*.zip+ and +client-pe-scripts-*.zip+ from +\\de-file10\ClientPE\OASP\oasp4j-ide\Releases+
 . Choose a location for your project (e.g. +C:\projects\cobigen+) and extract the downloaded ZIP files via 7-Zip (Extract Here). *Do not* use the Winodws internal ZIP viewer to extract.
 . Create a file named +variables-customized.bat+ in your project location with the following contents:
 [source,bash]
