@@ -10,7 +10,8 @@
 * link:cobigen-maven_configuration[Configuration]
 
 === Eclipse Plug-in
-* link:cobigen-eclipse_installation_and_usage[Installation and Usage]
+* link:cobigen-eclipse_installation[Installation]
+* link:cobigen-eclipse_usage[Usage]
 * link:cobigen-eclipse_logging[Logging]
 
 === Template Development
