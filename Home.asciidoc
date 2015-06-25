@@ -17,7 +17,7 @@ Due to a template-based generation approach, CobiGen is able to *generate any te
 
 * any text-based document or document fragments
 
-== Features & Characteristics:**
+== Features & Characteristics:
 
 * Generate code as newly create files
 * Merging of code if the file to generate already exists. E.g. generate new methods into existing java classes or adding nodes to an XML file. Merging of contents into existing files will be done using structural merge mechanisms.
