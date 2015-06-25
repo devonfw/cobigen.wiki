@@ -5,8 +5,8 @@ toc::[]
 
 == What is CobiGen?
 
-CobiGen is a *generic incremental generator* for generation tasks in Java projects.
-Due to a template-based generation approach, CobiGen is able to *generate any text-based documents and document fragments*. All CobiGen needs is a valid input file like a Java class and templates that specifies the text to be generated. See our link:#current-and-past-cobigen-applications-a-selection[CobiGen applications] for examples what CobiGen could do for you and your project!
+CobiGen is a *generic incremental generator* for end to end code generation tasks, mostly used in Java projects.
+Due to a template-based approach, CobiGen *generates any set of text-based documents and document fragments*. See link:#current-and-past-cobigen-applications-a-selection[CobiGen applications] for examples how CobiGen has been used in the past and how it could help your project!
 
 **Input:**
 
@@ -25,8 +25,9 @@ Due to a template-based generation approach, CobiGen is able to *generate any te
 * Conflicts can be resolved individually but automatically by former configuration for each template.
 * CobiGen provides a link:cobigen-eclipse_usage[Eclipse integration].
 * CobiGen comes with an extensive documentation for link:/cobigen-eclipse_installation[users] and link:cobigen-core_configuration[developers].
+* templates can be fully tailored to project needs - this is considered a simple task.
 
-== Current and past CobiGen applications (a selection)
+== Current and past CobiGen applications (selection)
 
 * Generation of a **Java CRUD application based on link:https://github.com/oasp/[OASP4] architecture** including all software-layers on the server plus code for js-clients (AngularJs + SenchaJs). You can find details link:usecases_OASP[here].
 * Generation of a *Java CRUD application according to the Register Factory architecture*. Hibernate entities were the input for the generation.
