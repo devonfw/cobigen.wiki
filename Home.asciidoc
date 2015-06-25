@@ -23,8 +23,8 @@ Due to a template-based generation approach, CobiGen is able to *generate any te
 * Merging of code if the file to generate already exists. E.g. generate new methods into existing java classes or adding nodes to an XML file. Merging of contents into existing files will be done using structural merge mechanisms.
 * Structural merge mechanisms are currently implemented for Java, XML (rudimentary), Java Property Syntax
 * Conflicts can be resolved individually but automatically by former configuration for each template
-* CobiGen provides an Eclipse integration
-* CobiGen comes with an extensive documentation for users and developers
+* CobiGen provides an link:cobigen-eclipse_usage[Eclipse integration]
+* CobiGen comes with an extensive documentation for link:/cobigen-eclipse_installation[users] and link:cobigen-core_configuration[developers]
 * Projects using CobiGen will benefit from all maintenance updates 
 
 == Current and past CobiGen applications (a selection)
