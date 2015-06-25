@@ -6,10 +6,10 @@ ____
 *Remark:* CobiGen is preinstalled in the https://github.com/oasp/oasp4j-ide[oasp/oasp4j-ide].
 ____
 
-== Preconditions
 
-* Eclipse since 3.8 / 4.2 (Juno)
-* Eclipse is running with Java 7
+== Preconditions
+* Eclipse 4.x
+* Java 7 Runtime (for starting eclipse with CobiGen). This is independent from the target version of your developed code.
 
 == Installation steps
 
