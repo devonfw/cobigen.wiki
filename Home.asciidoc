@@ -29,7 +29,7 @@ Due to a template-based approach, CobiGen *generates any set of text-based docum
 
 == Current and past CobiGen applications (selection)
 
-* Generation of a **Java CRUD application based on link:https://github.com/oasp/[OASP4] architecture** including all software-layers on the server plus code for js-clients (AngularJs + SenchaJs). You can find details link:usecases_OASP[here].
+* Generation of a **Java CRUD application based on link:https://github.com/oasp/[OASP] architecture** including all software-layers on the server plus code for js-clients (AngularJs + SenchaJs). You can find details link:usecases_OASP[here].
 * Generation of a *Java CRUD application according to the Register Factory architecture*. Hibernate entities were the input for the generation.
 * Generation of an *additional Java type hierarchy on top of existing Java classes* in combination with additional methods to be integrated in the modified classes. Input and output were also here the Hibernate entites. 
 * Generation of *hash- and equals-methods* as well as copy constructors dependending on the field types of the input Java class. Furthermore CobiGen is able to re-generate these methods/constructors triggered by the user, i.e, when fields have been changed.
