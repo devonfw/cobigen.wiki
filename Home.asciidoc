@@ -5,8 +5,8 @@ toc::[]
 
 == What is CobiGen?
 
-CobiGen is a *generic generator* for coping with generation tasks in Java projects.
-Due to a template-based generation approach, CobiGen is able to *generate any text-based documents and document fragments*. All CobiGen needs is a valid input file like a Java class and templates, which specify the text to be generated. See our link:#current-and-past-cobigen-applications-a-selection[CobiGen applications] for examples what CobiGen could do for you and your project!
+CobiGen is a *generic incremental generator* for generation tasks in Java projects.
+Due to a template-based generation approach, CobiGen is able to *generate any text-based documents and document fragments*. All CobiGen needs is a valid input file like a Java class and templates that specifies the text to be generated. See our link:#current-and-past-cobigen-applications-a-selection[CobiGen applications] for examples what CobiGen could do for you and your project!
 
 **Input:**
 
@@ -15,21 +15,20 @@ Due to a template-based generation approach, CobiGen is able to *generate any te
 
 **Output:**
 
-* any text-based document or document fragments
+* any text-based document or document fragments depending on template
 
-== Features & Characteristics:
+== Features & Characteristics
 
-* Generate code as newly create files
-* Merging of code if the file to generate already exists. E.g. generate new methods into existing java classes or adding nodes to an XML file. Merging of contents into existing files will be done using structural merge mechanisms.
-* Structural merge mechanisms are currently implemented for Java, XML (rudimentary), Java Property Syntax
-* Conflicts can be resolved individually but automatically by former configuration for each template
-* CobiGen provides an link:cobigen-eclipse_usage[Eclipse integration]
-* CobiGen comes with an extensive documentation for link:/cobigen-eclipse_installation[users] and link:cobigen-core_configuration[developers]
-* Projects using CobiGen will benefit from all maintenance updates 
+* Generate fresh files across all the layers of a application - ready to run.
+* Add on to existing files merging code into it. E.g. generate new methods into existing java classes or adding nodes to an XML file. Merging of contents into existing files will be done using structural merge mechanisms.
+* Structural merge mechanisms are currently implemented for Java, XML, Java Property Syntax.
+* Conflicts can be resolved individually but automatically by former configuration for each template.
+* CobiGen provides a link:cobigen-eclipse_usage[Eclipse integration].
+* CobiGen comes with an extensive documentation for link:/cobigen-eclipse_installation[users] and link:cobigen-core_configuration[developers].
 
 == Current and past CobiGen applications (a selection)
 
-* Generation of a **Java CRUD application based on link:https://github.com/oasp/[OASP4] architecture** including all server layers together with a client application. You can find details link:usecases_OASP[here].
+* Generation of a **Java CRUD application based on link:https://github.com/oasp/[OASP4] architecture** including all software-layers on the server plus code for js-clients (AngularJs + SenchaJs). You can find details link:usecases_OASP[here].
 * Generation of a *Java CRUD application according to the Register Factory architecture*. Hibernate entities were the input for the generation.
 * Generation of an *additional Java type hierarchy on top of existing Java classes* in combination with additional methods to be integrated in the modified classes. Input and output were also here the Hibernate entites. 
 * Generation of *hash- and equals-methods* as well as copy constructors dependending on the field types of the input Java class. Furthermore CobiGen is able to re-generate these methods/constructors triggered by the user, i.e, when fields have been changed.
