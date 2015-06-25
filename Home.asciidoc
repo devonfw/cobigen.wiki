@@ -6,7 +6,7 @@ toc::[]
 == What is CobiGen?
 
 CobiGen is a generic generator for coping with generation tasks in Java projects.
-Due to a template-based generation approach, CobiGen is able to generate any text-based documents and document fragments. All CobiGen needs is a valid input file like a Java class and templates, which specify the text to be generated. See our xref:anchor-1[CobiGen applications] for examples what CobiGen could do for you and your project!
+Due to a template-based generation approach, CobiGen is able to generate any text-based documents and document fragments. All CobiGen needs is a valid input file like a Java class and templates, which specify the text to be generated. See our link:#current-and-past-cobigen-applications-a-selection[CobiGen applications] for examples what CobiGen could do for you and your project!
 
 **Input:**
 
@@ -26,8 +26,6 @@ Due to a template-based generation approach, CobiGen is able to generate any tex
 * CobiGen provides an Eclipse integration
 * CobiGen comes with an extensive documentation for users and developers
 * Projects using CobiGen will benefit from all maintenance updates 
-
-[[anchor-1]]
 
 == Current and past CobiGen applications (a selection)
 
