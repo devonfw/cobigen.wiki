@@ -1,4 +1,4 @@
-= CRUD application based on OASP4 architecture
+= CRUD application based on OASP architecture
 
 :toc:
 toc::[]
