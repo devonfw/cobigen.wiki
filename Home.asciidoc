@@ -29,7 +29,7 @@ Due to a template-based generation approach, CobiGen is able to *generate any te
 
 == Current and past CobiGen applications (a selection)
 
-* Generation of a **Java CRUD application based on link:https://github.com/oasp/oasp4j[OASP4] architecture** including all server layers together with a client application. You can find details link:usecases_OASP[here].
+* Generation of a **Java CRUD application based on link:https://github.com/oasp/[OASP4] architecture** including all server layers together with a client application. You can find details link:usecases_OASP[here].
 * Generation of a *Java CRUD application according to the Register Factory architecture*. Hibernate entities were the input for the generation.
 * Generation of an *additional Java type hierarchy on top of existing Java classes* in combination with additional methods to be integrated in the modified classes. Input and output were also here the Hibernate entites. 
 * Generation of *hash- and equals-methods* as well as copy constructors dependending on the field types of the input Java class. Furthermore CobiGen is able to re-generate these methods/constructors triggered by the user, i.e, when fields have been changed.
