@@ -4,7 +4,9 @@
 == Introduction
 This document contains the documentation of the CobiGen core module as well as all CobiGen plug-ins and the CobiGen eclipse integration.
 
-**Current:**
+include::Home[]
+
+**Current versions:**
 
 * CobiGen - Eclipse Plug-in v1.4.0
 * CobiGen - Maven Build Plug-in v1.0.0
@@ -55,7 +57,9 @@ include::cobigen-maven_configuration[]
 :leveloffset: 0
 == Eclipse Plug-in
 :leveloffset: 2
-include::cobigen-eclipse_installation_and_usage[]
+include::cobigen-eclipse_installation[]
+
+include::cobigen-eclipse_usage[]
 
 include::cobigen-eclipse_logging[]
 
