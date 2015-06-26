@@ -1,7 +1,7 @@
-= CobiGen - Code-based incremental Generator
-
 :toc:
 toc::[]
+
+= CobiGen - Code-based incremental Generator
 
 == What is CobiGen?
 
