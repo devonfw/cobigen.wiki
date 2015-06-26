@@ -1,9 +1,9 @@
 :toc:
 toc::[]
 
-= Shared Service
+= Local Shared Service in Germany
 
-As a generic generation tool, CobiGen has been established as the basis for a new Shared Service. 
+As a generic generation tool, CobiGen has been established as the basis for a new Shared Service in Germany. 
 
 *Service offer: development of a project-specific generator at a fixed price*
 
