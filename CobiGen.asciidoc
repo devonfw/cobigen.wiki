@@ -4,6 +4,7 @@
 == Introduction
 This document contains the documentation of the CobiGen core module as well as all CobiGen plug-ins and the CobiGen eclipse integration.
 
+:leveloffset: 2
 include::Home[]
 
 **Current versions:**
