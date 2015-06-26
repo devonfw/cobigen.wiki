@@ -1,11 +1,8 @@
 = CobiGen -- Code-based incremental Generator
 
 [preface]
-== Introduction
+== Document Description
 This document contains the documentation of the CobiGen core module as well as all CobiGen plug-ins and the CobiGen eclipse integration.
-
-:leveloffset: 2
-include::Home[]
 
 **Current versions:**
 
@@ -26,6 +23,9 @@ include::Home[]
 * Fabian Kreis <fabian.kreis@capgemini.com>
 
 :toc:
+
+:leveloffset: 2
+include::Home[]
 
 :leveloffset: 1
 include::mgmt_license-agreement[]
