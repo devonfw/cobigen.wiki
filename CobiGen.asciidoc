@@ -69,3 +69,6 @@ include::cobigen-eclipse_logging[]
 include::cobigen-templates_helpful-links[]
 
 :leveloffset: 0
+== CobiGen Use Cases
+:leveloffset: 2
+include::usecases_OASP[]
