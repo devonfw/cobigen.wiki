@@ -150,7 +150,7 @@ Furthermore, when providing a `Class<?>` object as input, the Java Plug-in will 
 As stated before both inputs (`Class<?>` objects and `JavaClass` objects ) have their restrictions according to model building. In the following these restrictions are listed for both models, the ParsedJava Model which results from an `JavaClass` input and the RefelctedJava Model, which results from a Class<?>` input.
 
 ===== Parsed Model
-* annotations of the input’s supertype are not accessible due to restrictions in the http://qdox.codehaus.org/[QDox] library. So `pojo.methodAccessibleFields[i].annotations` will always be empty.
+* annotations of the input’s supertype are not accessible due to restrictions in the http://qdox.codehaus.org/[QDox] library. So `pojo.methodAccessibleFields[i].annotations` will always be empty for super type fields.
 * annotations’s parameter values are available as Strings only (e.g. the Boolean value `true` is transformed into `“true”`). This also holds for the Reflected Model.
 * fields of “supersupertypes” of the input JavaClass are not available at all. So `pojo.methodAccessibleFields` will only contain the input type’s and the direct superclass’s fields.
 * [resolved, since cobigen-javaplugin 1.3.1] field types of supertypes are always canonical. So `pojo.methodAccessibleFields[i].type` will always provide the same value as `pojo.methodAccessibleFields[i].canonicalType` (e.g. `java.lang.String` instead of the expected `String`)
