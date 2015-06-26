@@ -24,7 +24,7 @@ This document contains the documentation of the CobiGen core module as well as a
 
 :toc:
 
-:leveloffset: 2
+:leveloffset: 1
 include::Home[]
 
 :leveloffset: 1
