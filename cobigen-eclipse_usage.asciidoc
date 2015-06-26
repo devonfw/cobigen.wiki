@@ -54,7 +54,7 @@ The first step is to check whether there are templates available. If this check 
 
 image:images/health_check_no_templates.png [no Templates]
 
-This means that there is no Project available with the name _Cobigen\_Templates_. In this case it might be necessary to import such a template project. For more information see https://github.com/devonfw/tools-cobigen/wiki/cobigen-eclipse_installation[Eclipse Installation]
+This means that there is no Project available with the name _Cobigen_Templates_. In this case it might be necessary to import such a template project. For more information see https://github.com/devonfw/tools-cobigen/wiki/cobigen-eclipse_installation[Eclipse Installation]
 
 The second step is to check whether the template project includes a valid _context.xml_. If this check fails you see the following message:
 
