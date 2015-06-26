@@ -58,7 +58,7 @@ This means that there is no Project available with the name _Cobigen_Templates_.
 
 The second step is to check whether the template project includes a valid _context.xml_. If this check fails you see the following message:
 
-image:images/health_check_invalid_config.png [invalid config]
+image:images/health_check_invalid_config.png[invalid config]
 
 This means that either your _config.xml_ does not exist (or has another name) or it is not valid.
 It might also happen that you see the following message:
