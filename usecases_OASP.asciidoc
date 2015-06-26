@@ -1,7 +1,7 @@
-= CRUD application based on OASP architecture
-
 :toc:
 toc::[]
+
+= CRUD application based on OASP architecture
 
 == Generate a CRUD application based on OASP
 
