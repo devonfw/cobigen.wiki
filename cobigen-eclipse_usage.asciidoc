@@ -45,14 +45,14 @@ Initially all possible files to be generated will be selected.
 == Health Check
 To check whether CobiGen can run appropriately for the selected element(s) the user can perform a _Health Check_ clicking on the respective menu entry.
 
-image:https://cloud.githubusercontent.com/assets/1427255/8206537/c9e500aa-14fa-11e5-9f54-7e8f5e9a9e2b.png [start 
+image:https://cloud.githubusercontent.com/assets/1427255/8206537/c9e500aa-14fa-11e5-9f54-7e8f5e9a9e2b.png[start 
 Health Check]
 
 The check includes 3 steps. As long as any of these steps fail, the _Generate_ button is grayed out.
 
 The first step is to check whether there are templates available. If this check fails you see the following message:
 
-image:images/health_check_no_templates.png [no Templates]
+image:images/health_check_no_templates.png[no Templates]
 
 This means that there is no Project available with the name _Cobigen_Templates_. In this case it might be necessary to import such a template project. For more information see https://github.com/devonfw/tools-cobigen/wiki/cobigen-eclipse_installation[Eclipse Installation]
 
@@ -63,24 +63,24 @@ image:images/health_check_invalid_config.png[invalid config]
 This means that either your _config.xml_ does not exist (or has another name) or it is not valid.
 It might also happen that you see the following message:
 
-image:images/health_check_old_context.png [outdated config]
+image:images/health_check_old_context.png[outdated config]
 
 This means that your _config.xml_ is available with the correct name but is outdated (belongs to an older CobiGen version). In this case just click on _Upgrade Context Configuration_ to get the latest version.
 
 The third step checks whether there are templates for the selected element(s). If this check fails you see the following message:
 
-image:images/health_check_no_matching_triggers.png [no triggers]
+image:images/health_check_no_matching_triggers.png[no triggers]
 
 This means, that there are no templates found which match the selection. The reason might be that your selection is faulty or that you imported the wrong template project (e.g. you are working on a OASP project, but imported the Templates for the Register Factory).
 
 If all the checks are passed you see the following message:
 
-image:images/health_check_all_OK.png [OK]
+image:images/health_check_all_OK.png[OK]
 
 In this case everything is OK and the _Generate_ button is not grayed out anymore so thtat you are able to trigger it and see the generation wizard (see above).
 You also have the opportunity  to do an _Advanced Health Check_:
 
-image:images/health_check_advanced_up_to_date.png [advanced check]
+image:images/health_check_advanced_up_to_date.png[advanced check]
 
 
 
