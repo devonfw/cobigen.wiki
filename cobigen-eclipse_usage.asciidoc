@@ -48,7 +48,7 @@ To check whether CobiGen can run appropriately for the selected element(s) the u
 image:https://cloud.githubusercontent.com/assets/1427255/8206537/c9e500aa-14fa-11e5-9f54-7e8f5e9a9e2b.png[start 
 Health Check]
 
-The check includes 3 steps. As long as any of these steps fail, the _Generate_ button is grayed out.
+The check includes 3 steps. As long as any of these steps fails, the _Generate_ button is grayed out.
 
 The first step is to check whether there are templates available. If this check fails you see the following message:
 
@@ -77,7 +77,7 @@ If all the checks are passed you see the following message:
 
 image:images/health_check_all_OK.png[OK]
 
-In this case everything is OK and the _Generate_ button is not grayed out anymore so thtat you are able to trigger it and see the generation wizard (see above).
+In this case everything is OK and the _Generate_ button is not grayed out anymore so that you are able to trigger it and see the generation wizard (see above).
 You also have the opportunity  to do an _Advanced Health Check_:
 
 image:images/health_check_advanced_up_to_date.png[advanced check]
