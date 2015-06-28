@@ -1,16 +1,36 @@
 :toc:
 toc::[]
 
-= CRUD application based on OASP architecture
+= General use cases 
 
-== Generate a CRUD application based on OASP
+In addition to the link:Home#selection-of-current-and-past-cobigen-applications[selection of CobiGen applications] introduced before, this chapter provides a more detailed overview about the currently implemented and maintained general use cases. These can be used by any project following a supported reference architecture as e.g. the ink:https://github.com/oasp/[OASP] or link:http://www.bva.bund.de/SharedDocs/Downloads/DE/BIT/RegisterFactory/Whitepaper_Register_Factory.html[Register Factory].
+
+== OASP architecture
 
 With our templates for link:https://github.com/oasp/[OASP], you can generate a whole CRUD application from a single Entity class. You save the effort for creating, DAOs, Transfer Objects, simple CRUD use cases with REST services and even the client application can be generated.
 
-===  Server - OASP4J
+===  CRUD server application for OASP4J
 
 For the server, the required files for all architectural layers (Data access, logic, and service layer) can be created based on your Entity class. After the generation, you have CRUD functionality for the entity from bottom to top which can be accessed via a RESTful web service. Details are provided in the link:https://github.com/devonfw/devon/wiki/tutorial-devon-generator[Devon wiki].
 
-=== Client - OASP4JS
+=== CRUD client application for OASP4JS
 
 Based on the REST services on the server, you can also generate an link:https://angularjs.org/[Angular] client based on link:https://github.com/oasp/oasp4js[OASP4JS]. With the help of link:https://nodejs.org/[Node.js], you have a working client application for displaying your entities within minutes!
+
+=== Testdata Builder for OASP4J
+
+Generating a builder pattern for POJOs to easily create test data in your tests.
+
+.Builder pattern example
+```java
+Person person = new PersonBuilder()
+                .firstname("Heinz")
+                .lastname("Erhardt")
+                .birthyear(1909)
+                .personDescription(
+                    new PersonDescriptionBuilder().eyecolor("brown")
+                        .skin("white").chin("small")
+                        .nose("flat,wide").createNew())
+                .addChild(
+                    new PersonBuilder()[...].createNew()).createNew();
+```
