@@ -3,6 +3,9 @@
 * link:mgmt_license-agreement[License Agreement]
 * link:mgmt_shared-service[Shared Service]
 
+=== CobiGen Use Cases
+* link:usecases_OASP[CRUD Generation for OASP]
+
 === CobiGen
 * link:cobigen-core_configuration[Configuration]
 
@@ -26,6 +29,3 @@
 * link:cobigen-documentation[Documentation]
 * link:mgmt_dependency-and-license-tracking[License tracking of dependencies]
 * link:mgmt_ide-setup[IDE-Setup]
-
-=== CobiGen Use Cases
-* link:usecases_OASP[CRUD Generation for OASP]
