@@ -170,9 +170,15 @@ toc::[]
 |=============================================
 
 === cobigen-core v2.1.0
-
 [options="header"]
 |=============================================
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
 | added | dozer | 5.5.1 | Apache License 2.0 | http://dozer.sourceforge.net/license.html
+|=============================================
+
+=== cobigen-javaplugin v1.3.1
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| updated | QDox | 2.0-M3 |  | 
 |=============================================
