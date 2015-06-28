@@ -43,47 +43,56 @@ Initially all possible files to be generated will be selected.
 
 
 == Health Check
-To check whether CobiGen can run appropriately for the selected element(s) the user can perform a _Health Check_ clicking on the respective menu entry.
+To check whether CobiGen runs appropriately for the selected element(s) the user can perform a _Health Check_ by activating the respective menu entry as shown below.
 
-image:https://cloud.githubusercontent.com/assets/1427255/8206537/c9e500aa-14fa-11e5-9f54-7e8f5e9a9e2b.png[start 
-Health Check]
+image:images/health_check_menu_entry.png[start Health Check]
 
-The check includes 3 steps. As long as any of these steps fails, the _Generate_ button is grayed out.
+The simple _Health Check_ includes 3 checks. As long as any of these steps fails, the _Generate_ menu entry is grayed out.
 
-The first step is to check whether there are templates available. If this check fails you see the following message:
+The first step is to check whether the generation configuration is available at all. If this check fails you will see the following message:
 
 image:images/health_check_no_templates.png[no Templates]
 
-This means that there is no Project available with the name _Cobigen_Templates_. In this case it might be necessary to import such a template project. For more information see https://github.com/devonfw/tools-cobigen/wiki/cobigen-eclipse_installation[Eclipse Installation]
+This indicates, that there is no Project named _CobiGen_Templates_ available in the current workspace. To run CobiGen appropriately, it is necessary to have a configuration project named _CobiGen_Templates_ imported into your workspace. For more information see chapter link:cobigen-eclipse_installation#Installation-steps[Eclipse Installation].
 
-The second step is to check whether the template project includes a valid _context.xml_. If this check fails you see the following message:
+The second step is to check whether the template project includes a valid _context.xml_. If this check fails, you will see the following message:
 
 image:images/health_check_invalid_config.png[invalid config]
 
-This means that either your _config.xml_ does not exist (or has another name) or it is not valid.
-It might also happen that you see the following message:
+This means that either your _context.xml_ 
+
+* does not exist (or has another name)
+* or it is not valid one in any released version of CobiGen
+* or there is simply no automatic routine of upgrading your context configuration to a valid state.
+
+If all this is not the case, such as, there is a _context.xml_, which can be successfully read by CobiGen, you might get the following information:
 
 image:images/health_check_old_context.png[outdated config]
 
-This means that your _config.xml_ is available with the correct name but is outdated (belongs to an older CobiGen version). In this case just click on _Upgrade Context Configuration_ to get the latest version.
+This means that your _context.xml_ is available with the correct name but it is outdated (belongs to an older CobiGen version). In this case just click on _Upgrade Context Configuration_ to get the latest version. 
 
-The third step checks whether there are templates for the selected element(s). If this check fails you see the following message:
+____
+*Remark:* This will create a backup of your current context configuration and converts your old configuration to the new format. The upgrade will remove all comments from the file, which could be retrieved later on again from the backup.
+If the creation of the backup fails, you will be asked to continue or to abort.
+____
+
+The third step checks whether there are templates for the selected element(s). If this check fails, you will see the following message:
 
 image:images/health_check_no_matching_triggers.png[no triggers]
 
-This means, that there are no templates found which match the selection. The reason might be that your selection is faulty or that you imported the wrong template project (e.g. you are working on a OASP project, but imported the Templates for the Register Factory).
+This indicates, that there no trigger has been activated, which matches the current selection. The reason might be that your selection is faulty or that you imported the wrong template project (e.g. you are working on a OASP project, but imported the Templates for the Register Factory). If you are a template developer, have a look at the  link:cobigen-core_configuration#trigger-node[trigger configuration] and at the corresponding available plug-in implementations of triggers, like e.g., link:cobigen-javaplugin#Trigger-extension[Java Plug-in] or link:cobigen-xmlplugin#Trigger-extension[XML Plug-in].
 
 If all the checks are passed you see the following message:
 
 image:images/health_check_all_OK.png[OK]
 
-In this case everything is OK and the _Generate_ button is not grayed out anymore so that you are able to trigger it and see the generation wizard (see above).
-You also have the opportunity  to do an _Advanced Health Check_:
+In this case everything is OK and the _Generate_ button is not grayed out anymore so that you are able to trigger it and see the xref:simple-mode[generation wizard].
+
+In addition to the basic check of the context configuration, you also have the opportunity to perform an  _Advanced Health Check_, which will check all available templates configurations (_templates.xml_) of path-depth=1 from the configuration project root according to their compatibility.
 
 image:images/health_check_advanced_up_to_date.png[advanced check]
 
-
-
+Analogous to the upgrade of the _context configuration_, the _Advanced Health Check_ will also provide upgrade functionality for _templates configurations_ if available.
 
 
 
