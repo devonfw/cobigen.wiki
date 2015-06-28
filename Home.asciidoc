@@ -7,7 +7,7 @@ toc::[]
 == Overview
 
 CobiGen is a *generic incremental generator* for end to end code generation tasks, mostly used in Java projects.
-Due to a template-based approach, CobiGen *generates any set of text-based documents and document fragments*. See xref:selection-of-current-and-past-cobigen-applications[CobiGen applications] for examples how CobiGen has been used in the past and how it could help your project!
+Due to a template-based approach, CobiGen *generates any set of text-based documents and document fragments*.
 
 **Input:**
 
@@ -32,7 +32,7 @@ Due to a template-based approach, CobiGen *generates any set of text-based docum
 
 General applications:
 
-* Generation of a **Java CRUD application based on link:https://github.com/oasp/[OASP] architecture** including all software-layers on the server plus code for js-clients (AngularJs + SenchaJs). You can find details link:usecases_OASP[here].
+* Generation of a **Java CRUD application based on link:https://github.com/oasp/[OASP] architecture** including all software-layers on the server plus code for js-clients (AngularJs + SenchaJs). You can find details link:cobigen-usecases[here].
 * Generation of a *Java CRUD application according to the Register Factory architecture*. Persistence entities are the input for generation.
 * Generation of *builder classes for generating testdata* for JUnit-Tests. Input are the persistence entities.
 
