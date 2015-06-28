@@ -16,7 +16,7 @@ Due to a template-based approach, CobiGen *generates any set of text-based docum
 
 **Output:**
 
-* any text-based document or document fragments depending on template
+* any text-based document or document fragments specified by templates
 
 == Features and Characteristics
 
