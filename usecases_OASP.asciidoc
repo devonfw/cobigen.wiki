@@ -5,7 +5,7 @@ toc::[]
 
 In addition to the link:Home#selection-of-current-and-past-cobigen-applications[selection of CobiGen applications] introduced before, this chapter provides a more detailed overview about the currently implemented and maintained general use cases. These can be used by any project following a supported reference architecture as e.g. the ink:https://github.com/oasp/[OASP] or link:http://www.bva.bund.de/SharedDocs/Downloads/DE/BIT/RegisterFactory/Whitepaper_Register_Factory.html[Register Factory].
 
-== OASP architecture
+== Open Application Standard Platform
 
 With our templates for link:https://github.com/oasp/[OASP], you can generate a whole CRUD application from a single Entity class. You save the effort for creating, DAOs, Transfer Objects, simple CRUD use cases with REST services and even the client application can be generated.
 
@@ -34,3 +34,13 @@ Person person = new PersonBuilder()
                 .addChild(
                     new PersonBuilder()[...].createNew()).createNew();
 ```
+
+== Register Factory
+
+===  CRUD server application
+
+Generates a CRUD application with persistence entites as inputs. This includes DAOs, TOs, use cases, as well as a CRUD JSF user interface if needed.
+
+===  Testdata Builder
+
+Analogous to xref:Testdata-Builder-for-OASP4J[Testdata Builder for OASP4J]
