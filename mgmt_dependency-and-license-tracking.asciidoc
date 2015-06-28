@@ -182,3 +182,11 @@ toc::[]
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
 | updated | QDox | 2.0-M3 |  | 
 |=============================================
+
+=== cobigen-eclipse v1.4.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| changed | cobigen-core | 2.1.0 |  | 
+| changed | cobigen-javaplugin | 1.3.1 |  | 
+|=============================================
