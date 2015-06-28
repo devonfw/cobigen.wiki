@@ -1,3 +1,5 @@
+= Guide to the Reader
+
 Dependent on the intention you are reading this document, you might be most interested in the following chapters:
 
 * If this is *your first contact with CobiGen*, you will be interested in the link:Home[general purpose] of CobiGen, in the link:mgmt_license agreement[licensing of CobiGen], as well as in the link:mgmt_shared service[Shared Service] provided for CobiGen. Additionally, there are some link:cobigen-usecases[general use cases], which are currently implemented and maintained to be used out of the box.
