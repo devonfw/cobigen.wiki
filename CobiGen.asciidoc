@@ -24,11 +24,12 @@ This document contains the documentation of the CobiGen core module as well as a
 * Lukas Görlach <lukas.goerlach@capgemini.com>
 * Marco Rose <marco.rose@capgemini.com>
 
-:toc:
-
 :leveloffset: 0
 include::Guide-to-the-Reader[]
 
+:toc:
+
+:leveloffset: 1
 include::Home[]
 
 include::mgmt_license-agreement[]
