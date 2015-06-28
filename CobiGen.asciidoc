@@ -33,7 +33,7 @@ include::mgmt_license-agreement[]
 
 include::mgmt_shared-service[]
 
-include::usecases_OASP[]
+include::cobigen-usecases[]
 
 :leveloffset: 0
 == CobiGen
