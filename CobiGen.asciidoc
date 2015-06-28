@@ -21,18 +21,19 @@ This document contains the documentation of the CobiGen core module as well as a
 
 * Malte Brunnlieb <malte.brunnlieb@capgemini.com>
 * Fabian Kreis <fabian.kreis@capgemini.com>
+* Lukas Görlach <lukas.goerlach@capgemini.com>
+* Marco Rose <marco.rose@capgemini.com>
 
 :toc:
 
 :leveloffset: 1
 include::Home[]
 
-:leveloffset: 1
 include::mgmt_license-agreement[]
 
-<<<<
-
 include::mgmt_shared-service[]
+
+include::usecases_OASP[]
 
 :leveloffset: 0
 == CobiGen
@@ -68,8 +69,3 @@ include::cobigen-eclipse_logging[]
 == Template Development
 :leveloffset: 2
 include::cobigen-templates_helpful-links[]
-
-:leveloffset: 0
-== CobiGen Use Cases
-:leveloffset: 2
-include::usecases_OASP[]
