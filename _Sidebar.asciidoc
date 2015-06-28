@@ -6,11 +6,9 @@
 === CobiGen Use Cases
 * link:usecases_OASP[CRUD Generation for OASP]
 
-=== CobiGen
-* link:cobigen-core_configuration[Configuration]
-
-=== Maven Build Plug-in
-* link:cobigen-maven_configuration[Configuration]
+=== Configuration
+* link:cobigen-core_configuration[CobiGen Configuration]
+* link:cobigen-maven_configuration[Maven Build Plug-in Configuration]
 
 === Eclipse Plug-in
 * link:cobigen-eclipse_installation[Installation]
