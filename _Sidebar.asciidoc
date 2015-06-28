@@ -2,9 +2,7 @@
 * link:Home[Introduction]
 * link:mgmt_license-agreement[License Agreement]
 * link:mgmt_shared-service[Shared Service]
-
-=== CobiGen Use Cases
-* link:usecases_OASP[CRUD Generation for OASP]
+* link:cobigen-usecases[General CobiGen Use Cases]
 
 === Configuration
 * link:cobigen-core_configuration[CobiGen Configuration]
