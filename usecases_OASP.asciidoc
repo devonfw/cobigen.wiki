@@ -43,4 +43,4 @@ Generates a CRUD application with persistence entites as inputs. This includes D
 
 ===  Testdata Builder
 
-Analogous to xref:Testdata-Builder-for-OASP4J[Testdata Builder for OASP4J]
+Analogous to xref:testdata-builder-for-oasp4j[Testdata Builder for OASP4J]
