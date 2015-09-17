@@ -198,3 +198,19 @@ toc::[]
 | updated | cobigen-core | 2.1.0 |  | 
 | updated | cobigen-javaplugin | 1.3.1 |  | 
 |=============================================
+
+=== cobigen-xmlplugin v2.2.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| updated | cobigen-core | 1.2.0 |  | 
+| removed | module-core | 3.1 |  |
+| removed | module-xml_merge-common | 3.2 |  |
+| removed | javax.inject | 1 |  |
+| removed | jdom | 1.1.3 |  |
+| added | xml-law-merger | 0.0.1 |  |
+| transitive | sax | 2.0.1 |  |
+| transitive | jdom2 | 2.0.6 |  |
+| transitive | jaxen | 1.1.6 |  |
+| transitive | mockito-core | 1.10.19 |  |
+|=============================================
