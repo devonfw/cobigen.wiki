@@ -221,3 +221,12 @@ toc::[]
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
 | updated | freemarker | 2.3.23 | Apache License 2.0 | http://freemarker.org/LICENSE.txt
 |=============================================
+
+=== cobigen-eclipse v1.4.1
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| updated | cobigen-core | 2.1.1 |  | 
+| updated | cobigen-javaplugin | 1.3.2 |  | 
+| added | ant | 1.9.6 | Apache License 2.0 | http://www.apache.org/licenses/LICENSE-2.0.html
+|=============================================
