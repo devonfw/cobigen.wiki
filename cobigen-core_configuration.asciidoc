@@ -195,7 +195,7 @@ The second configuration style for template meta-data is driven by initially sca
                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
                         version="1.2">
     <template-scans>
-        <template-scan templatePath="templates" templateIdPrefix="prefix_" destinationPath="src/main/java"/>
+        <template-scan templatePath="templates" templateNamePrefix="prefix_" destinationPath="src/main/java"/>
     </template-scans>
 </templatesConfiguration>
 ```
@@ -203,7 +203,7 @@ You can specify multiple `<template-scan ...>` nodes for different `templatePath
 
 * The `name` can be specified to later on reference the templates found by a template-scan within an xref:increment-node[increment]. _(since cobigen-core-v2.1.)_
 * The `templatePath` specifys the relative path from the `templates.xml` to the root folder from which the template scan should be performed. 
-* The `templateIdPrefix` defines a common id prefix, which will be added to all found and automatically configured templates.
+* The `templateNamePrefix` defines a common id prefix, which will be added to all found and automatically configured templates.
 * The `destinationPath` defines the root folder all found templates should be generated to, whereas the root folder will be a prefix for all found and automatically configured templates.
 
 A `template-scan` will result in the following **default configuration of templates**. For each file found, new xref:template-node[template] will be created virtually with the following default values:
