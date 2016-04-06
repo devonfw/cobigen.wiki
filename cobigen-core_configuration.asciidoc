@@ -199,7 +199,7 @@ The second configuration style for template meta-data is driven by initially sca
     </template-scans>
 </templatesConfiguration>
 ```
-You can specify multiple `<template-scan ...>` nodes for different `templatePaths` and different `templateIdPrefixes`. 
+You can specify multiple `<template-scan ...>` nodes for different `templatePaths` and different `templateNamePrefixes`. 
 
 * The `name` can be specified to later on reference the templates found by a template-scan within an xref:increment-node[increment]. _(since cobigen-core-v2.1.)_
 * The `templatePath` specifys the relative path from the `templates.xml` to the root folder from which the template scan should be performed. 
@@ -208,7 +208,7 @@ You can specify multiple `<template-scan ...>` nodes for different `templatePath
 
 A `template-scan` will result in the following **default configuration of templates**. For each file found, new xref:template-node[template] will be created virtually with the following default values:
 
-* `id`: file name without `.ftl` extension prefixed by `templateIdPrefix` from `template-scan`
+* `id`: file name without `.ftl` extension prefixed by `templateNamePrefix` from `template-scan`
 * `destinationPath`: relative file path of the file found with the prefix defined by `destinationPath` from `template-scan`. Furthermore,
 ** it is possible to use the syntax for accessing and modifying variables as described for the attribute `destinationPath` of the xref:template-node[template node], besides the only difference, that due to file system restrictions you have to replace all `?`-signs (for built-ins) with `#`-signs.
 ** the files to be scanned, should provide their final file-ending by the following file naming convention: `<filename>.<fileending>.ftl` Thus the file-ending `.ftl` will be removed after generation.
@@ -228,7 +228,7 @@ Additionally to the xref:template-scan-node[template-scan declaration] it is eas
 </templates>
 
 <template-scans>
-    <template-scan templatePath="foo" templateIdPrefix="prefix_" destinationPath="src/main/java/foo"/>
+    <template-scan templatePath="foo" templateNamePrefix="prefix_" destinationPath="src/main/java/foo"/>
 </template-scans>
 ```
 
