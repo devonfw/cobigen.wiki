@@ -3,39 +3,113 @@ toc::[]
 
 = IDE Setup
 
-We are using the ClientPE for development. To get started follow these steps:
+We are using an own eclipse distribution as the oasp4j IDE does not cover eclipse plugin development features, we have to work with. To get started follow these steps:
 
-. Download the latest +client-pe-software-\*.zip+ and +client-pe-scripts-*.zip+ from +\\de-file10\ClientPE\OASP\oasp4j-ide\Releases+
-. Choose a location for your project (e.g. +C:\projects\cobigen+) and extract the downloaded ZIP files via 7-Zip (Extract Here). *Do not* use the Winodws internal ZIP viewer to extract.
-. Create a file named +variables-customized.bat+ in your project location with the following contents:
-[source,bash]
-set MAIN_BRANCH=master
-set SETTINGS_REL_PATH=tools-cobigen\ide-settings
-rem this is optional if you want to keep the maven repository in the default location
-set M2_REPO=%USERPROFILE%/.m2/repository
-set OASP_NEXUS_USER=
-set OASP_NEXUS_PASSWD=
+. Download TODO
+. Create a folder of your choice to store the IDE in. The folder should be located on the root of a drive to not run into "path too long" issues of Windows, which seemingly will never get fixed by Microsoft...
 +
-The +OASP_NEXUS_USER+ and +OASP_NEXUS_PASSWD+ can be retrieved from the developers of CobiGen.
-. Create a new directory 'master' in 'workspaces' (+workspaces\master\+) and clone the git repositories into it.  +
-You should have a structure like this
-+
-* +conf+
-* +scripts+
-* +software+
-* +system+
-* +workspaces+
-** +master+
-*** +tools-cobigen+
-**** +ide-settings+
-**** ...
-*** +tools-cobigen.wiki+
-* +console.bat+
-* ...
-* +variables.bat+
-* +variables-customized.bat+
-+
-. Run the script +create-or-update-workspace.bat+
-. Run the newly created script +eclipse-master.bat+
-. In Eclipse select +File > Import... > Import existing Maven Projects+ and then choose the cloned projects of cobigen from your workspace. *Do not* import the cobigen-eclipse* projects as maven projects. This is not possible due to the Manifest-first build approach of the eclipse plug-in. You might also not want to import all the parent pom projects as well...
-. Now select +File > Import... > Import existing Projects+ in category general and import the cobigen-eclipse* projects as normal eclipse projects. Their eclipse configuration is commited to git.
+[NOTE]
+===============================
+Alternatively, you could also take a folder of your choice and map a new virtual drive to this folder, e.g. by  http://www.ntwind.com/software/utilities/visual-subst.html + 
+Using this solution, make sure, that you mount the folder of your choice permanently by selecting to mount the folder again on boot-time at the bottom of the dialog!
+===============================
+Finally, copy the downloaded 7zip into the target folder and unzip with IMPORTANT! -> "Extract Here":
+ +
+image:images/howtos/ide-setup/01_extract.png[Extract with 7zip]
+ +
+ +
+*The result should look like this:*
+ +
+image:images/howtos/ide-setup/02_extract_result.png[Result of extracted 7zip]
+
+. Go to +/workspaces/CobiGen+ and clone the repository. This tutorial utilizes TortoiseGit. However, you can also use any other tool like SourceTree or a simple GitBash to clone the CobiGen repository. Clone by triggering the explorer's context menu:
+ + 
+image:images/howtos/ide-setup/03_clone_menu.png[Context menu of TortoiseGit]
+ +
+ +
+Clone CobiGen's repository recursively:
+ +
+image:images/howtos/ide-setup/04_clone_https.png[Clone Repo recursively (https)]
+
+. If cloning was successfull, run +update-all-workspaces+ to start the automatic IDE setup:
+ + 
+image:images/howtos/ide-setup/06_update-all-workspaces.png[Run update-all-workspaces script]
+ + 
+ +
+*The result should be something like this*:
+ +
+image:images/howtos/ide-setup/07_update-all-workspaces_out.png[Expected script output]
+ +
+ +
+*The folder structure generated until now should look like this:*
+ +
+image:images/howtos/ide-setup/08_final_folder_tree.png[Resulting folder structure]
+ + 
+ +
+*The final list of scripts should be the following:*
+ + 
+image:images/howtos/ide-setup/08_final_scripts.png[Resulting scripts]
+ +
+Mainly, there are two important scripts for your daily work. First, the +console.bat+ script enables you to start a command line with a preconfigured +PATH+ variable such that you will have the same experiences as in the eclipse IDE itself. Second, the +eclipse-CobiGen.bat+ script will be the script you have to start your eclipse with. It will set the +PATH+ before starting eclipse analogously to what +console.bat+ does.
+
+= Workbench Setup
+
+After setting up the IDE, we finally can start importing all necessary projects. The following steps just show the necessary tasks to do to get the +master+ branch of CobiGen compiled and locally deployed and started in an eclipse distribution. There might be additional tasks to do if compiling any development branch (e.g. mvn install on the root of the cloned repository)
+
+. Start eclipse
+. Import the cobigen-core, all plugins, and cobigen-maven maven modules by triggering the context menu within the package explorer window:
+ + 
+image:images/howtos/ide-setup/09_import_menu.png[Import eclipse menu]
+ +
+ +
+image:images/howtos/ide-setup/10_import_mvn.png[Import eclipse wizard]
+
+. Click +Browse+ and press +OK+ directly without chosing any folder (the default selected folder will do the job).
+ + 
+image:images/howtos/ide-setup/11_import_mvn_browse.png[Browse folder]
+ +
+ +
+image:images/howtos/ide-setup/12_import_mvn_OK.png[Confirm dialog]
+
+. Select the modules to import
+ +
+image:images/howtos/ide-setup/13_import_mvn_projects.png[Select maven modules to import]
+ +
+ +
+*The result should look like this:*
+image:images/howtos/ide-setup/14_import_mvn_out.png[Resulting mvn import]
+ + 
+[NOTE]
+If you face any issue select all projects and press Alt+F5 and confirm the dialog to update all maven projects.
+
+. Now we have to import the cobigen-eclipse project, which has to be done quite differently due to many incompatibilies of the eclipse ecosystem with mvn. Select again +Import+ in the +Package Explorer's+ context menu and import a general project:
+ +
+image:images/howtos/ide-setup/15_import_cobigen-eclipse.png[Import cobigen-eclipse]
+ +
+ +
+ Press again +browse+ as well as confirm the +browse+ dialog without selecting anything as already done before. Select the cobigen-eclipse project:
+ +
+image:images/howtos/ide-setup/16_import_cobigen-eclipse_select.png[Select cobigen-eclipse]
+
+. After confirmation, you will end up with a cobigen-eclipse project struggling with classpath issues.
+ +
+image:images/howtos/ide-setup/17_import_cobigen-eclipse_classpath-error.png[Classpath error]
+ +
+ +
+ This is due to a workaround enabling the use of maven for eclipse plugin development. Thus, we have to make one manual step, whenever we will change the +cobigen-eclipse/pom.xml+. Run the command line from the IDE by utilizing +StartExplorer+ on the cobigen-eclipse project:
+ +
+image:images/howtos/ide-setup/18_import_cobigen-eclipse_startexplorer.png[Run a command line by StartExplorer]
+ +
+ +
+You will end up in a command line at the location you run StartExplorer on via the context menu. 
+
+. Run +mvn clean package+. *This should result in*
+ +
+image:images/howtos/ide-setup/19_import_cobigen-eclipse_out.png[Result of mvn package]
+ +
+ +
+and the +cobigen-eclipse+ should build without any error.
+
+That's it! Finally, you can run the eclipse plugin by selecting the project and running it as an eclipse application. This will start a new eclipse application with the CobiGen eclipse plugin installed:
+ +
+image:images/howtos/ide-setup/21_run_cobigen-eclipse.png[Run cobigen-eclipse]
