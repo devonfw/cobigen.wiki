@@ -5,7 +5,7 @@ toc::[]
 
 We are using an own eclipse distribution as the oasp4j IDE does not cover eclipse plugin development features, we have to work with. To get started follow these steps:
 
-. Download TODO
+. Download the latest IDE release from https://coconet.capgemini.com/sf/go/projects.apps2_devon/frs.cobigen_development_distribution
 . Create a folder of your choice to store the IDE in. The folder should be located on the root of a drive to not run into "path too long" issues of Windows, which seemingly will never get fixed by Microsoft...
 +
 [NOTE]
