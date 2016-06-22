@@ -178,5 +178,6 @@ For XmlGeneratorWrapper, the input must be a single valid XML file. As only has 
 
 === Health Check Action
 
+At the case of Health Check action, a success/error dialog is shown instead of a wizard itself. The *__HealtchCheckHandler.java__* will call the execute method of *__HealthCheck.java__* from the *healthcheck* package. 
 
 
