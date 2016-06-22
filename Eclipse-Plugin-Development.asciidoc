@@ -126,4 +126,35 @@ The command configuration:
     </handler>
 </extension>
 
-As can be seen, to define the commands, the PLUGINID defined at the *__Activator.java__* is used followed of the name of the command
+As can be seen, to define the commands, the *PLUGIN_ID* defined at the *__Activator.java__* is used followed of the name of the command.  Then, a handler from *workbenchcontrol.handler* package is assigned for each command.
+
+After that, is defined the views where we want to show the CobiGen menu as Popup menu.
+(e.g. Project Explorer view)
+[source,xml]
+<extension point="org.eclipse.ui.menus">
+    <menuContribution
+        allPopups="false"
+        locationURI="popup:org.eclipse.ui.navigator.ProjectExplorer#PopupMenu">
+        <separator
+            name="com.capgemini.cobigen.eclipseplugin.separator3"
+            visible="true">
+        </separator>
+        <menu label="CobiGen">
+            <command
+                commandId="com.capgemini.cobigen.eclipseplugin.generate"
+                label="Generate..."
+                style="push">
+            </command>
+            <command
+                commandId="com.capgemini.cobigen.eclipseplugin.health_check"
+                label="Health Check..."
+                style="push">
+            </command>
+        </menu>
+        <separator
+            name="com.capgemini.cobigen.eclipseplugin.separator4"
+            visible="true">
+        </separator>
+    </menuContribution>
+</extension>
+
