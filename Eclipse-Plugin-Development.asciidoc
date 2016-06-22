@@ -60,7 +60,7 @@ The start starts the plugin and loads all the plugins using the PluginRegistry f
 
 How the loadPlugin works is explain deeply at [HERE THE LINK].
 
-The activaotr has a listener that checks continuously  changes on the templates project
+The activaotr has the listener *__ConfigurationProjectListener.java__* from the *workbenchcontrol* package that checks continuously changes on the templates project
 [source,java]
 /** IResourceChangeListener for the configuration project */
 private IResourceChangeListener configurationProjectListener = new ConfigurationProjectListener();
@@ -90,3 +90,4 @@ public void startConfigurationProjectListener() {
             }
         });
     }
+
