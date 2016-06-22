@@ -35,8 +35,6 @@ Main packages and classes:
 *** *__Xml/JavaInputconverter.java:__* Converter to convert the IDE representation of IDE elements to valid input types for the CobiGen generator.
 *** *__Xml/JavaGeneratorWrapper.java:__* 
 
-image:images/howtos/eclipse-pluggin/eclipse-plugin_diag1.png[diagram 1]
-
 == Configuration
 
 === Activator.java
@@ -159,3 +157,26 @@ After that, is defined the views where we want to show the CobiGen menu as Popup
 </extension>
 
 image:images/howtos/eclipse-pluggin/eclipse-plugin_sshot1.png[CobiGen Menu]
+
+== Handlers
+
+The *workbenchcontrol* package provides to the plugin the listener regarding to the templates project, the listener for logging needs and the handler for the two main use cases (Generate and HealthCheck).
+
+=== Generate Action
+
+The wizard launching is the responsibility of the generate handler (*__GenerateHandler.java__*). In case of Generate action and depending of the input provided for that, the handler will create a JavaGeneratorWrapper or XMlGeneratorWrapper object.
+For JavaGeneratorWrapper, if the input is a package or a selection of multiple entity files, the wizard will be launched in batch mode calling the *__GenerateBatchWizard.java__* from the *wizard.generate* package. But if the input is a single entity java class file, it will be launched in normal mode calling the *__GenerateWizard.java__* from the same package.
+
+[NOTE]
+===============================
+For both Wrapper objects, the inputs will be converted to valid inputs for Freemarker
+===============================
+
+image:images/howtos/eclipse-pluggin/eclipse-plugin_diag1.png[diagram 1]
+
+For XmlGeneratorWrapper, the input must be a single valid XML file. As only has a single file as input, the *__GenerateWizard.java__* will be called.
+
+=== Health Check Action
+
+
+
