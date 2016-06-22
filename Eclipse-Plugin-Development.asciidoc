@@ -44,6 +44,12 @@ image:images/howtos/eclipse-pluggin/eclipse-plugin_diag1.png[sdfsdfdsf]
 Activator class is the start point of the plugin. Activator class is loaded initially and it extends the *AbstractUIPlugin*, which tells the Eclipse Run-time that this Plugin is someway related to the Eclipse Platform UI.
 An ID for the plugin is defined for configuration at https://github.com/devonfw/tools-cobigen/wiki/Eclipse-Plugin-Development#plugin-xml[Plugin.xml] needs.
 
+[source,java]
+/**
+* The plug-in ID
+*/
+public static final String PLUGIN_ID = "com.capgemini.cobigen.eclipseplugin"; //$NON-NLS-1$
+
 The overrided start method starts the plugin and loads all the sub-plugins using the PluginRegistry from the core:  
 [source,java]
  @Override
