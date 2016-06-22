@@ -1,0 +1,61 @@
+
+:toc: macro
+toc::[] 
+
+= Eclipse Plugin Development
+
+The Eclipse plugin is where all the other plugins (JavaPlugin, XMLPlugin, PropertyPlugin, TextMerger and the core) are loaded.
+
+== Structure
+
+Main packages and classes:
+
+* *common:* Resources that are common for all classes of the project.
+
+** *__AbstractCobiGenJob.java:__* Abstract long running background job providing exception handling facilities.
+
+** *constants:* Constant variables used during the project
+
+*** *__InfrastructureConstants.java:__* Where *__correlationID__* is defined, used for logging needs.
+*** *__ResourceConstants.java:__* Where *__CONFIG_PROJECT_NAME__* is defined. This variable determines the name of the template project, where the configuration and templates files are. (Default: CobiGen_Templates)
+
+** *exceptions:* Custom exceptions are defined here.
+** *tools:*
+* *generator:* All packages and classes here are relative to the generation process.
+
+** *__GeneratorWrapperFactory.java:__* Generator creation factory, which creates a specific generator instance dependent on the current selection within the eclipse IDE.
+
+** *__AbstractCobiGenWrapper.java:__* Creates and initializes the generator using the configuration specified at the project determined by CONFIG_PROJECT_NAME variable from *__ResourceConstant.java__*
+
+** *__CobiGenWrapper.java:__* Extends *__AbstractCobiGenWrapper.java__*. Wrapper for CobiGen providing an eclipse compliant API. 
+
+** *__AnalizeInputJob.java:__* Job implementation for processing long running operations of CobiGen off the UI thread.
+** *xml/java*:
+
+*** *__Xml/JavaInputconverter.java:__* Converter to convert the IDE representation of IDE elements to valid input types for the CobiGen generator.
+*** *__Xml/JavaGeneratorWrapper.java:__* 
+
+
+
+== Configuration
+
+=== Activator.java
+
+Activator class is the start point of the plugin. Activator class is loaded initially and it extends the *AbstractUIPlugin*, which tells the Eclipse Run-time that this Plugin is someway related to the Eclipse Platform UI.
+
+The start starts the plugin and loads all the plugins using the PluginRegistry from the core:  
+[source,java]
+ @Override
+    public void start(BundleContext context) throws Exception {
+        MDC.put(InfrastructureConstants.CORRELATION_ID, UUID.randomUUID().toString());
+        super.start(context);
+        plugin = this;
+        PluginRegistry.loadPlugin(JavaPluginActivator.class);
+        PluginRegistry.loadPlugin(XmlPluginActivator.class);
+        PluginRegistry.loadPlugin(PropertyMergerPluginActivator.class);
+        PluginRegistry.loadPlugin(TextMergerPluginActivator.class);
+        startConfigurationProjectListener();
+        MDC.remove(InfrastructureConstants.CORRELATION_ID);
+    }
+
+How the loadPlugin works is explain deeply at [HERE THE LINK]
