@@ -169,7 +169,7 @@ For JavaGeneratorWrapper, if the input is a package or a selection of multiple e
 
 [NOTE]
 ===============================
-For both Wrapper objects, the inputs will be converted to valid inputs for Freemarker
+For both Wrapper objects, the inputs will be converted to valid inputs for Freemarker using the *__Xml/JavaInputConverter.java__* from the *generator.xml/java* package.
 ===============================
 
 image:images/howtos/eclipse-pluggin/eclipse-plugin_diag1.png[diagram 1]
