@@ -35,7 +35,7 @@ Main packages and classes:
 *** *__Xml/JavaInputconverter.java:__* Converter to convert the IDE representation of IDE elements to valid input types for the CobiGen generator.
 *** *__Xml/JavaGeneratorWrapper.java:__* 
 
-image:images/howtos/ide-setup/eclipse-pluggin/eclipse-plugin_diag1.png[sdfsdfdsf]
+image:images/howtos/eclipse-pluggin/eclipse-plugin_diag1.png[sdfsdfdsf]
 
 == Configuration
 
