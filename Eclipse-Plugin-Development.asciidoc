@@ -17,7 +17,7 @@ Main packages and classes:
 ** *constants:* Constant variables used during the project
 
 *** *__InfrastructureConstants.java:__* Where *__correlationID__* is defined, used for logging needs.
-*** *__ResourceConstants.java:__* Where *__CONFIG_PROJECT_NAME__* is defined. This variable determines the name of the template project, where the configuration and templates files are. (Default: CobiGen_Templates)
+*** *__ResourceConstants.java:__* Where *__CONFIG_PROJECT_NAME__* is defined. This variable determines the name of the template project, where the configuration and templates files are. (Default: *CobiGen_Templates*)
 
 ** *exceptions:* Custom exceptions are defined here.
 ** *tools:*
@@ -42,8 +42,9 @@ image:images/howtos/eclipse-pluggin/eclipse-plugin_diag1.png[sdfsdfdsf]
 === Activator.java
 
 Activator class is the start point of the plugin. Activator class is loaded initially and it extends the *AbstractUIPlugin*, which tells the Eclipse Run-time that this Plugin is someway related to the Eclipse Platform UI.
+An ID for the plugin is defined for configuration at Plugin.xml needs.
 
-The start starts the plugin and loads all the plugins using the PluginRegistry from the core:  
+The overrided start method starts the plugin and loads all the sub-plugins using the PluginRegistry from the core:  
 [source,java]
  @Override
     public void start(BundleContext context) throws Exception {
@@ -60,7 +61,7 @@ The start starts the plugin and loads all the plugins using the PluginRegistry f
 
 How the loadPlugin works is explain deeply at [HERE THE LINK].
 
-The activaotr has the listener *__ConfigurationProjectListener.java__* from the *workbenchcontrol* package that checks continuously changes on the templates project
+The activator has the listener *__ConfigurationProjectListener.java__* from the *workbenchcontrol* package that checks continuously changes on the templates project
 [source,java]
 /** IResourceChangeListener for the configuration project */
 private IResourceChangeListener configurationProjectListener = new ConfigurationProjectListener();
@@ -91,3 +92,32 @@ public void startConfigurationProjectListener() {
         });
     }
 
+=== Plugin.xml
+
+Plugin.xml file is used to initialize plugin. Here are defined the commands and the handler for each command, and also in wich views should be shown the plugin menu with the commands.
+
+The command configuration:
+
+[source,xml]
+<extension point="org.eclipse.ui.commands">
+    <command
+        id="com.capgemini.cobigen.eclipseplugin.generate"
+        name="Generate">
+    </command>
+    <command
+        id="com.capgemini.cobigen.eclipseplugin.healthy_check"
+        name="Healthy Check">
+    </command>
+</extension>
+<extension point="org.eclipse.ui.handlers">
+    <handler
+        class="com.capgemini.cobigen.eclipse.workbenchcontrol.handler.GenerateHandler"
+        commandId="com.capgemini.cobigen.eclipseplugin.generate">
+    </handler>
+    <handler
+        class="com.capgemini.cobigen.eclipse.workbenchcontrol.handler.HealthCheckHandler"
+        commandId="com.capgemini.cobigen.eclipseplugin.health_check">
+    </handler>
+</extension>
+
+As can be seen, to define the commands, the PLUGINID defined at the *__Activator.java__* is used followed of the name of the command
