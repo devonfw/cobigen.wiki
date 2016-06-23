@@ -182,7 +182,8 @@ At the case of Health Check action, a success/error dialog is shown instead of a
 [source,java]
 try {
     // check configuration project existence
-    generatorConfProj = ResourcesPluginUtil.getGeneratorConfigurationProject(); //That method will throw GeneratorProjectNotExistentException
+    //That method will throw GeneratorProjectNotExistentException
+    generatorConfProj = ResourcesPluginUtil.getGeneratorConfigurationProject(); 
     ...
     ..
     .
@@ -195,4 +196,41 @@ try {
 }
 
 
-If the project exist, but the configuration context file is invalid
+If the project exists, HealthCheck will test if the __context.xml__ file is valid. In case of invalid, HealthCheck will throw and handle the *InvalidConfigurationException* from the core and check if it is possible to upgrade the version of the xml file, showing an __UPGRADE__ button at the dialog. If the upgrade is not possible, will show a dialog message telling the user to check the __context.xml__ file for errors.
+[source,java]
+try {
+   //The Cobigen constructor will throw the InvalidConfigurationException
+   new CobiGen(generatorConfProj.getLocationURI());
+    ...
+    ..
+    .
+} catch (InvalidConfigurationException e) {
+    healthyCheckMessage = firstStep + "OK.";
+    healthyCheckMessage += secondStep + "INVALID!";
+    if (generatorConfProj != null) {
+        Path configurationProject = Paths.get(generatorConfProj.getLocationURI());
+        ContextConfigurationVersion currentVersion = new ContextConfigurationUpgrader()                   
+                                                     .resolveLatestCompatibleSchemaVersion(configurationProject);
+        if (currentVersion != null) {
+            // upgrade possible
+            healthyCheckMessage += "\n\nAutomatic upgrade of the context configuration available.\n" + "Detected: "
+                                   + currentVersion + " / Currently Supported: "
+                                   + ContextConfigurationVersion.getLatest();
+            boolean upgraded = openErrorDialogWithContextUpgrade(healthyCheckMessage, configurationProject);
+
+            if (upgraded) {
+                // re-run Health Check
+                Display.getCurrent().asyncExec(new Runnable() {
+                    @Override
+                    public void run() {
+                        execute();
+                    }
+                });
+            }
+            return;
+        } else {
+            healthyCheckMessage += "\n\nNo automatic upgrade of the context configuration possible. "
+                                   + "Maybe just a mistake in the context configuration?";
+            healthyCheckMessage += "\n\n=> " + e.getLocalizedMessage();
+        }
+}
