@@ -233,3 +233,7 @@ try {
             healthyCheckMessage += "\n\n=> " + e.getLocalizedMessage();
         }
 }
+
+At this point, if all is correct, the user can choose to finish the HealtCheck process or run the Advance Health Check running the *__AdvancedHealthCheck.java__* to check the the validity of template configurations. That check gas three steps:
+. Get configuration resources
+. Determine current state
