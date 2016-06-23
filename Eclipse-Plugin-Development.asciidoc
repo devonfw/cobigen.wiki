@@ -178,6 +178,19 @@ For XmlGeneratorWrapper, the input must be a single valid XML file. As only has 
 
 === Health Check Action Handler
 
-At the case of Health Check action, a success/error dialog is shown instead of a wizard itself. The *__HealtchCheckHandler.java__* will call the execute method of *__HealthCheck.java__* from the *healthcheck* package. 
-
+At the case of Health Check action, a success/error dialog is shown instead of a wizard itself. The *__HealtchCheckHandler.java__* will call the execute method of *__HealthCheck.java__* from the *healthcheck* package. That class will test first if the templates project exists at the workspace opening and error dialog if not by throwing and handling the custom exception *__GeneratorProjectNotExistentException.java__* from the *common.exceptions* package.
+[source,java]
+try {
+    // check configuration project existence
+    generatorConfProj = ResourcesPluginUtil.getGeneratorConfigurationProject();
+    ...
+    ..
+    .
+ } catch (GeneratorProjectNotExistentException e) {
+     LOG.warn("Configuration project not found!", e);
+     healthyCheckMessage = firstStep + "NOT FOUND!\n"
+                           + "=> Please import the configuration project into your workspace as stated in the "
+                           + "documentation of CobiGen or in the one of your project.";
+     PlatformUIUtil.openErrorDialog(HEALTH_CHECK_DIALOG_TITLE, healthyCheckMessage, null);
+}
 
