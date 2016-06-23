@@ -5,6 +5,7 @@ toc::[]
 
 .*Template for release tasks (markdown)*
 ```markdown
+
 **Release tasks:**
 ***1. Preparation***
 * [ ] Check CURRENT_VERSION field and adapt VersionValidator (only cobigen-core)
