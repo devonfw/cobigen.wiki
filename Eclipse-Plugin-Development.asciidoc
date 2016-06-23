@@ -176,6 +176,8 @@ image:images/howtos/eclipse-plugin/eclipse-plugin_diag1.png[diagram 1]
 
 For XmlGeneratorWrapper, the input must be a single valid XML file. As only has a single file as input, the *__GenerateWizard.java__* will be called.
 
+image:images/howtos/eclipse-plugin/eclipse-plugin_diag2.png[diagram 2]
+
 === 3-2. Health Check Action Handler
 
 At the case of Health Check action, a success/error dialog is shown instead of a wizard itself. The *__HealtchCheckHandler.java__* will call the execute method of *__HealthCheck.java__* from the *healthcheck* package. That class will test first if the templates project exists at the workspace opening and error dialog if not by throwing and handling the custom exception *__GeneratorProjectNotExistentException.java__* from the *common.exceptions* package.
@@ -245,7 +247,4 @@ Will check if the template configuration file exists, if it is acccesible and if
 . *Show current status to the user* +
 Will call the *__AdvancedHealthCheckDialog.java__* showing a dialog with the current state of each configuration template, showing an __UPGRADE__ button if the configuration version can be upgraded.
 
-image:images/howtos/eclipse-plugin/eclipse-plugin_diag2.png[diagram 2]
-
 == Wizard Development
-
