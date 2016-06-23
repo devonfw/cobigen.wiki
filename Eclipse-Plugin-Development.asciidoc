@@ -257,3 +257,5 @@ The Wizard class from the *org.eclipse.jface.wizard* package provides the functi
 A wizard contains one or several pages of the type *WizardPage*. Such a page is added to a Wizard object via the `__addPage()__` method.
 
 A *WizardPage* must create a new Composite in its `__createControl()__` method. This new Composite must use the Composite of the method parameter as parent. It also must call the `__setControl()__` method with this new Composite as parameter. If this is omitted, Eclipse will throw an error.
+
+image:images/howtos/eclipse-plugin/eclipse-plugin_diag3.png[Diagram 3]
