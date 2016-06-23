@@ -247,4 +247,6 @@ Will check if the template configuration file exists, if it is acccesible and if
 . *Show current status to the user* +
 Will call the *__AdvancedHealthCheckDialog.java__* showing a dialog with the current state of each configuration template, showing an __UPGRADE__ button if the configuration version can be upgraded.
 
-== Wizard Development
+== 4. Wizard Development
+
+
