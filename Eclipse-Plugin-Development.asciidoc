@@ -16,8 +16,8 @@ Main packages and classes:
 
 ** *constants:* Constant variables used during the project
 
-*** *__InfrastructureConstants.java:__* Where *__correlationID__* is defined, used for logging needs.
-*** *__ResourceConstants.java:__* Where *__CONFIG_PROJECT_NAME__* is defined. This variable determines the name of the template project, where the configuration and templates files are. (Default: *CobiGen_Templates*)
+*** *__InfrastructureConstants.java:__* Where `*__correlationID__*` is defined, used for logging needs.
+*** *__ResourceConstants.java:__* Where `*__CONFIG_PROJECT_NAME__*` is defined. This variable determines the name of the template project, where the configuration and templates files are. (Default: *CobiGen_Templates*)
 
 ** *exceptions:* Custom exceptions are defined here.
 ** *tools:*
@@ -25,7 +25,7 @@ Main packages and classes:
 
 ** *__GeneratorWrapperFactory.java:__* Generator creation factory, which creates a specific generator instance dependent on the current selection within the eclipse IDE.
 
-** *__AbstractCobiGenWrapper.java:__* Creates and initializes the generator using the configuration specified at the project determined by *__CONFIG_PROJECT_NAME__* variable from *__ResourceConstant.java__*
+** *__AbstractCobiGenWrapper.java:__* Creates and initializes the generator using the configuration specified at the project determined by `*__CONFIG_PROJECT_NAME__*` variable from *__ResourceConstant.java__*
 
 ** *__CobiGenWrapper.java:__* Extends *__AbstractCobiGenWrapper.java__*. Wrapper for CobiGen providing an eclipse compliant API. 
 
@@ -48,7 +48,7 @@ An ID for the plugin is defined for configuration at https://github.com/devonfw/
 */
 public static final String PLUGIN_ID = "com.capgemini.cobigen.eclipseplugin"; //$NON-NLS-1$
 
-The overrided start method starts the plugin and loads all the sub-plugins using the PluginRegistry from the core:  
+The overrided `__start()__` method starts the plugin and loads all the sub-plugins using the *PluginRegistry* from the core:  
 [source,java]
  @Override
     public void start(BundleContext context) throws Exception {
@@ -63,7 +63,7 @@ The overrided start method starts the plugin and loads all the sub-plugins using
         MDC.remove(InfrastructureConstants.CORRELATION_ID);
     }
 
-How the loadPlugin works is explain deeply at [HERE THE LINK].
+How the `loadPlugin` works is explain deeply at [HERE THE LINK].
 
 The activator has the listener *__ConfigurationProjectListener.java__* from the *workbenchcontrol* package that checks continuously changes on the templates project
 [source,java]
@@ -124,7 +124,7 @@ The command configuration:
     </handler>
 </extension>
 
-As can be seen, to define the commands, the *PLUGIN_ID* defined at the *__Activator.java__* is used followed of the name of the command.  Then, a handler from *workbenchcontrol.handler* package is assigned for each command.
+As can be seen, to define the commands, the `*PLUGIN_ID*` defined at the *__Activator.java__* is used followed of the name of the command.  Then, a handler from *workbenchcontrol.handler* package is assigned for each command.
 
 After that, is defined the views where we want to show the CobiGen menu as Popup menu.
 (e.g. Project Explorer view)
@@ -241,10 +241,10 @@ try {
 At this point, if all is correct, the user can choose to finish the HealtCheck process or run the Advance Health Check running the *__AdvancedHealthCheck.java__* to check the the validity of template configurations. That check gas three steps:
 
 . *Get configuration resources* +
-Will get the template configuration file from the template folder corresponing to the input of the plugin provided by the triggers defined at the __contex.xml__ file for that input.
+Will get the template configuration file from the template folder corresponding to the input of the plugin provided by the triggers defined at the __contex.xml__ file for that input.
 
 . *Determine current state* +
-Will check if the template configuration file exists, if it is acccesible and if the version is up-to-date allowing upgrading if not.
+Will check if the template configuration file exists, if it is accessible and if the version is up-to-date allowing upgrading if not.
 
 . *Show current status to the user* +
 Will call the *__AdvancedHealthCheckDialog.java__* showing a dialog with the current state of each configuration template, showing an __UPGRADE__ button if the configuration version can be upgraded.
@@ -254,6 +254,6 @@ Will call the *__AdvancedHealthCheckDialog.java__* showing a dialog with the cur
 
 The Wizard class from the *org.eclipse.jface.wizard* package provides the functionality to build custom wizards. This class controls the navigation between the different pages and provides the base user interface, for example, an area for error and information messages.
 
-A wizard contains one or several pages of the type *WizardPage*. Such a page is added to a Wizard object via the __addPage()__ method.
+A wizard contains one or several pages of the type *WizardPage*. Such a page is added to a Wizard object via the `__addPage()__` method.
 
-A *WizardPage* must create a new Composite in its __createControl()__ method. This new Composite must use the Composite of the method parameter as parent. It also must call the __setControl()__ method with this new Composite as parameter. If this is omitted, Eclipse will throw an error.
+A *WizardPage* must create a new Composite in its `__createControl()__` method. This new Composite must use the Composite of the method parameter as parent. It also must call the `__setControl()__` method with this new Composite as parameter. If this is omitted, Eclipse will throw an error.
