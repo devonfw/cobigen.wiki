@@ -235,5 +235,7 @@ try {
 }
 
 At this point, if all is correct, the user can choose to finish the HealtCheck process or run the Advance Health Check running the *__AdvancedHealthCheck.java__* to check the the validity of template configurations. That check gas three steps:
-. Get configuration resources
-. Determine current state
+
+. Get configuration resources +
+Will get the template configuration file from the template folder corresponing to the input of the plugin provided by his triggers.
+. Determine current state +
