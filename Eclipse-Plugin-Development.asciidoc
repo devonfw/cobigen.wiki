@@ -156,7 +156,7 @@ After that, is defined the views where we want to show the CobiGen menu as Popup
     </menuContribution>
 </extension>
 
-image:images/howtos/eclipse-pluggin/eclipse-plugin_sshot1.png[CobiGen Menu]
+image:images/howtos/eclipse-plugin/eclipse-plugin_sshot1.png[CobiGen Menu]
 
 == 3. Handlers
 
@@ -172,7 +172,7 @@ For JavaGeneratorWrapper, if the input is a package or a selection of multiple e
 For both Wrapper objects, the inputs will be converted to valid inputs for Freemarker using the *__Xml/JavaInputConverter.java__* from the *generator.xml/java* package.
 ===============================
 
-image:images/howtos/eclipse-pluggin/eclipse-plugin_diag1.png[diagram 1]
+image:images/howtos/eclipse-plugin/eclipse-plugin_diag1.png[diagram 1]
 
 For XmlGeneratorWrapper, the input must be a single valid XML file. As only has a single file as input, the *__GenerateWizard.java__* will be called.
 
@@ -245,6 +245,7 @@ Will check if the template configuration file exists, if it is acccesible and if
 . *Show current status to the user* +
 Will call the *__AdvancedHealthCheckDialog.java__* showing a dialog with the current state of each configuration template, showing an __UPGRADE__ button if the configuration version can be upgraded.
 
-== Wizard Development
+image:images/howtos/eclipse-plugin/eclipse-plugin_diag2.png[diagram 2]
 
+== Wizard Development
 
