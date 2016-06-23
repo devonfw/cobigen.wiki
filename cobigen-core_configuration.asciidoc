@@ -120,6 +120,7 @@ Such a container might be a package, which encloses multiple types or---more gen
     </triggers>
 </contextConfiguration>
 ```
+
 * The attribute `type` declares a specific type of _matcher_, which has to be provided by the surrounding _trigger interpreter_. Have a look at the plug-in's documentation, which also provides the used trigger type for more information about valid matcher and their functionalities.
 
 * The attribute `value` might contain any information necessary for processing the _matcher's_ functionality. Have a look at the relevant plug-in's documentation for more detail.
