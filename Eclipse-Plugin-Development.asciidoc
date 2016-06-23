@@ -63,7 +63,7 @@ The overrided `__start()__` method starts the plugin and loads all the sub-plugi
         MDC.remove(InfrastructureConstants.CORRELATION_ID);
     }
 
-How the `loadPlugin` works is explain deeply at [HERE THE LINK].
+How the `loadPlugin` works is explained deeply at [HERE THE LINK].
 
 The activator has the listener *__ConfigurationProjectListener.java__* from the *workbenchcontrol* package that checks continuously changes on the templates project
 [source,java]
@@ -258,4 +258,25 @@ A wizard contains one or several pages of the type *WizardPage*. Such a page is 
 
 A *WizardPage* must create a new Composite in its `__createControl()__` method. This new Composite must use the Composite of the method parameter as parent. It also must call the `__setControl()__` method with this new Composite as parameter. If this is omitted, Eclipse will throw an error.
 
+On the CobiGen eclipse-plugin project:
 image:images/howtos/eclipse-plugin/eclipse-plugin_diag3.png[Diagram 3]
+
+=== 4-2. Starting the Wizard
+
+To open a wizard, use the *WizardDialog* class from the *org.eclipse.jface.wizard* package.
+The plugin does that at *__GenerateHandler.java__* as explained previously:
+
+[source,java]
+if (((IStructuredSelection) sel).size() > 1 || (((IStructuredSelection) sel).size() == 1)
+     && ((IStructuredSelection) sel).getFirstElement() instanceof IPackageFragment) {
+     WizardDialog wiz = new WizardDialog(HandlerUtil.getActiveShell(event),
+                        new GenerateBatchWizard(generator));
+     wiz.setPageSize(new Point(800, 500));
+     wiz.open();
+     LOG.info("Generate Wizard (Batchmode) opened.");
+} else if (((IStructuredSelection) sel).size() == 1) {
+     WizardDialog wiz = new WizardDialog(HandlerUtil.getActiveShell(event), new GenerateWizard(generator));
+     wiz.setPageSize(new Point(800, 500));
+     wiz.open();
+     LOG.info("Generate Wizard opened.");
+}
