@@ -250,5 +250,10 @@ Will check if the template configuration file exists, if it is acccesible and if
 Will call the *__AdvancedHealthCheckDialog.java__* showing a dialog with the current state of each configuration template, showing an __UPGRADE__ button if the configuration version can be upgraded.
 
 == 4. Wizard Development
+=== 4-1. Wizard and WizardPages
 
+The Wizard class from the *org.eclipse.jface.wizard* package provides the functionality to build custom wizards. This class controls the navigation between the different pages and provides the base user interface, for example, an area for error and information messages.
 
+A wizard contains one or several pages of the type *WizardPage*. Such a page is added to a Wizard object via the __addPage()__ method.
+
+A *WizardPage* must create a new Composite in its __createControl()__ method. This new Composite must use the Composite of the method parameter as parent. It also must call the __setControl()__ method with this new Composite as parameter. If this is omitted, Eclipse will throw an error.
