@@ -37,7 +37,7 @@ Main packages and classes:
 
 == Configuration
 
-=== Activator.java
+=== Activator java
 
 Activator class is the start point of the plugin. Activator class is loaded initially and it extends the *AbstractUIPlugin*, which tells the Eclipse Run-time that this Plugin is someway related to the Eclipse Platform UI.
 An ID for the plugin is defined for configuration at https://github.com/devonfw/tools-cobigen/wiki/Eclipse-Plugin-Development#plugin-xml[Plugin.xml] needs.
@@ -96,7 +96,7 @@ public void startConfigurationProjectListener() {
         });
     }
 
-=== Plugin.xml
+=== Plugin xml
 
 Plugin.xml file is used to initialize plugin. Here are defined the commands and the handler for each command, and also in wich views should be shown the plugin menu with the commands.
 
