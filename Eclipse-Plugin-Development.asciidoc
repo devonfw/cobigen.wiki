@@ -182,7 +182,7 @@ At the case of Health Check action, a success/error dialog is shown instead of a
 [source,java]
 try {
     // check configuration project existence
-    generatorConfProj = ResourcesPluginUtil.getGeneratorConfigurationProject();
+    generatorConfProj = ResourcesPluginUtil.getGeneratorConfigurationProject(); //That method will throw GeneratorProjectNotExistentException
     ...
     ..
     .
@@ -194,3 +194,5 @@ try {
      PlatformUIUtil.openErrorDialog(HEALTH_CHECK_DIALOG_TITLE, healthyCheckMessage, null);
 }
 
+
+If the project exist, but the configuration context file is invalid
