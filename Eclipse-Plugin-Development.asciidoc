@@ -176,6 +176,8 @@ image:images/howtos/eclipse-plugin/eclipse-plugin_diag1.png[diagram 1]
 
 For XmlGeneratorWrapper, the input must be a single valid XML file. As only has a single file as input, the *__GenerateWizard.java__* will be called.
 
+In summary, this will be the process for the Generate Action before calling the wizard:
+
 image:images/howtos/eclipse-plugin/eclipse-plugin_diag2.png[diagram 2]
 
 === 3-2. Health Check Action Handler
