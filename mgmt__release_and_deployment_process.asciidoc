@@ -2,7 +2,6 @@
 toc::[]
 
 = Release and Deployment Process
-
 .*Template for release tasks (markdown)*
 ```markdown
 
