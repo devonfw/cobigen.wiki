@@ -33,7 +33,7 @@ For maven integration of CobiGen you can include the following build plugin into
 
 **Available phases** are all phases, which already provide compiled sources such that CobiGen can perform reflection on it. Thus possible phases are for example package, site.
 
-== GobiGen Configuration
+== CobiGen Configuration
 
 For generation using the CobiGen maven plug-in, the CobiGen configuration can be provided in two different styles:
 
