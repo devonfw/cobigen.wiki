@@ -6,6 +6,7 @@ toc::[]
 CobiGen will be configured using a configuration folder containing 
 
 * one context configuration
+s
 * x template folder
 * one templates configuration per template folder
 * y templates in each template folder
