@@ -217,7 +217,6 @@ try {
                                    + currentVersion + " / Currently Supported: "
                                    + ContextConfigurationVersion.getLatest();
             boolean upgraded = openErrorDialogWithContextUpgrade(healthyCheckMessage, configurationProject);
-
             if (upgraded) {
                 // re-run Health Check
                 Display.getCurrent().asyncExec(new Runnable() {
