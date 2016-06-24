@@ -278,7 +278,10 @@ image:images/howtos/eclipse-plugin/eclipse-plugin_diag4.png[Diagram 4,width="450
 The first page (__SelectFilesPage__) is composed by two containers:
 
 . Left container - Increment Selector +
-
+* Created as a CustomizedCheckBoxTreeViewer
+* The content provider is a SelectIncrementContentProvider
+* Setting the input will upgrade the labels to show
+* Set CheckStateListener as listener
  
 
 === 4-3. Starting the Wizard
