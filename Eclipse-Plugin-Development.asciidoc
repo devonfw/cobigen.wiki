@@ -293,6 +293,7 @@ CheckStateListener checkListener = new CheckStateListener(cobigenWrapper, this, 
 incrementSelector.addCheckStateListener(checkListener);incrementSelector.expandAll();
 
 . *Right Container - Resources to be generated* +
+* Created as SimulatedCheckBoxTreeViewer if the Customize button is not enabled or as CustomizedCheckBoxTreeViewer if it is.
 * SelectFileContentProvider as content provider.
 * SelectFileLabelProvider as label provider
 * Generation target project as input
