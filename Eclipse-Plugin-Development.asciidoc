@@ -277,7 +277,7 @@ image:images/howtos/eclipse-plugin/eclipse-plugin_diag4.png[Diagram 4,width="450
 
 The first page (__SelectFilesPage__) is composed by two containers:
 
-. Left container - Increment Selector +
+. *Left container - Increment Selector* +
 * Created as a CustomizedCheckBoxTreeViewer
 * The content provider is a SelectIncrementContentProvider
 * Setting the input will upgrade the labels to show
@@ -292,12 +292,17 @@ incrementSelector.getTree().setLayoutData(gd);
 CheckStateListener checkListener = new CheckStateListener(cobigenWrapper, this, batch);
 incrementSelector.addCheckStateListener(checkListener);incrementSelector.expandAll();
 
-. Right Container - Resources to be generated +
+. *Right Container - Resources to be generated* +
 * SelectFileContentProvider as content provider.
 * SelectFileLabelProvider as label provider
 * Generation target project as input
 * Set CheckStateListener as listener
- 
+
+[NOTE]
+===============================
+To know how a content provider works check the official documentation http://help.eclipse.org/mars/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Freference%2Fapi%2Forg%2Feclipse%2Fjface%2Fviewers%2FITreeContentProvider.html[here].
+===============================
+
 
 === 4-3. Starting the Wizard
 
