@@ -248,7 +248,27 @@ Will check if the template configuration file exists, if it is accessible and if
 Will call the *__AdvancedHealthCheckDialog.java__* showing a dialog with the current state of each configuration template, showing an __UPGRADE__ button if the configuration version can be upgraded.
 
 == 4. Wizard Development
-=== 4-1. Wizard and WizardPages
+=== 4-1. Starting the Wizard
+
+To open a wizard, use the *WizardDialog* class from the *org.eclipse.jface.wizard* package.
+The plugin does that at *__GenerateHandler.java__* as previously explained https://github.com/devonfw/tools-cobigen/wiki/Eclipse-Plugin-Development#3-1-generate-action-handler[here]:
+
+[source,java]
+if (((IStructuredSelection) sel).size() > 1 || (((IStructuredSelection) sel).size() == 1)
+     && ((IStructuredSelection) sel).getFirstElement() instanceof IPackageFragment) {
+     WizardDialog wiz = new WizardDialog(HandlerUtil.getActiveShell(event),
+                        new GenerateBatchWizard(generator));
+     wiz.setPageSize(new Point(800, 500));
+     wiz.open();
+     LOG.info("Generate Wizard (Batchmode) opened.");
+} else if (((IStructuredSelection) sel).size() == 1) {
+     WizardDialog wiz = new WizardDialog(HandlerUtil.getActiveShell(event), new GenerateWizard(generator));
+     wiz.setPageSize(new Point(800, 500));
+     wiz.open();
+     LOG.info("Generate Wizard opened.");
+}
+
+=== 4-2. Wizard and WizardPages
 
 The Wizard class from the *org.eclipse.jface.wizard* package provides the functionality to build custom wizards. This class controls the navigation between the different pages and provides the base user interface, for example, an area for error and information messages.
 
@@ -263,7 +283,7 @@ The WizardPage class defines the `canFlipToNextPage()` and `setPageComplete()` m
 
 The Wizard class defines the `canFinish()` method in which you can define if the wizard can be completed. This last method is overrode at *__AbstractGenerateWizard.java__*.
 
-=== 4-2. SelectFilesPage and SelectAttributesPage
+=== 4-3. SelectFilesPage and SelectAttributesPage
 
 In case that has been launched in batch mode, the wizard only will have the select increment and files page (initialized and configured at *__SelectFilePage.java__* from the package *wizard.common*)
 
@@ -273,7 +293,7 @@ The pages of the CobiGen wizard is composed essentially for container. The conta
 
 image:images/howtos/eclipse-plugin/eclipse-plugin_diag4.png[Diagram 4,width="450",link="images/howtos/eclipse-plugin/eclipse-plugin_diag4.png"]
 
-==== 4-2-1. Select Files Page
+==== 4-3-1. Select Files Page
 
 The first page (__SelectFilesPage__) is composed by two containers:
 
@@ -304,28 +324,12 @@ incrementSelector.addCheckStateListener(checkListener);incrementSelector.expandA
 To know how a content provider works check the official documentation http://help.eclipse.org/mars/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Freference%2Fapi%2Forg%2Feclipse%2Fjface%2Fviewers%2FITreeContentProvider.html[here].
 ===============================
 
-==== 4-2-1. Select Attributes Page
+==== 4-3-1. Select Attributes Page
 
 As previously explained, this page is optional, the user can press the Finish button at the previous page. Nevertheless, this page can only be accessed in case of a single entity file as input, never on batch mode.
 
 The container is composed by a single *CheckBoxTableViewer* with a __SelectAttributesContentProvider__ as content provider and a __SelectAttributesLabelProvider__ as label provider.
 
-=== 4-3. Starting the Wizard
+== 5. Finish and perform generation
 
-To open a wizard, use the *WizardDialog* class from the *org.eclipse.jface.wizard* package.
-The plugin does that at *__GenerateHandler.java__* as previously explained https://github.com/devonfw/tools-cobigen/wiki/Eclipse-Plugin-Development#3-1-generate-action-handler[here]:
 
-[source,java]
-if (((IStructuredSelection) sel).size() > 1 || (((IStructuredSelection) sel).size() == 1)
-     && ((IStructuredSelection) sel).getFirstElement() instanceof IPackageFragment) {
-     WizardDialog wiz = new WizardDialog(HandlerUtil.getActiveShell(event),
-                        new GenerateBatchWizard(generator));
-     wiz.setPageSize(new Point(800, 500));
-     wiz.open();
-     LOG.info("Generate Wizard (Batchmode) opened.");
-} else if (((IStructuredSelection) sel).size() == 1) {
-     WizardDialog wiz = new WizardDialog(HandlerUtil.getActiveShell(event), new GenerateWizard(generator));
-     wiz.setPageSize(new Point(800, 500));
-     wiz.open();
-     LOG.info("Generate Wizard opened.");
-}
