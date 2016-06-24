@@ -261,7 +261,20 @@ A *WizardPage* must create a new Composite in its `__createControl()__` method. 
 On the CobiGen eclipse-plugin project:
 image:images/howtos/eclipse-plugin/eclipse-plugin_diag3.png[Diagram 3]
 
-=== 4-2. Starting the Wizard
+The WizardPage class defines the `canFlipToNextPage()` and `setPageComplete()` methods to control if the __NEXT__ or the __FINISH__ button in the wizard becomes active.
+
+The Wizard class defines the `canFinish()` method in which you can define if the wizard can be completed. This last method is override at *__AbstractGenerateWizard.java__*.
+
+=== 4-2. SelectFilesPage and SelectAttributesPage
+
+In case that has been launched in batch mode, the wizard only will have the select increment and files page (initialized and configured at *__SelectFilePage.java__* from the package *wizard.common*)
+
+In case of normal mode with an entity java class as input, the wizard will have an optional second page provided for *__SelectAttributesPage.java__* of the package *wizard.generate.common* for selecting attributes of the entity that will be used for the generation. The page is optional because the user can finish the wizard and perform the generation from the first page.
+
+The pages of the CobiGen wizard is composed essentially for container. The containers have a CheckBoxTreeViewer object, a content provider object and a listener (that defines the behavior of the wizard when a check box is checked or unchecked) The first page (__SelectFilesPage__) is composed by two containers, the left container 
+ 
+
+=== 4-3. Starting the Wizard
 
 To open a wizard, use the *WizardDialog* class from the *org.eclipse.jface.wizard* package.
 The plugin does that at *__GenerateHandler.java__* as previously explained https://github.com/devonfw/tools-cobigen/wiki/Eclipse-Plugin-Development#3-1-generate-action-handler[here]:
@@ -280,3 +293,4 @@ if (((IStructuredSelection) sel).size() > 1 || (((IStructuredSelection) sel).siz
      wiz.open();
      LOG.info("Generate Wizard opened.");
 }
+
