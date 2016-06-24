@@ -387,3 +387,61 @@ protected boolean performGeneration(IProgressMonitor monitor) throws Exception {
 }
 
 Calling the `generate()` method from the *CobiGenWrapper* will call the method with the same name from the core and the generation will begin.
+
+=== 5-2. Batch Mode
+
+At batch mode, the generation job will be instantiaed depending if the selection was a container or a multiple files selection.
+
+[source,java]
+@Override
+protected void generateContents(ProgressMonitorDialog dialog) {
+    List<TemplateTo> templatesToBeGenerated = page1.getTemplatesToBeGenerated();
+    List<String> templateIds = Lists.newLinkedList();
+    for (TemplateTo template : templatesToBeGenerated) {
+        templateIds.add(template.getId());
+    }
+    GenerateBatchSelectionJob job;
+    if (container == null) {
+        job = new GenerateBatchSelectionJob(cobigenWrapper, cobigenWrapper.getTemplates(templateIds),
+                  inputTypes);
+    } else {
+        job = new GenerateBatchSelectionJob(cobigenWrapper, cobigenWrapper.getTemplates(templateIds),
+                  container);
+    }
+    try {
+        dialog.run(true, false, job);
+    } catch (InvocationTargetException e) {
+        LOG.error("An internal error occured while invoking the generation batch job.", e);
+    } catch (InterruptedException e) {
+        LOG.warn("The working thread doing the generation job has been interrupted.", e);
+    }
+}
+
+The `dialog.run(true, false, job)` method will call the `performGeneration()` method from __GenerateBatchSelectionJob.java__
+
+[source,java]
+@Override
+protected boolean performGeneration(IProgressMonitor monitor) throws Exception {
+    LOG.info("Perform generation of contents in batch mode...");
+    if (inputTypes != null && inputTypes.size() == 0 && container == null) {
+        LOG.warn("Generation finished: No inputs provided!");
+        return false;
+    }
+    final IProject proj = cobigenWrapper.getGenerationTargetProject();
+    if (proj != null) {
+        monitor.beginTask("Generating files...", templatesToBeGenerated.size());
+        for (TemplateTo temp : templatesToBeGenerated) {
+            if (temp.getMergeStrategy() == null || temp.getMergeStrategy().equals("override")) {
+                cobigenWrapper.generate(temp, true);
+            } else {
+                cobigenWrapper.generate(temp, false);
+            }
+            monitor.worked(1);
+        }
+        LOG.info("Generation finished successfully.");
+        return true;
+    } else {
+        LOG.warn("Generation finished: No generation target project configured! Potential Bug!");
+        return false;
+    }
+}
