@@ -278,10 +278,10 @@ image:images/howtos/eclipse-plugin/eclipse-plugin_diag4.png[Diagram 4,width="450
 The first page (__SelectFilesPage__) is composed by two containers:
 
 . *Left container - Increment Selector* +
-* Created as a CustomizedCheckBoxTreeViewer
-* The content provider is a SelectIncrementContentProvider
+* Created as a *CustomizedCheckBoxTreeViewer*
+* The content provider is a *SelectIncrementContentProvider*
 * Setting the input will upgrade the labels to show
-* Set CheckStateListener as listener
+* Set *CheckStateListener* as listener
 [source,java]
 incrementSelector = new CustomizedCheckboxTreeViewer(containerLeft);
 incrementSelector.setContentProvider(new SelectIncrementContentProvider());
@@ -293,11 +293,11 @@ CheckStateListener checkListener = new CheckStateListener(cobigenWrapper, this, 
 incrementSelector.addCheckStateListener(checkListener);incrementSelector.expandAll();
 
 . *Right Container - Resources to be generated* +
-* Created as SimulatedCheckBoxTreeViewer if the Customize button is not enabled or as CustomizedCheckBoxTreeViewer if it is.
-* SelectFileContentProvider as content provider.
-* SelectFileLabelProvider as label provider
+* Created as *SimulatedCheckBoxTreeViewer* if the Customize button is not enabled or as *CustomizedCheckBoxTreeViewer* if it is.
+* *SelectFileContentProvider* as content provider.
+* *SelectFileLabelProvider* as label provider
 * Generation target project as input
-* Set CheckStateListener as listener
+* Set *CheckStateListener* as listener
 
 [NOTE]
 ===============================
@@ -308,7 +308,7 @@ To know how a content provider works check the official documentation http://hel
 
 As previously explained, this page is optional, the user can press the Finish button at the previous page. Nevertheless, this page can only be accessed in case of a single entity file as input, never on batch mode.
 
-The container is composed by a single CheckBoxTableViewer with a __SelectAttributesContentProvider__ as content provider and a __SelectAttributesLabelProvider__ as label provider.
+The container is composed by a single *CheckBoxTableViewer* with a __SelectAttributesContentProvider__ as content provider and a __SelectAttributesLabelProvider__ as label provider.
 
 === 4-3. Starting the Wizard
 
