@@ -282,6 +282,17 @@ The first page (__SelectFilesPage__) is composed by two containers:
 * The content provider is a SelectIncrementContentProvider
 * Setting the input will upgrade the labels to show
 * Set CheckStateListener as listener
+[source,java]
+Composite containerLeft = new Composite(sash, SWT.FILL);
+containerLeft.setLayout(new GridLayout(1, false));
+incrementSelector = new CustomizedCheckboxTreeViewer(containerLeft);
+incrementSelector.setContentProvider(new SelectIncrementContentProvider());
+incrementSelector.setInput(cobigenWrapper.getAllIncrements());
+gd = new GridData(GridData.FILL_BOTH);
+gd.grabExcessVerticalSpace = true;
+incrementSelector.getTree().setLayoutData(gd);
+CheckStateListener checkListener = new CheckStateListener(cobigenWrapper, this, batch);
+incrementSelector.addCheckStateListener(checkListener);incrementSelector.expandAll();
  
 
 === 4-3. Starting the Wizard
