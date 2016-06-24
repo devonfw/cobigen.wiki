@@ -334,3 +334,5 @@ The container is composed by a single *CheckBoxTableViewer* with a __SelectAttri
 
 When the user press the Finish button, the generation process will begin. For that, a generation job will be created using as argument a list of templates to be generated retrieving them from the user selection of the first page (Select Files Page).
 The generate wizard will use the *__GenerateSelectionJob.java__* or the *__GenerateBatchSelectionJob.java__* for normal mode or batch mode respectively.
+
+image:images/howtos/eclipse-plugin/eclipse-plugin_diag5.png[Diagram 5,width="450",link="images/howtos/eclipse-plugin/eclipse-plugin_diag5.png"]
