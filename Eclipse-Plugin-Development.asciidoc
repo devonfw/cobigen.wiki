@@ -336,3 +336,54 @@ When the user press the Finish button, the generation process will begin. For th
 The generate wizard will use the *__GenerateSelectionJob.java__* or the *__GenerateBatchSelectionJob.java__* for normal mode or batch mode respectively.
 
 image:images/howtos/eclipse-plugin/eclipse-plugin_diag5.png[Diagram 5,width="450",link="images/howtos/eclipse-plugin/eclipse-plugin_diag5.png"]
+
+=== 5-1. Normal Mode
+[source,java]
+@Override
+protected void generateContents(ProgressMonitorDialog dialog) {
+    if (cobigenWrapper instanceof JavaGeneratorWrapper) {
+        for (String attr : page2.getUncheckedAttributes()) {
+            ((JavaGeneratorWrapper) cobigenWrapper).removeFieldFromModel(attr);
+        }
+    }
+    LOG.info("Start generation process job...");
+    //Here are retrieved the templates to use for the generation selected at the first page
+    GenerateSelectionJob job = new GenerateSelectionJob(cobigenWrapper, page1.getTemplatesToBeGenerated());
+    try {
+        dialog.run(true, false, job);
+    } catch (InvocationTargetException e) {
+        LOG.error("An internal error occured while invoking the generation job.", e);
+    } catch (InterruptedException e) {
+        LOG.warn("The working thread doing the generation job has been interrupted.", e);
+    }
+}
+
+The `dialog.run(true, false, job)` method will call the `performGeneration()` method from __GenerateSelectionJob.java__
+
+[source,java]
+@Override
+protected boolean performGeneration(IProgressMonitor monitor) throws Exception {
+    LOG.info("Perform Generation...");
+    final IProject proj = cobigenWrapper.getGenerationTargetProject();
+    if (proj != null) {
+        monitor.beginTask("Generating files...", templatesToBeGenerated.size());
+        for (TemplateTo template : templatesToBeGenerated) {
+            if (template.getMergeStrategy() == null || template.getMergeStrategy().equals("override")) {
+                cobigenWrapper.generate(template, true);
+            } else {
+                cobigenWrapper.generate(template, false);
+            }
+            monitor.subTask(template.getId());
+            monitor.worked(1);
+        }
+        proj.getProject().refreshLocal(IResource.DEPTH_INFINITE, new NullProgressMonitor());
+        monitor.done();
+        LOG.info("Generation finished successfully.");
+        return true;
+    } else {
+        LOG.warn("Generation finished: No generation target project configured! Potential Bug!");
+        return false;
+    }
+}
+
+Calling the `generate()` method from the *CobiGenWrapper* will call the method with the same name from the core and the generation will begin.
