@@ -283,11 +283,6 @@ The first page (__SelectFilesPage__) is composed by two containers:
 * Setting the input will upgrade the labels to show
 * Set CheckStateListener as listener
 [source,java]
-private CheckboxTreeViewer incrementSelector;
-Label label = new Label(containerLeft, SWT.NONE);
-label.setText("Filter (generation packages):");
-Composite containerLeft = new Composite(sash, SWT.FILL);
-containerLeft.setLayout(new GridLayout(1, false));
 incrementSelector = new CustomizedCheckboxTreeViewer(containerLeft);
 incrementSelector.setContentProvider(new SelectIncrementContentProvider());
 incrementSelector.setInput(cobigenWrapper.getAllIncrements());
@@ -296,6 +291,9 @@ gd.grabExcessVerticalSpace = true;
 incrementSelector.getTree().setLayoutData(gd);
 CheckStateListener checkListener = new CheckStateListener(cobigenWrapper, this, batch);
 incrementSelector.addCheckStateListener(checkListener);incrementSelector.expandAll();
+
+. Right Container - Resources to be generated +
+
  
 
 === 4-3. Starting the Wizard
