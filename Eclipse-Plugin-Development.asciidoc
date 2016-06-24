@@ -156,7 +156,7 @@ After that, is defined the views where we want to show the CobiGen menu as Popup
     </menuContribution>
 </extension>
 
-image:images/howtos/eclipse-plugin/eclipse-plugin_sshot1.png[CobiGen Menu]
+image:images/howtos/eclipse-plugin/eclipse-plugin_sshot1.png[CobiGen Menu,width="450",link="images/howtos/eclipse-plugin/eclipse-plugin_sshot1.png"]
 
 == 3. Handlers
 
