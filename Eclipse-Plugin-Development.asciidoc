@@ -48,7 +48,7 @@ An ID for the plugin is defined for configuration at https://github.com/devonfw/
 */
 public static final String PLUGIN_ID = "com.capgemini.cobigen.eclipseplugin"; //$NON-NLS-1$
 
-The overrided `__start()__` method starts the plugin and loads all the sub-plugins using the *PluginRegistry* from the core:  
+The overrode `__start()__` method starts the plugin and loads all the sub-plugins using the *PluginRegistry* from the core:  
 [source,java]
  @Override
     public void start(BundleContext context) throws Exception {
@@ -238,7 +238,7 @@ try {
         }
 }
 
-At this point, if all is correct, the user can choose to finish the HealtCheck process or run the Advance Health Check running the *__AdvancedHealthCheck.java__* to check the the validity of template configurations. That check gas three steps:
+At this point, if all is correct, the user can choose to finish the HealtCheck process or run the Advance Health Check running the *__AdvancedHealthCheck.java__* to check the the validity of template configurations. That check has three steps:
 
 . *Get configuration resources* +
 Will get the template configuration file from the template folder corresponding to the input of the plugin provided by the triggers defined at the __contex.xml__ file for that input.
@@ -263,7 +263,7 @@ image:images/howtos/eclipse-plugin/eclipse-plugin_diag3.png[Diagram 3]
 
 The WizardPage class defines the `canFlipToNextPage()` and `setPageComplete()` methods to control if the __NEXT__ or the __FINISH__ button in the wizard becomes active.
 
-The Wizard class defines the `canFinish()` method in which you can define if the wizard can be completed. This last method is override at *__AbstractGenerateWizard.java__*.
+The Wizard class defines the `canFinish()` method in which you can define if the wizard can be completed. This last method is overrode at *__AbstractGenerateWizard.java__*.
 
 === 4-2. SelectFilesPage and SelectAttributesPage
 
@@ -271,7 +271,14 @@ In case that has been launched in batch mode, the wizard only will have the sele
 
 In case of normal mode with an entity java class as input, the wizard will have an optional second page provided for *__SelectAttributesPage.java__* of the package *wizard.generate.common* for selecting attributes of the entity that will be used for the generation. The page is optional because the user can finish the wizard and perform the generation from the first page.
 
-The pages of the CobiGen wizard is composed essentially for container. The containers have a CheckBoxTreeViewer object, a content provider object and a listener (that defines the behavior of the wizard when a check box is checked or unchecked) The first page (__SelectFilesPage__) is composed by two containers, the left container 
+The pages of the CobiGen wizard is composed essentially for container. The containers have a CheckBoxTreeViewer object, a content provider object and a listener (that defines the behavior of the wizard when a check box is checked or unchecked) 
+
+==== 4-2-1. Select Files Page
+
+The first page (__SelectFilesPage__) is composed by two containers:
+
+. Left container - Increment Selector +
+
  
 
 === 4-3. Starting the Wizard
