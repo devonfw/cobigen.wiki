@@ -10,7 +10,7 @@ The Eclipse plugin is where all the other plugins (JavaPlugin, XMLPlugin, Proper
 
 Main packages and classes:
 
-[width="40%",frame="topbot",options="header,footer"]
+[width="30%",frame="topbot",options="header,footer"]
 |======================
 |Package |Sub-Package | File | Description
 |*common*      |  |__AbstractCobiGenJob.java__ | Abstract long running background job providing exception handling facilities.
