@@ -271,6 +271,7 @@ In case of normal mode with an entity java class as input, the wizard will have 
 
 The pages of the CobiGen wizard is composed essentially for container. The containers have a CheckBoxTreeViewer object, a content provider object and a listener (that defines the behavior of the wizard when a check box is checked or unchecked) 
 
+image:images/howtos/eclipse-plugin/eclipse-plugin_diag4.png[Diagram 4,width="450",link="images/howtos/eclipse-plugin/eclipse-plugin_diag4.png"]
 ==== 4-2-1. Select Files Page
 
 The first page (__SelectFilesPage__) is composed by two containers:
