@@ -303,6 +303,11 @@ incrementSelector.addCheckStateListener(checkListener);incrementSelector.expandA
 To know how a content provider works check the official documentation http://help.eclipse.org/mars/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Freference%2Fapi%2Forg%2Feclipse%2Fjface%2Fviewers%2FITreeContentProvider.html[here].
 ===============================
 
+==== 4-2-1. Select Attributes Page
+
+As previously explained, this page is optional, the user can press the Finish button at the previous page. Nevertheless, this page can only be accessed in case of a single entity file as input, never on batch mode.
+
+The container is composed by a single CheckBoxTableViewer with a __SelectAttributesContentProvider__ as content provider and a __SelectAttributesLabelProvider__ as label provider.
 
 === 4-3. Starting the Wizard
 
