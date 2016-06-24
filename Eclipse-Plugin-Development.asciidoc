@@ -264,7 +264,7 @@ image:images/howtos/eclipse-plugin/eclipse-plugin_diag3.png[Diagram 3]
 === 4-2. Starting the Wizard
 
 To open a wizard, use the *WizardDialog* class from the *org.eclipse.jface.wizard* package.
-The plugin does that at *__GenerateHandler.java__* as explained previously:
+The plugin does that at *__GenerateHandler.java__* as previously explained https://github.com/devonfw/tools-cobigen/wiki/Eclipse-Plugin-Development#3-1-generate-action-handler[here]:
 
 [source,java]
 if (((IStructuredSelection) sel).size() > 1 || (((IStructuredSelection) sel).size() == 1)
