@@ -293,7 +293,10 @@ CheckStateListener checkListener = new CheckStateListener(cobigenWrapper, this, 
 incrementSelector.addCheckStateListener(checkListener);incrementSelector.expandAll();
 
 . Right Container - Resources to be generated +
-
+* SelectFileContentProvider as content provider.
+* SelectFileLabelProvider as label provider
+* Generation target project as input
+* Set CheckStateListener as listener
  
 
 === 4-3. Starting the Wizard
