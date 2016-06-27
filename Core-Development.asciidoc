@@ -27,7 +27,7 @@ image:images/howtos/cobigen-core/cobigen-core_diag2.png[Diagram 2,width="450",li
 
 For the Text appender plugin is not needed a trigger interpreter, a matcher neither an input reader because the plugin only has the function of append text at the end of a file.
 
-image:images/howtos/cobigen-core/cobigen-core_diag3.png[Diagram 3,width="450",link="images/howtos/cobigen-core/cobigen-core_diag3.png"]
+image:images/howtos/cobigen-core/cobigen-core_diag3.png[Diagram 3,width="400",link="images/howtos/cobigen-core/cobigen-core_diag3.png"]
 
 
 
