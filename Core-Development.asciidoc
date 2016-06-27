@@ -17,7 +17,7 @@ Main packages and classes:
 
 == 2. Plugin Registry
 
-The core must load all the sub plugins to get their Merger, Matcher, TriggerInterpreter and input reader (only for Java and Xml at the moment). That elements must implement their respective interfaces from the core. This process is done at the https://github.com/devonfw/tools-cobigen/wiki/Eclipse-Plugin-Development#2-1-activator-java[eclipse-plugin initialization]
+The core must load all the sub plugins to get their Merger, Matcher, TriggerInterpreter and input reader (only for Java and Xml at the moment). That elements must implement their respective interfaces from the core.
 
 At the case of Java plugin, an extension of the IInputReader is used because defines a method to get items recursively for the case of a multiple selection or a package as input.
 
@@ -25,10 +25,13 @@ image:images/howtos/cobigen-core/cobigen-core_diag1.png[Diagram 1,width="450",li
 
 image:images/howtos/cobigen-core/cobigen-core_diag2.png[Diagram 2,width="450",link="images/howtos/cobigen-core/cobigen-core_diag2.png"]
 
-For the Text appender plugin is not needed a trigger interpreter, a matcher neither an input reader because the plugin only has the function of append text at the end of a file.
+For the Text Appender plugin is not needed a trigger interpreter, a matcher neither an input reader because the plugin only has the function of append text at the end of a file.
 
 image:images/howtos/cobigen-core/cobigen-core_diag3.png[Diagram 3,width="400",link="images/howtos/cobigen-core/cobigen-core_diag3.png"]
 
+=== 2-1. LoadPlugin
+
+The process of loading plugins to the core is done at the https://github.com/devonfw/tools-cobigen/wiki/Eclipse-Plugin-Development#2-1-activator-java[eclipse-plugin initialization]. 
 
 
 
