@@ -23,13 +23,13 @@ The core must load all the sub plugins to get their Merger, Matcher, TriggerInte
 
 At the case of Java plugin, an extension of the IInputReader is used because defines a method to get items recursively for the case of a multiple selection or a package as input.
 
-image:images/howtos/cobigen-core/cobigen-core_diag1.png[Diagram 1,,align="center",width="450",link="images/howtos/cobigen-core/cobigen-core_diag1.png"]
+image:images/howtos/cobigen-core/cobigen-core_diag1.png[Diagram 1,width="450",link="images/howtos/cobigen-core/cobigen-core_diag1.png"]
 
-image:images/howtos/cobigen-core/cobigen-core_diag2.png[Diagram 2,align="center",width="450",link="images/howtos/cobigen-core/cobigen-core_diag2.png"]
+image:images/howtos/cobigen-core/cobigen-core_diag2.png[Diagram 2,,width="450",link="images/howtos/cobigen-core/cobigen-core_diag2.png"]
 
 For the Text Appender plugin is not needed a trigger interpreter, a matcher neither an input reader because the plugin only has the function of append text at the end of a file.
 
-image:images/howtos/cobigen-core/cobigen-core_diag3.png[Diagram 3,align="center",height="333",link="images/howtos/cobigen-core/cobigen-core_diag3.png"]
+image:images/howtos/cobigen-core/cobigen-core_diag3.png[Diagram 3,height="333",link="images/howtos/cobigen-core/cobigen-core_diag3.png"]
 
 === 2-2. LoadPlugin
 
@@ -38,7 +38,7 @@ The process of loading plugins to the core is done at the https://github.com/dev
 Each sub plugin has an activator class that extends the *__IGeneratorPluginActivator__* interface from the *extension* package. That class implements the methods `bindMerger()` and `bindTriggerInterpreter()`.
 
 
-image:images/howtos/cobigen-core/cobigen-core_diag4.png[Diagram 4,align="center",width="450",link="images/howtos/cobigen-core/cobigen-core_diag4.png"]
+image:images/howtos/cobigen-core/cobigen-core_diag4.png[Diagram 4,width="450",link="images/howtos/cobigen-core/cobigen-core_diag4.png"]
 
 This is the class passed as argument to the `loadPlugin()` method of *__PluginRegister.java__* of the *pluginmanager* package.
 
