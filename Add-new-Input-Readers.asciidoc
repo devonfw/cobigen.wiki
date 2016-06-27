@@ -1,0 +1,7 @@
+= Add new Input Readers
+
+== 1. IInputReader Interface
+
+The interface needed to add a new input reader is defined at the core. Each new sub plugin must implements this interface if is needed an input reader for it.
+
+The interface implements the basic methods that an input reader must have, but if additional methods are required, the developer must add a new interface that extends the original interface and implement that on the sub plugin. For example, for the Java Input Reader, the core has an extended interface from *__IInputReader.java__* called *__InputReaderV13.java__* that is implemented at the java sub plugin. (Shown 
