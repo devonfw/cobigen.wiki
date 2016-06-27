@@ -2,3 +2,34 @@
 toc::[] 
 
 = CobiGen Core Development
+
+== 1. Structure
+
+TODO: Finish the table
+
+Main packages and classes:
+
+[frame="topbot",options="header,footer"]
+|======================
+|Package |Sub-Package | File | Description
+|  |  |   |
+|======================
+
+== 2. Plugin Registry
+
+The core must load all the sub plugins to get their Merger, Matcher, TriggerInterpreter and input reader (only for Java and Xml at the moment). That elements must implement their respective interfaces from the core.
+
+At the case of Java plugin, an extension of the IInputReader is used because defines a method to get items recursively for the case of a multiple selection or a package as input.
+
+image:images/howtos/cobigen-core/cobigen-core_diag1.png[Diagram 1,width="450",link="images/howtos/cobigen-core/cobigen-core_diag1.png"]
+
+image:images/howtos/cobigen-core/cobigen-core_diag2.png[Diagram 2,width="450",link="images/howtos/cobigen-core/cobigen-core_diag2.png"]
+
+For the Text appender plugin is not needed a trigger interpreter, a matcher neither an input reader because the plugin only has the function of append text at the end of a file.
+
+image:images/howtos/cobigen-core/cobigen-core_diag3.png[Diagram 3,width="450",link="images/howtos/cobigen-core/cobigen-core_diag3.png"]
+
+
+
+
+
