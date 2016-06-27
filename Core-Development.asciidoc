@@ -38,6 +38,35 @@ Each sub plugin has an activator class that extends the *__IGeneratorPluginActiv
 
 image:images/howtos/cobigen-core/cobigen-core_diag4.png[Diagram 4,width="400",link="images/howtos/cobigen-core/cobigen-core_diag4.png"]
 
+This is the class passed as argument to the `loadPlugin()` method of *__PluginRegister.java__* of the *pluginmanager* package.
+
+[source,java]
+public static <T extends IGeneratorPluginActivator> void loadPlugin(Class<T> generatorPlugin) {
+    try {
+        Object plugin = generatorPlugin.newInstance();
+        LOG.info("Register CobiGen Plug-in '{}'.", generatorPlugin.getCanonicalName());
+        if (plugin instanceof IGeneratorPluginActivator) {
+            // Collect IMerger
+            if (((IGeneratorPluginActivator) plugin).bindMerger() != null) {
+                for (IMerger merger : ((IGeneratorPluginActivator) plugin).bindMerger()) {
+                    PluginRegistry.registerMerger(merger);
+                }
+            }
+            // Collect ITriggerInterpreter
+            if (((IGeneratorPluginActivator) plugin).bindTriggerInterpreter() != null) {
+                for (ITriggerInterpreter triggerInterpreter : ((IGeneratorPluginActivator) plugin)                                         
+                           .bindTriggerInterpreter()) {
+                    PluginRegistry.registerTriggerInterpreter(triggerInterpreter);
+                }
+            }
+        }
+    } catch (InstantiationException | IllegalAccessException e) {
+        LOG.error("Could not intantiate CobiGen Plug-in '{}'.", generatorPlugin.getCanonicalName(), e);
+    }
+}
+
+This method registers the mergers and the trigger interpreter of the sub plugins to the core. 
+
 
 
 
