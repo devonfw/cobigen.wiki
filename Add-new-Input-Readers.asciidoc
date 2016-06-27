@@ -4,4 +4,42 @@
 
 The interface needed to add a new input reader is defined at the core. Each new sub plugin must implements this interface if is needed an input reader for it.
 
-The interface implements the basic methods that an input reader must have, but if additional methods are required, the developer must add a new interface that extends the original interface and implement that on the sub plugin. For example, for the Java Input Reader, the core has an extended interface from *__IInputReader.java__* called *__InputReaderV13.java__* that is implemented at the java sub plugin. (Shown 
+The interface implements the basic methods that an input reader must have, but if additional methods are required, the developer must add a new interface that extends the original interface and implement that on the sub plugin. For example, for the Java Input Reader, the core has an extended interface from *__IInputReader.java__* called *__InputReaderV13.java__* that is implemented at the java sub plugin. (Shown https://github.com/devonfw/tools-cobigen/wiki/Core-Development#2-1-mergers-matchers-trigger-interpreters-and-input-readers-provisional-title[here])
+
+== 2. Model Constants
+
+The Input reader will create a model for FreeMarker. A Freemarker model must have variables to use them at the `.ftl` template file.
+
+[source,java]
+public class ModelConstant {
+    /**
+     * Node for hand-written template utils
+     */
+    public static final String UTILS = "utils";
+    /**
+     * Root element for java model
+     */
+    public static final String ROOT = "pojo";
+    /**
+     * Package name of the input class
+     */
+    public static final String PACKAGE = "package";
+    /**
+     * Simple name of the input class
+     */
+    public static final String NAME = "name";
+    ...
+    ..
+    .
+    /**
+     * A list of all fields, whereas one field will be represented by a set of attribute mappings
+     */
+    public static final String FIELDS = "fields";
+    /**
+     * A list of all methods, whereas one method will be represented by a set of attribute mappings 
+     */
+    public static final String METHODS = "methods";
+    ...
+    ..
+    .
+}
