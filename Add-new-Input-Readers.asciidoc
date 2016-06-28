@@ -97,7 +97,8 @@ Map<String, Object> createModel(final Class<?> pojo) {
     return new HashMap<>(cachedModel);
 }
 
-Here can be seen that, first is built a Map called `pojoModel` where is added the pair of model constants and correspondent value and at the end of the method, the `pojoModel` is added to the map to be returned `cachedModel` with the model constant `*__ROOT__*`. That way, for example the fields or the name of the pojo con be accessed at the templates using `${pojo.name}` or `${pojo.fields}` methods.
+Here can be seen that, first is built a Map called `pojoModel` where is added the pair of model constants and correspondent value and at the end of the method, the `pojoModel` is added to the map to be returned `cachedModel` with the model constant `*__ROOT__*`. This returned model will be wrapped with the ObjectWrapper of Freemarker.
+That way, for example the fields or the name of the pojo con be accessed at the templates using `${pojo.name}` or `${pojo.fields}` methods.
 (e.g Entity template)
 
 [source,java]
