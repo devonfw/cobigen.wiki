@@ -25,6 +25,8 @@ At the case of Java plugin, an extension of the IInputReader is used because def
 
 image:images/howtos/cobigen-core/cobigen-core_diag1.png[Diagram 1,width="450",link="images/howtos/cobigen-core/cobigen-core_diag1.png"]
 
+The xml input reader implements directly the input reader interface.
+
 image:images/howtos/cobigen-core/cobigen-core_diag2.png[Diagram 2,,width="450",link="images/howtos/cobigen-core/cobigen-core_diag2.png"]
 
 For the Text Appender and Property Merger plugins is not needed a trigger interpreter, a matcher neither an input reader.
