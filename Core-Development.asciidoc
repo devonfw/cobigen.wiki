@@ -111,4 +111,32 @@ https://github.com/devonfw/tools-cobigen/wiki/Add-new-Input-Readers[How to add a
 
 == 4. CobiGen Initialization
 
+When a CobiGen object is instantited, the constructor initializes the Freemarker configuration creating a configuration instance from the class *freemarker.template.Configuration* and adjust its settings. The constructor also creates a new ContextConfiguration from the *config* package with the contents initially loaded from the `context.xml`
+[source,java]
+/**
+* The ContextConfiguration for this instance
+*/
+private ContextConfiguration contextConfiguration;
+/**
+* The FreeMarker configuration
+*/
+private Configuration freeMarkerConfig;
+/**
+* Configuration folder of CobiGen.
+*/
+private Path configFolder;
+public CobiGen(URI configFileOrFolder) throws InvalidConfigurationException, IOException {
+    if (configFileOrFolder == null) {
+        throw new IllegalArgumentException("The configuration file could not be null");
+    }
+    configFolder = FileSystemUtil.createFileSystemDependentPath(configFileOrFolder);
+    contextConfiguration = new ContextConfiguration(configFolder);
+    freeMarkerConfig = new Configuration(Configuration.VERSION_2_3_23);
+    freeMarkerConfig.setObjectWrapper(new DefaultObjectWrapperBuilder(Configuration.VERSION_2_3_23).build());
+    freeMarkerConfig.clearEncodingMap();
+    freeMarkerConfig.setDefaultEncoding("UTF-8");
+    freeMarkerConfig.setLocalizedLookup(false);
+    freeMarkerConfig.setTemplateLoader(new NioFileSystemTemplateLoader(configFolder));
+}
+
 
