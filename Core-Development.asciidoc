@@ -63,7 +63,7 @@ image:images/howtos/cobigen-core/cobigen-core_diag2.png[Diagram 2,,width="450",l
 
 For the Text Appender and Property Merger plugins is not needed a trigger interpreter, a matcher neither an input reader.
 
-image:images/howtos/cobigen-core/cobigen-core_diag3.png[Diagram 3,height="333",link="images/howtos/cobigen-core/cobigen-core_diag3.png"]
+image:images/howtos/cobigen-core/cobigen-core_diag3.png[Diagram 3,width="450",link="images/howtos/cobigen-core/cobigen-core_diag3.png"]
 
 === 3-2. LoadPlugin
 
@@ -165,6 +165,7 @@ The *__DefaultObjectWrapperBuilder__* creates an *__DefaultObjectWrapper__* obje
 
 The configuration of Freemarker requires to specify to a __TemplateLoader__. A __TemplateLoader__ is an interface provided by Freemarker library that the developer should implement to fit the needs. The __TemplateLoader__ implementation at CobiGen is the class *__NioFileSystemTemplateLoader.java__* from the *config.nio* package.
 
-=== 4-1. ContextConfiguration
+image:images/howtos/cobigen-core/cobigen-core_diag5.png[Diagram 5,width="450",link="images/howtos/cobigen-core/cobigen-core_diag5.png"]
 
+=== 4-1. ContextConfiguration
 
