@@ -27,7 +27,7 @@ image:images/howtos/cobigen-core/cobigen-core_diag1.png[Diagram 1,width="450",li
 
 image:images/howtos/cobigen-core/cobigen-core_diag2.png[Diagram 2,,width="450",link="images/howtos/cobigen-core/cobigen-core_diag2.png"]
 
-For the Text Appender plugin is not needed a trigger interpreter, a matcher neither an input reader because the plugin only has the function of append text at the end of a file.
+For the Text Appender and Property Merger plugins is not needed a trigger interpreter, a matcher neither an input reader.
 
 image:images/howtos/cobigen-core/cobigen-core_diag3.png[Diagram 3,height="333",link="images/howtos/cobigen-core/cobigen-core_diag3.png"]
 
@@ -67,7 +67,10 @@ public static <T extends IGeneratorPluginActivator> void loadPlugin(Class<T> gen
     }
 }
 
-This method registers the mergers and the trigger interpreter of the sub plugins to the core. 
+This method registers the mergers and the trigger interpreter of the sub plugins to the core.
+The trigger interpreter has the correspondent input reader of the plugin.
+
+
 
 
 
