@@ -165,3 +165,6 @@ The *__DefaultObjectWrapperBuilder__* creates an *__DefaultObjectWrapper__* obje
 
 The configuration of Freemarker requires to specify to a __TemplateLoader__. A __TemplateLoader__ is an interface provided by Freemarker library that the developer should implement to fit the needs. The __TemplateLoader__ implementation at CobiGen is the class *__NioFileSystemTemplateLoader.java__* from the *config.nio* package.
 
+=== 4-1. ContextConfiguration
+
+
