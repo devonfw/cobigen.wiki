@@ -1,5 +1,7 @@
 :toc: macro
-toc::[] 
+toc::[]
+:idprefix:
+:idseparator: -
 
 = CobiGen Core Development
 
