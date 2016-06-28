@@ -17,11 +17,27 @@ Main packages and classes:
 |  |  |   |
 |======================
 
-== 2. Plugin Registry
+== 2. Extension Mechanism
+
+The *extension* package contains the interfaces to be implemented if necessary by the sub plugins:
+
+* *__IGeneratorPluginActivaotr.java__*
+* *__IInputReader.java__*
+* *__IMatcher.java__*
+* *__IMerger.java__*
+* *__ITriggerInterpreter.java__*
+* *__InputReaderV13.java__* (used for java sub plugin)
+* *__IModelBuilder.java__*
+
+The IModelBuilder is an interface for accessing the internal model builder instance. Is implemented by *__ModelBuilder.java__* from the *model* package that provides the methods to call the `createModel()` from the correspondent input reader from the correspondent trigger interpreter to create the object models for a given object.
+
+The *extension* package has the *to* sub package that have the transfer objects of `template`, `matcher`, `increment` and `variable assignment` classes that will be used as "communication channel" between the core and sub plugins methods
+
+== 3. Plugin Registry
 
 The core must load all the sub plugins to get their Merger, Matcher, TriggerInterpreter and input reader (only for Java and Xml at the moment). That elements must implement their respective interfaces from the core.
 
-=== 2-1. Mergers, Matchers, Trigger Interpreters and Input Readers (provisional title)
+=== 3-1. Mergers, Matchers, Trigger Interpreters and Input Readers (provisional title)
 
 At the case of Java plugin, an extension of the IInputReader is used because defines a method to get items recursively for the case of a multiple selection or a package as input.
 
@@ -35,7 +51,7 @@ For the Text Appender and Property Merger plugins is not needed a trigger interp
 
 image:images/howtos/cobigen-core/cobigen-core_diag3.png[Diagram 3,height="333",link="images/howtos/cobigen-core/cobigen-core_diag3.png"]
 
-=== 2-2. LoadPlugin
+=== 3-2. LoadPlugin
 
 The process of loading plugins to the core is done at the https://github.com/devonfw/tools-cobigen/wiki/Eclipse-Plugin-Development#2-1-activator-java[eclipse-plugin initialization].
 
@@ -79,19 +95,5 @@ The trigger interpreter has the correspondent input reader of the plugin.
 https://github.com/devonfw/tools-cobigen/wiki/Add-new-Input-Readers[How to add a new input reader]
 ======================
 
-== 3. Extension Mechanism
 
-The *extension* package contains the interfaces to be implemented if necessary by the sub plugins:
-
-* *__IGeneratorPluginActivaotr.java__*
-* *__IInputReader.java__*
-* *__IMatcher.java__*
-* *__IMerger.java__*
-* *__ITriggerInterpreter.java__*
-* *__InputReaderV13.java__* (used for java sub plugin)
-* *__IModelBuilder.java__*
-
-The IModelBuilder is an interface for accessing the internal model builder instance. Is implemented by *__ModelBuilder.java__* from the *model* package that provides the methods to call the `createModel()` from the correspondent input reader from the correspondent trigger interpreter to create the object models for a given object.
-
-The *extension* package has the *to* sub package that have the transfer objects of template, matcher, increment and variable assignment classes that will be used as "communication channel" between the core and sub plugins methods
 
