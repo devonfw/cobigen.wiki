@@ -1,10 +1,22 @@
 = Add new Input Readers
 
-== 1. IInputReader Interface
+== 1. InputReader Interface
 
 The interface needed to add a new input reader is defined at the core. Each new sub plugin must implements this interface if is needed an input reader for it.
 
 The interface implements the basic methods that an input reader must have, but if additional methods are required, the developer must add a new interface that extends the original interface and implement that on the sub plugin. For example, for the Java Input Reader, the core has an extended interface from *__IInputReader.java__* called *__InputReaderV13.java__* that is implemented at the java sub plugin. (Shown https://github.com/devonfw/tools-cobigen/wiki/Core-Development#2-1-mergers-matchers-trigger-interpreters-and-input-readers-provisional-title[here])
+ 
+The methods to be implemented by the input reader of the new sub plugin are:
+
+[options="header"]
+|======================
+|Method | Return Type | Description
+|`isValidInput(Object input)`  | *boolean* | This function will be called if matching triggers or matching templates should be retrieved for a given input object.
+| `createModel(Object input)` | *Map<String, Object>*  |This function should create the FreeMarker object model from the given input.
+| `combinesMultipleInputObjects(Object input)` | *boolean*  | States whether the given input object combines multiple input objects to be used for generation.
+| `getInputObjects(Object input, Charset inputCharset)` |  *List<Object>*  |Will return the set of combined input objects if the given input combines multiple input objects.
+| `getTemplateMethods(Object input)` | *Map<String, Object>* | This method returns available template methods from the plugins as Map. If the plugin which corresponds to the input does not provide any template methods an empty Map will be returned. 
+|======================
 
 == 2. Model Constants
 
@@ -65,4 +77,86 @@ public class ${pojo.name} extends ApplicationPersistenceEntity implements ${vari
    ...
    ..
    .
+}
+
+== 3. Create Model
+
+Normally, the model is built on the `createModel()` method from the input reader class. A map with the model constants and the correspondent value of the input is assigned. The map can has a hierarchy, it means a map inside a map.
+(e.g. *__ReflectedJavaModelBuilder.java__*)
+[source,java]
+Map<String, Object> createModel(final Class<?> pojo) {
+    if (cachedPojo != null && cachedPojo.equals(pojo)) {
+        return new HashMap<>(cachedModel);
+    }
+    cachedPojo = pojo;
+    cachedModel = new HashMap<>();
+    Map<String, Object> pojoModel = new HashMap<>();
+    pojoModel.put(ModelConstant.NAME, pojo.getSimpleName());
+    if (pojo.getPackage() != null) {
+        pojoModel.put(ModelConstant.PACKAGE, pojo.getPackage().getName());
+    } else {
+        pojoModel.put(ModelConstant.PACKAGE, "");
+    }
+    pojoModel.put(ModelConstant.CANONICAL_NAME, pojo.getCanonicalName());
+    Map<String, Object> annotations = new HashMap<>();
+    extractAnnotationsRecursively(annotations, pojo.getAnnotations());
+    pojoModel.put(ModelConstant.ANNOTATIONS, annotations);
+    List<Map<String, Object>> attributes = extractFields(pojo);
+    pojoModel.put(ModelConstant.FIELDS_DEPRECATED, attributes);
+    pojoModel.put(ModelConstant.FIELDS, attributes);
+    determinePojoIds(pojo, attributes);
+    collectAnnotations(pojo, attributes);
+    List<Map<String, Object>> accessibleAttributes = extractMethodAccessibleFields(pojo);
+    pojoModel.put(ModelConstant.METHOD_ACCESSIBLE_FIELDS, accessibleAttributes);
+    determinePojoIds(pojo, accessibleAttributes);
+    collectAnnotations(pojo, accessibleAttributes);
+    Map<String, Object> superclass = extractSuperclass(pojo);
+    pojoModel.put(ModelConstant.EXTENDED_TYPE, superclass);
+    List<Map<String, Object>> interfaces = extractInterfaces(pojo);
+    pojoModel.put(ModelConstant.IMPLEMENTED_TYPES, interfaces);
+    pojoModel.put(ModelConstant.METHODS, extractMethods(pojo));
+    cachedModel.put(ModelConstant.ROOT, pojoModel);
+    return new HashMap<>(cachedModel);
+}
+
+Here can be seen that, first is built a Map called `pojoModel` where is added the pair of model constants and correspondent value and at the end of the method, the `pojoModel` is added to the map to be returned `cachedModel` with the model constant `*__ROOT__*`. That way, the fields or the name of the pojo con be access ant the templates using `${pojo.name}` or `${pojo.fields}` for example.
+
+== 4. Registering the Input Reader
+
+The input reader is an object that can be retrieved using the correspondent get method of the trigger interpreter object. The trigger interpreter object is loaded at the eclipse plugin using the load plugin method explained https://github.com/devonfw/tools-cobigen/wiki/Core-Development/_edit#2-2-loadplugin[here]. That way, when the core needs the input reader, only needs to call that get method.
+
+(e.g. *__JavaTrigerIntepreter.java__*)
+[source,java]
+public class JavaTriggerInterpreter implements ITriggerInterpreter {
+    /**
+     * ITriggerInterpreter type to be registered
+     */
+    public String type;
+    /**
+     * Creates a new Java Interpreter
+     * @param type
+     *            to be registered
+     */
+    public JavaTriggerInterpreter(String type) {
+        this.type = type;
+    }
+    /** Returns the trigger type */
+    @Override
+    public String getType() {
+        return type;
+    }
+    /**
+     * Returns the Input Reader
+     */
+    @Override
+    public IInputReader getInputReader() {
+        return new JavaInputReader();
+    }
+    /**
+     * Returns the matcher
+     */
+    @Override
+    public IMatcher getMatcher() {
+        return new JavaMatcher();
+    }
 }
