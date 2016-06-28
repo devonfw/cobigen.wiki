@@ -5,6 +5,20 @@ toc::[]
 
 = CobiGen Core Development
 
+CobiGen uses Apache FreeMarker as engine for generation through FreeMarker templates.
+
+[NOTE]
+================
+* To know more about development using Apache FreeMarker, please refer to http://freemarker.org/docs/pgui.html[official documentation].
+* To know more about FreeMarker template development, please refer to the http://freemarker.org/docs/dgui.html[official template development documentation] and the guide of this wiki for each plugin:
+. https://github.com/devonfw/tools-cobigen/wiki/cobigen-javaplugin[Java Plugin]
+. https://github.com/devonfw/tools-cobigen/wiki/cobigen-xmlplugin[Xml Plugin]
+. https://github.com/devonfw/tools-cobigen/wiki/cobigen-propertyplugin[Property Plugin]
+. https://github.com/devonfw/tools-cobigen/wiki/cobigen-textmerger[Text Plugin]
+. https://github.com/devonfw/tools-cobigen/wiki/cobigen-templates_helpful-links[Helpful Links]
+================
+
+
 == 1. Structure
 
 TODO: Finish the table
@@ -95,5 +109,6 @@ The trigger interpreter has the correspondent input reader of the plugin.
 https://github.com/devonfw/tools-cobigen/wiki/Add-new-Input-Readers[How to add a new input reader]
 ======================
 
+== 4. CobiGen Initialization
 
 
