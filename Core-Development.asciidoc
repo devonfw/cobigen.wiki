@@ -79,8 +79,19 @@ The trigger interpreter has the correspondent input reader of the plugin.
 https://github.com/devonfw/tools-cobigen/wiki/Add-new-Input-Readers[How to add a new input reader]
 ======================
 
+== 3. Extension Mechanism
 
-asdasdasd
+The *extension* package contains the interfaces to be implemented if necessary by the sub plugins:
 
+* *__IGeneratorPluginActivaotr.java__*
+* *__IInputReader.java__*
+* *__IMatcher.java__*
+* *__IMerger.java__*
+* *__ITriggerInterpreter.java__*
+* *__InputReaderV13.java__* (used for java sub plugin)
+* *__IModelBuilder.java__*
 
+The IModelBuilder is an interface for accessing the internal model builder instance. Is implemented by *_-ModelBuilder.java__* from the *model* package that provides the methods to call the `createModel()` from the correspondent input reader from the correspondent trigger interpreter to create the object models for a given object.
+
+The *extension* package has the *to* sub package that have the transfer objects of template, matcher, increment and variable assignment classes that will be used as "communication channel" between the core and sub plugins methods
 
