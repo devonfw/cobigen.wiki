@@ -111,7 +111,8 @@ https://github.com/devonfw/tools-cobigen/wiki/Add-new-Input-Readers[How to add a
 
 == 4. CobiGen Initialization
 
-When a CobiGen object is instantited, the constructor initializes the Freemarker configuration creating a configuration instance from the class *freemarker.template.Configuration* and adjust its settings. The constructor also creates a new ContextConfiguration from the *config* package with the contents initially loaded from the `context.xml`
+When a CobiGen object is instantited, the constructor initializes the Freemarker configuration creating a configuration instance from the class *freemarker.template.Configuration* and adjust its settings.
+
 [source,java]
 import freemarker.template.Configuration;
 import freemarker.template.DefaultObjectWrapper;
@@ -150,4 +151,17 @@ public class CobiGen {
     ..
     .
 }
+
+Using the *__FileSystemUtil__* from the *util* package the URI of the root folder containing the `context.xml` and all templates, configurations etc... is converted to a Path object passing it as argument to the *__ContextConfiguration__* constructor.
+The *__ContextConfiguration__* creates a new ContextConfiguration from the *config* package with the contents initially loaded from the `context.xml`
+
+[NOTE]
+=========
+How the ContextConfiguration works explained deeply [HERE LINK]
+=========
+
+The Configuration initialization requires the version of Freemarker to be used and at the ObjectWrapper initialization aswell.
+The *__DefaultObjectWrapperBuilder__* creates an *__DefaultObjectWrapper__* object that maps Java objects to the type-system of FreeMarker Template Language (FTL) with the given `incompatibleImprovements` especified by the version used as argument.
+
+The configuration of Freemarker requires to specify to a __TemplateLoader__. A __TemplateLoader__ is an interface provided by Freemarker library that the developer should implement to fit the needs. The __TemplateLoader__ implementation at CobiGen is the class *__NioFileSystemTemplateLoader.java__* from the *config.nio* package.
 
