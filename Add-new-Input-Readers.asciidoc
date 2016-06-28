@@ -1,5 +1,6 @@
 = Add new Input Readers
-
+:toc: macro
+toc::[] 
 == 1. InputReader Interface
 
 The interface needed to add a new input reader is defined at the core. Each new sub plugin must implements this interface if is needed an input reader for it.
