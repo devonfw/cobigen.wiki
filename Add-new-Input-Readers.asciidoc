@@ -124,7 +124,7 @@ public class ${pojo.name} extends ApplicationPersistenceEntity implements ${vari
 
 == 4. Registering the Input Reader
 
-The input reader is an object that can be retrieved using the correspondent get method of the trigger interpreter object. The trigger interpreter object is loaded at the eclipse plugin using the load plugin method explained https://github.com/devonfw/tools-cobigen/wiki/Core-Development/_edit#2-2-loadplugin[here]. That way, when the core needs the input reader, only needs to call that get method.
+The input reader is an object that can be retrieved using the correspondent get method of the trigger interpreter object. The trigger interpreter object is loaded at the eclipse plugin using the load plugin method explained https://github.com/devonfw/tools-cobigen/wiki/Core-Development#2-2-loadplugin[here]. That way, when the core needs the input reader, only needs to call that get method.
 
 (e.g. *__JavaTrigerIntepreter.java__*)
 [source,java]
