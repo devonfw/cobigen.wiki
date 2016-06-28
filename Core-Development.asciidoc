@@ -157,7 +157,7 @@ The *__ContextConfiguration__* creates a new ContextConfiguration from the *conf
 
 [NOTE]
 =========
-How the ContextConfiguration works explained deeply [HERE LINK]
+How the ContextConfiguration works explained deeply https://github.com/devonfw/tools-cobigen/wiki/Core-Development#4-1-contextconfiguration[here].
 =========
 
 The Configuration initialization requires the version of Freemarker to be used and at the ObjectWrapper initialization aswell.
