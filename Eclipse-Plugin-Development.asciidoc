@@ -63,7 +63,10 @@ The overrode `__start()__` method starts the plugin and loads all the sub-plugin
         MDC.remove(InfrastructureConstants.CORRELATION_ID);
     }
 
-How the `loadPlugin` works is explained deeply at [HERE THE LINK].
+[NOTE]
+===============================
+How the `loadPlugin` works is explained deeply at https://github.com/devonfw/tools-cobigen/wiki/Core-Development#2-2-loadplugin[core development].
+===============================
 
 The activator has the listener *__ConfigurationProjectListener.java__* from the *workbenchcontrol* package that checks continuously changes on the templates project
 [source,java]

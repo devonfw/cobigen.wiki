@@ -1,4 +1,87 @@
 :toc: macro
-toc::[] 
+toc::[]
+:idprefix:
+:idseparator: -
 
 = CobiGen Core Development
+
+== 1. Structure
+
+TODO: Finish the table
+
+Main packages and classes:
+
+[frame="topbot",options="header,footer"]
+|======================
+|Package |Sub-Package | File | Description
+|  |  |   |
+|======================
+
+== 2. Plugin Registry
+
+The core must load all the sub plugins to get their Merger, Matcher, TriggerInterpreter and input reader (only for Java and Xml at the moment). That elements must implement their respective interfaces from the core.
+
+=== 2-1. Mergers, Matchers, Trigger Interpreters and Input Readers (provisional title)
+
+At the case of Java plugin, an extension of the IInputReader is used because defines a method to get items recursively for the case of a multiple selection or a package as input.
+
+image:images/howtos/cobigen-core/cobigen-core_diag1.png[Diagram 1,width="450",link="images/howtos/cobigen-core/cobigen-core_diag1.png"]
+
+The xml input reader implements directly the input reader interface.
+
+image:images/howtos/cobigen-core/cobigen-core_diag2.png[Diagram 2,,width="450",link="images/howtos/cobigen-core/cobigen-core_diag2.png"]
+
+For the Text Appender and Property Merger plugins is not needed a trigger interpreter, a matcher neither an input reader.
+
+image:images/howtos/cobigen-core/cobigen-core_diag3.png[Diagram 3,height="333",link="images/howtos/cobigen-core/cobigen-core_diag3.png"]
+
+=== 2-2. LoadPlugin
+
+The process of loading plugins to the core is done at the https://github.com/devonfw/tools-cobigen/wiki/Eclipse-Plugin-Development#2-1-activator-java[eclipse-plugin initialization].
+
+Each sub plugin has an activator class that extends the *__IGeneratorPluginActivator__* interface from the *extension* package. That class implements the methods `bindMerger()` and `bindTriggerInterpreter()`.
+
+
+image:images/howtos/cobigen-core/cobigen-core_diag4.png[Diagram 4,width="450",link="images/howtos/cobigen-core/cobigen-core_diag4.png"]
+
+This is the class passed as argument to the `loadPlugin()` method of *__PluginRegister.java__* of the *pluginmanager* package.
+
+[source,java]
+public static <T extends IGeneratorPluginActivator> void loadPlugin(Class<T> generatorPlugin) {
+    try {
+        Object plugin = generatorPlugin.newInstance();
+        LOG.info("Register CobiGen Plug-in '{}'.", generatorPlugin.getCanonicalName());
+        if (plugin instanceof IGeneratorPluginActivator) {
+            // Collect IMerger
+            if (((IGeneratorPluginActivator) plugin).bindMerger() != null) {
+                for (IMerger merger : ((IGeneratorPluginActivator) plugin).bindMerger()) {
+                    PluginRegistry.registerMerger(merger);
+                }
+            }
+            // Collect ITriggerInterpreter
+            if (((IGeneratorPluginActivator) plugin).bindTriggerInterpreter() != null) {
+                for (ITriggerInterpreter triggerInterpreter : ((IGeneratorPluginActivator) plugin)                                         
+                           .bindTriggerInterpreter()) {
+                    PluginRegistry.registerTriggerInterpreter(triggerInterpreter);
+                }
+            }
+        }
+    } catch (InstantiationException | IllegalAccessException e) {
+        LOG.error("Could not intantiate CobiGen Plug-in '{}'.", generatorPlugin.getCanonicalName(), e);
+    }
+}
+
+This method registers the mergers and the trigger interpreter of the sub plugins to the core.
+The trigger interpreter has the correspondent input reader of the plugin.
+
+[NOTE]
+======================
+https://github.com/devonfw/tools-cobigen/wiki/Add-new-Input-Readers[How to add a new input reader]
+======================
+
+
+
+
+
+
+
