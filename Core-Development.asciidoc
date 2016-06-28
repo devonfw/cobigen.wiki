@@ -79,7 +79,6 @@ The trigger interpreter has the correspondent input reader of the plugin.
 https://github.com/devonfw/tools-cobigen/wiki/Add-new-Input-Readers[How to add a new input reader]
 ======================
 
-sadasdasdds
 
 
 
