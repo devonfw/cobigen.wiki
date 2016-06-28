@@ -72,6 +72,11 @@ public static <T extends IGeneratorPluginActivator> void loadPlugin(Class<T> gen
 This method registers the mergers and the trigger interpreter of the sub plugins to the core.
 The trigger interpreter has the correspondent input reader of the plugin.
 
+[NOTE]
+======================
+How to add a new input reader
+======================
+
 
 
 
