@@ -242,9 +242,9 @@ For extended information about JAXB check the https://docs.oracle.com/javase/tut
 
 ==== 4-1-2. Version Validation
 
-If the version retrieved after the unmarshal process is null, an *InvalidConfigurationException* defined at *exceptions* package will be thrown.
+If the version retrieved after the `unmarshal` process is null, an *InvalidConfigurationException* defined at *exceptions* package will be thrown.
 
-If it is not null, will be compared with the project version retrieved by the *__MavenMetadata.java__*. The *__MavenMetadata.java__* file is provided by the POM while building the `JAR` file
+If it is not null, will be compared using the `validate()` method from *__VersionValidator.java__* from *config.versioning* package with the project version retrieved by the *__MavenMetadata.java__*. The *__MavenMetadata.java__* file is provided by the POM while building the `JAR` file
 
 [source,xml]
 <build>
@@ -275,6 +275,26 @@ public class MavenMetadata {
     /** Maven version */
     public static final String VERSION = "${project.version}";
 }
+
+[source,xml]
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"
+  xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <modelVersion>4.0.0</modelVersion>
+  <artifactId>cobigen-core</artifactId>
+  <name>CobiGen</name>
+  <version>2.2.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+  ...
+  ..
+  .
+}
+
+The comparison has three possibilities:
+
+. Versions are equal -> Valid
+. `context.xml` version is greater than current CobiGen version -> *InvalidConfigurationException*
+. Current CobiGen version is greater that `context.xml` version -> Compatible if there not exists a version step (breaking change) in between, otherwise, throw an error.
+
 
 
 
