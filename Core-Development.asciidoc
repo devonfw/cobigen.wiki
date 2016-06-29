@@ -209,6 +209,34 @@ That autogeneration follows the `contextConfiguration.xsd` schema. Each Java obj
 
 image:images/howtos/cobigen-core/cobigen-core_sshot1.png[JAXB,width="450",link="images/howtos/cobigen-core/cobigen-core_sshot1.png"]
 
+The generated Java objects has the elements and attributes specified at the schema:
+[source,java]
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "trigger", namespace = "http://capgemini.com/devonfw/cobigen/ContextConfiguration", propOrder = {
+    "containerMatcher",
+    "matcher"
+})
+public class Trigger {
+
+    @XmlElement(namespace = "http://capgemini.com/devonfw/cobigen/ContextConfiguration")
+    protected List<ContainerMatcher> containerMatcher;
+    @XmlElement(namespace = "http://capgemini.com/devonfw/cobigen/ContextConfiguration")
+    protected List<Matcher> matcher;
+    @XmlAttribute(name = "id", required = true)
+    @XmlJavaTypeAdapter(CollapsedStringAdapter.class)
+    @XmlSchemaType(name = "NCName")
+    protected String id;
+    @XmlAttribute(name = "type", required = true)
+    protected String type;
+    @XmlAttribute(name = "templateFolder", required = true)
+    protected String templateFolder;
+    @XmlAttribute(name = "inputCharset")
+    protected String inputCharset;
+    ...
+    ..
+    .
+}
+
 The read uses the `unmarshal()` method to read the `context.xml` file. 
 
 ==== 4-1-2. Version Validation
@@ -246,6 +274,5 @@ public class MavenMetadata {
 }
 
 Once the CobiGen version is retrieved, the *__VersionValidator.java__* compares it with the version set within the `contex.xml` file.
-
 
 
