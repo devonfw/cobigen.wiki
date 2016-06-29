@@ -372,6 +372,10 @@ private List<VariableAssignment> loadVariableAssignments(com.capgemini.cobigen.c
     return variableAssignments;
 }
 
+== 5. Generation Process
+
+Depending on the input, the generation process can begin from two different `generate()` methods called at the *CobiGenWrapper* from the eclipse-plugin:
+* If the input is a single non container input
 
 
 
