@@ -161,11 +161,91 @@ How the ContextConfiguration works explained deeply https://github.com/devonfw/t
 =========
 
 The Configuration initialization requires the version of Freemarker to be used and at the ObjectWrapper initialization aswell.
-The *__DefaultObjectWrapperBuilder__* creates an *__DefaultObjectWrapper__* object that maps Java objects to the type-system of FreeMarker Template Language (FTL) with the given `incompatibleImprovements` especified by the version used as argument.
+The *__DefaultObjectWrapperBuilder__* creates an *__DefaultObjectWrapper__* object that maps Java objects to the type-system of FreeMarker Template Language (FTL) with the given `incompatibleImprovements` specified by the version used as argument.
 
 The configuration of Freemarker requires to specify to a __TemplateLoader__. A __TemplateLoader__ is an interface provided by Freemarker library that the developer should implement to fit the needs. The __TemplateLoader__ implementation at CobiGen is the class *__NioFileSystemTemplateLoader.java__* from the *config.nio* package.
 
 image:images/howtos/cobigen-core/cobigen-core_diag5.png[Diagram 5,width="450",link="images/howtos/cobigen-core/cobigen-core_diag5.png"]
 
-=== 4-1. ContextConfiguration
+=== 4-1. Context Configuration
+
+The context configuration reads the `context.xml` file from the template project (default: *CobiGen_Templates*)  passing the path as argument to the constructor. At the constructor, it is created an instance of *__ContextConfigurationReader.java__* from the *config.reader* package. 
+
+That reader uses the JAXB, JAXB (Java Architecture for XML Binding) provides a fast and convenient way to bind XML schemas and Java representations, making it easy for Java developers to incorporate XML data and processing functions in Java applications. As part of this process, JAXB provides methods for unmarshalling (reading) XML instance documents into Java content trees.
+
+[NOTE]
+===========
+For extended information about JAXB check the https://docs.oracle.com/javase/tutorial/jaxb/intro/index.html[offical documentation].
+===========
+
+==== 4-1-1. JAXB
+
+JAXB auto generates the Java object within the JAXBContext especified at the `xmlns` attribute of the `contextConfiguration` field from the `context.xml` file
+
+[source,java]
+Unmarshaller unmarschaller = JAXBContext.newInstance(ContextConfiguration.class).createUnmarshaller();
+
+That autogeneration follows the `contextConfiguration.xsd` schema. Each Java object follows the template specified with the field `<xs:CompleType>` from the schema file.
+
+[source,xml]
+<xs:complexType name="trigger">
+    <xs:sequence>
+         <xs:element name="containerMatcher" type="tns:containerMatcher" minOccurs="0" maxOccurs="unbounded"/>
+         <xs:element name="matcher" type="tns:matcher" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="id" use="required" type="xs:NCName"/>
+    <xs:attribute name="type" use="required" type="xs:string"/>
+    <xs:attribute name="templateFolder" use="required" type="xs:string"/>
+    <xs:attribute name="inputCharset" use="optional" type="xs:string" default="UTF-8"/>
+ </xs:complexType>
+ <xs:complexType name="matcher">
+    <xs:sequence>
+        <xs:element name="variableAssignment" type="tns:variableAssignment" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="type" type="xs:string" use="required"/>
+    <xs:attribute name="value" type="xs:string" use="required"/>
+    <xs:attribute name="accumulationType" type="tns:accumulationType" use="optional" default="OR"/>
+  </xs:complexType>
+
+image:images/howtos/cobigen-core/cobigen-core_sshot1.png[JAXB,width="450",link="images/howtos/cobigen-core/cobigen-core_sshot1.png"]
+
+The read uses the `unmarshal()` method to read the `context.xml` file. 
+
+==== 4-1-2. Version Validation
+
+The *__MavenMetadata.java__* file is provided by the POM while building the `JAR` file
+
+[source,xml]
+<build>
+    <plugins>
+      <!-- Inject Maven Properties in java-templates source folder -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>templating-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>generate-version-class</id>
+            <goals>
+              <goal>filter-sources</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      ...
+      ..
+      .
+    </plugins>
+</build>
+
+MavenMetadata gets the current CobiGen version by reading the `<version>` label inside the `<project>` label from the POM file
+
+[source,java]
+public class MavenMetadata {
+    /** Maven version */
+    public static final String VERSION = "${project.version}";
+}
+
+Once the CobiGen version is retrieved, the *__VersionValidator.java__* compares it with the version set within the `contex.xml` file.
+
+
 
