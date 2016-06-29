@@ -217,7 +217,6 @@ The generated Java objects has the elements and attributes specified at the sche
     "matcher"
 })
 public class Trigger {
-
     @XmlElement(namespace = "http://capgemini.com/devonfw/cobigen/ContextConfiguration")
     protected List<ContainerMatcher> containerMatcher;
     @XmlElement(namespace = "http://capgemini.com/devonfw/cobigen/ContextConfiguration")
@@ -237,7 +236,9 @@ public class Trigger {
     .
 }
 
-The read uses the `unmarshal()` method to read the `context.xml` file. 
+This process it is done when calling the `unmarshal()` method.
+[source,java]
+Object rootNode = unmarschaller.unmarshal(Files.newInputStream(contextFile));
 
 ==== 4-1-2. Version Validation
 
@@ -274,5 +275,4 @@ public class MavenMetadata {
 }
 
 Once the CobiGen version is retrieved, the *__VersionValidator.java__* compares it with the version set within the `contex.xml` file.
-
 
