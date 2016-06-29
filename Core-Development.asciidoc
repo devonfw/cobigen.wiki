@@ -113,7 +113,7 @@ https://github.com/devonfw/tools-cobigen/wiki/Add-new-Input-Readers[How to add a
 
 The CobiGen initialization must initialize the context configuration and the FreeMarker configuration
 
-===4-1. FreeMarker Initialization
+=== 4-1. FreeMarker Initialization
 
 When a CobiGen object is instantited, the constructor initializes the Freemarker configuration creating a configuration instance from the class *freemarker.template.Configuration* and adjust its settings.
 
