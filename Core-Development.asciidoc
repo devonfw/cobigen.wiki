@@ -173,11 +173,6 @@ The context configuration reads the `context.xml` file from the template project
 
 That reader uses the JAXB, JAXB (Java Architecture for XML Binding) provides a fast and convenient way to bind XML schemas and Java representations, making it easy for Java developers to incorporate XML data and processing functions in Java applications. As part of this process, JAXB provides methods for unmarshalling (reading) XML instance documents into Java content trees.
 
-[NOTE]
-===========
-For extended information about JAXB check the https://docs.oracle.com/javase/tutorial/jaxb/intro/index.html[offical documentation].
-===========
-
 ==== 4-1-1. JAXB
 
 JAXB auto generates the Java object within the JAXBContext especified at the `xmlns` attribute of the `contextConfiguration` field from the `context.xml` file
@@ -240,9 +235,16 @@ This process it is done when calling the `unmarshal()` method.
 [source,java]
 Object rootNode = unmarschaller.unmarshal(Files.newInputStream(contextFile));
 
+[NOTE]
+===========
+For extended information about JAXB check the https://docs.oracle.com/javase/tutorial/jaxb/intro/index.html[offical documentation].
+===========
+
 ==== 4-1-2. Version Validation
 
-The *__MavenMetadata.java__* file is provided by the POM while building the `JAR` file
+If the version retrieved after the unmarshal process is null, an *InvalidConfigurationException* defined at *exceptions* package will be thrown.
+
+If it is not null, will be compared with the project version retrieved by the *__MavenMetadata.java__*. The *__MavenMetadata.java__* file is provided by the POM while building the `JAR` file
 
 [source,xml]
 <build>
@@ -266,7 +268,7 @@ The *__MavenMetadata.java__* file is provided by the POM while building the `JAR
     </plugins>
 </build>
 
-MavenMetadata gets the current CobiGen version by reading the `<version>` label inside the `<project>` label from the POM file
+*MavenMetadata* gets the current CobiGen version by reading the `<version>` label inside the `<project>` label from the POM file
 
 [source,java]
 public class MavenMetadata {
@@ -274,5 +276,5 @@ public class MavenMetadata {
     public static final String VERSION = "${project.version}";
 }
 
-Once the CobiGen version is retrieved, the *__VersionValidator.java__* compares it with the version set within the `contex.xml` file.
+
 
