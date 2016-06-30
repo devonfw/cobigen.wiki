@@ -372,10 +372,122 @@ private List<VariableAssignment> loadVariableAssignments(com.capgemini.cobigen.c
     return variableAssignments;
 }
 
-== 5. Generation Process
+== 5. Perform Generation
 
 Depending on the input, the generation process can begin from two different `generate()` methods called at the *CobiGenWrapper* from the eclipse-plugin:
-* If the input is a single non container input
+[source,java]
+public void generate(TemplateTo template, boolean forceOverride) throws IOException, TemplateException, MergeException {
+    if (singleNonContainerInput) {
+        // if we only consider one input, we want to allow some customizations of the generation
+        Map<String, Object> model = cobiGen.getModelBuilder(inputs.get(0), template.getTriggerId()).createModel();
+        adaptModel(model);
+        cobiGen.generate(inputs.get(0), template, model, forceOverride);
+    } else {
+        for (Object input : inputs) {
+            cobiGen.generate(input, template, forceOverride);
+        }
+    }
+}
+
+=== 5-1. Single Non Container Input
+
+If the input is a single non container input, first step is to create the model, then allow customization by the user (`adaptModel()`) and finally call the `generate()` method from CobiGen using the input, template, model and the boolean forceOverride.
+The generation process in this case will follow this steps
+
+. Check if the input is not null
+. Get the trigger interpreter for the type of the trigger of the template
+[source,java]
+public void generate(Object generatorInput, TemplateTo template, Map<String, Object> model, boolean forceOverride)
+                     throws InvalidConfigurationException, IOException, TemplateException, MergeException {
+    //1. test if input is not null
+    InputValidator.validateInputsUnequalNull(generatorInput, template, model); 
+    //2. get the trigger of the template from the configuration context
+    Trigger trigger = contextConfiguration.getTrigger(template.getTriggerId());
+    //2. use the trigger to get the trigger interpreter
+    ITriggerInterpreter triggerInterpreter = PluginRegistry.getTriggerInterpreter(trigger.getType()); 
+    generate(generatorInput, template, triggerInterpreter, forceOverride, model);
+}
+
+. Set the root folder for the templates to use for the generation
+. Get the input reader for the trigger interpreter retrieved
+. Test if the input is a package. +
+This only can be possible in the case of java inputs. As the input is a single non container input, this check will fail and the execution will continue.
+. Check if the model parameter is null and if it is, create a new model +
+As the model has been created at the *CobiGenWrapper*, there is no need to create it again.
+. Get the destination file.
+. Check if the destination file already exists +
+If it exists, but the forceOverride is set to `true` or the merge strategy of the template is null, the file will be overwritten, not merged. Otherwise, first generate output into a writter object, get the merger and merge the original file with the writter and write the file with the merge result.
+. If the file does not exists, simple write the file.
+[source,java]
+private void generate(Object input, TemplateTo template, ITriggerInterpreter triggerInterpreter, boolean forceOverride, 
+                     Map<String, Object> rawModel) throws IOException, TemplateException {
+    Trigger trigger = contextConfiguration.getTrigger(template.getTriggerId());
+    //3. set the root folder for the templates
+    ((NioFileSystemTemplateLoader) freeMarkerConfig.getTemplateLoader())
+        .setTemplateRoot(configFolder.resolve(trigger.getTemplateFolder()));
+    //4. Get the input reader
+    IInputReader inputReader = triggerInterpreter.getInputReader();
+    List<Object> inputObjects = Lists.newArrayList(input);
+    //5. test if input is a package
+    if (inputReader.combinesMultipleInputObjects(input)) {
+    ...
+    ..
+    .
+    }
+    Template templateIntern = getTemplate(template, triggerInterpreter);
+    for (Object targetInput : inputObjects) {
+        Map<String, Object> model;
+        //6. Check if model is null
+        if (rawModel == null) {
+            //6. in case of model null,m create a new one
+            model = new ModelBuilder(targetInput, trigger, input).createModel(triggerInterpreter);
+        } else {
+            model = rawModel;
+        }
+        //7. Get destination file
+        File originalFile = getDestinationFile(templateIntern.resolveDestinationPath(targetInput));
+        String targetCharset = templateIntern.getTargetCharset();
+        LOG.info("Generating template '{}' ...", templateIntern.getName(), targetInput);
+        //8. Check if destination file already exists
+        if (originalFile.exists()) {
+            if (forceOverride || templateIntern.getMergeStrategy() == null) {
+                //8. If file exists but ForceOverride is set to true or merge strategy of the tmeplate is null
+                //the file will be overwritten
+                generateTemplateAndWriteFile(originalFile, templateIntern, model, targetCharset, inputReader, input);
+            } else {
+                //8. Otherwise, first generate output into a writter object
+                try (Writer out = new StringWriter()) {
+                    generateTemplateAndWritePatch(out, templateIntern, model, targetCharset, inputReader, input);
+                    String result = null;
+                    try {
+                        //8. Get the merger
+                        IMerger merger = PluginRegistry.getMerger(templateIntern.getMergeStrategy());
+                        if (merger != null) {
+                            //8. Merge the original file with the writter
+                            result = merger.merge(originalFile, out.toString(), targetCharset);
+                        } else {
+                            throw new InvalidConfigurationException("No merger for merge strategy '"
+                                + templateIntern.getMergeStrategy() + "' found.");
+                        }
+                    } catch (Throwable e) {
+                        LOG.error("An error occured while merging the file {}", originalFile.toURI(), e);
+                        throw new MergeException(
+                            "'An error occured while merging the file " + originalFile.toURI() + "'!", e);
+                    }
+                    if (result != null) {
+                        LOG.debug("Merge {} with charset {}.", originalFile.getName(), targetCharset);
+                        //8. write the file with the merge result
+                        FileUtils.writeStringToFile(originalFile, result, targetCharset);
+                    }
+                }
+            }
+        } else {
+            LOG.info("Create new File {} with charset {}.", originalFile.toURI(), targetCharset);
+            //9. If the file does not exists, simple write the file.
+            generateTemplateAndWriteFile(originalFile, templateIntern, model, targetCharset, inputReader, input);
+        }
+    }
+}
 
 
 
