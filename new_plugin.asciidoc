@@ -1,0 +1,9 @@
+= Adding Plugin
+
+== Plugin Activator
+
+== Adding InputReader
+
+== Adding Matcher
+
+== Adding Merger
