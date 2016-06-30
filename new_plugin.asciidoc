@@ -1,4 +1,7 @@
-= 0. Adding Plugin
+:toc: macro
+toc::[] 
+
+= Adding Plugin
 
 == 1. Plugin Activator
 
