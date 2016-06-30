@@ -489,10 +489,7 @@ private void generate(Object input, TemplateTo template, ITriggerInterpreter tri
     }
 }
 
-=== 5-2. Single Container Input
+=== 5-2. Single Container Input or multiple files selection
 
-
-
-
-
-
+The other case is, or the input is multiple files selection, the generation process will be performed for each individual file of the selection, but the model will be created at the step 6 of the steps of the Single Non Container Input and not allowing the user customization.
+If the input is a single container input, 
