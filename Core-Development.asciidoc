@@ -173,7 +173,12 @@ image:images/howtos/cobigen-core/cobigen-core_diag5.png[Diagram 5,width="450",li
 
 === 4-2. Context Configuration
 
-The context configuration reads the `context.xml` file from the template project (default: *CobiGen_Templates*)  passing the path as argument to the constructor. At the constructor, it is created an instance of *__ContextConfigurationReader.java__* from the *config.reader* package. 
+The context configuration reads the `context.xml` file from the template project (default: *CobiGen_Templates*)  passing the path as argument to the constructor. At the constructor, it is created an instance of *__ContextConfigurationReader.java__* from the *config.reader* package.
+
+[NOTE]
+==========
+Please, check the https://github.com/devonfw/tools-cobigen/wiki/cobigen-core_configuration[CobiGen configuration] for extended information about the `context.xml` and `templates.xml` configuration.
+==========
 
 That reader uses the JAXB, JAXB (Java Architecture for XML Binding) provides a fast and convenient way to bind XML schemas and Java representations, making it easy for Java developers to incorporate XML data and processing functions in Java applications. As part of this process, JAXB provides methods for unmarshalling (reading) XML instance documents into Java content trees.
 
