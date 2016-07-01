@@ -3,11 +3,63 @@ toc::[]
 
 = Adding Plugin
 
+Usually, the new plugins implement an Input Reader, a Merger, a Matcher and a Trigger Interpreter as explained https://github.com/devonfw/tools-cobigen/wiki/Core-Development#3-1-mergers-matchers-trigger-interpreters-and-input-readers-provisional-title[here].
+
 == 1. Plugin Activator
+
+Each plugin must have an activator class implementing the interface IGeneratorPluginActivator from the core. This class will be used to load the polugin at the eclipse-plugin using the PluginRegistry as explained https://github.com/devonfw/tools-cobigen/wiki/Core-Development#3-2-loadplugin[here]. This class implements two methods:
+
+. `bindMerger()' -> Adds the different merge strategies that a template of the type of the plugin can have set.
+. `bindTriggerInterpreter()`-> Implement the trigger type for the new plugin.
+
+E.g. JavaPlugin
+
+[source,java]
+public class JavaPluginActivator implements IGeneratorPluginActivator {
+    @Override
+    public List<IMerger> bindMerger() {
+        List<IMerger> merger = Lists.newLinkedList();
+        merger.add(new JavaMerger("javamerge", false));
+        merger.add(new JavaMerger("javamerge_override", true));
+        return merger;
+    }
+    @Override
+    public List<ITriggerInterpreter> bindTriggerInterpreter() {
+        return Lists.<ITriggerInterpreter> newArrayList(new JavaTriggerInterpreter("java"));
+    }
+}
+
+Here can be seen that both methods create specific merger and trigger interpreter objects of the new plugin. So the next step is to add the implementation of them.
 
 == 2. Adding TriggerInterpreter
 
+The trigger interpreter must implements the ITriggerInterpreter interface from the core. The trigger interpreter defines the type for the new plugin and creates new InputReader and new Matcher objects.
+
+E.g JavaPlugin
+
+[source,java]
+public class JavaTriggerInterpreter implements ITriggerInterpreter {
+    public String type;
+    public JavaTriggerInterpreter(String type) {
+        this.type = type;
+    }
+    @Override
+    public String getType() {
+        return type;
+    }
+    @Override
+    public IInputReader getInputReader() {
+        return new JavaInputReader();
+    }
+    @Override
+    public IMatcher getMatcher() {
+        return new JavaMatcher();
+    }
+}
+
 == 3. Adding InputReader
+
+The input reader is responsible of read the input objexct and parse it into FreeMarker models.
 
 === 3-1. InputReader Interface
 
@@ -131,7 +183,6 @@ public class ${pojo.name} extends ApplicationPersistenceEntity implements ${vari
    .
 }
 
-
 === 3-4. Registering the Input Reader
 
 The input reader is an object that can be retrieved using the correspondent get method of the trigger interpreter object. The trigger interpreter object is loaded at the eclipse plugin using the load plugin method explained https://github.com/devonfw/tools-cobigen/wiki/Core-Development#2-2-loadplugin[here]. That way, when the core needs the input reader, only needs to call that get method.
@@ -172,6 +223,35 @@ public class JavaTriggerInterpreter implements ITriggerInterpreter {
     }
 }
 
-== Adding Matcher
+== 4. Adding Matcher
 
-== Adding Merger
+The matcher implements the IMatcher interface from the core. Should be implemented for providing a new input matcher. Input matcher are defined as part of a trigger and provide the ability to restrict specific inputs to a set of templates.
+This nrestrictin is implemented with a MatcherType `enum`.
+
+E.g JavaPlugin
+
+[source,java]
+private enum MatcherType {
+    /** Full Qualified Name Matching */
+    FQN,
+    /** Package Name Matching */
+    PACKAGE,
+    /** Expression interpretation */
+    EXPRESSION
+}
+
+Furthermore, matchers may provide several variable assignments, which might be dependent on any information of the matched input and thus should be resolvable by the defining matcher.
+
+E.g JavaPlugin
+
+[source,java]
+private enum VariableType {
+    /** Constant variable assignment */
+    CONSTANT,
+    /** Regular expression group assignment */
+    REGEX
+}
+
+== 5. Adding Merger
+
+The merger is responsible to perform merge action between new output with the existent data at the file if it already exists. Must implement the IMerger interface from the core.
