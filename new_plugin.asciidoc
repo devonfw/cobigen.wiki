@@ -3,7 +3,7 @@ toc::[]
 
 = Adding Plugin
 
-Usually, the new plugins implement an Input Reader, a Merger, a Matcher and a Trigger Interpreter as explained https://github.com/devonfw/tools-cobigen/wiki/Core-Development#3-1-mergers-matchers-trigger-interpreters-and-input-readers-provisional-title[here].
+The new plugins can implement an Input Reader, a Merger, a Matcher and/or a Trigger Interpreter as explained link:Core-Development#3-1-mergers-matchers-trigger-interpreters-and-input-readers-provisional-title[here].
 
 == 1. Plugin Activator
 
