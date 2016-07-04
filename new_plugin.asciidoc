@@ -8,12 +8,12 @@ TODO: dead link + please adapt all links to the upper syntax to be compliant wit
 
 == 1. Plugin Activator
 
-Each plugin must have an activator class implementing the interface IGeneratorPluginActivator from the core. This class will be used to load the polugin at the eclipse-plugin using the PluginRegistry as explained https://github.com/devonfw/tools-cobigen/wiki/Core-Development#3-2-loadplugin[here]. This class implements two methods:
+Each plugin has to have an plug-in activator class implementing the interface IGeneratorPluginActivator from the core. This class will be used to load the plug-in using the PluginRegistry as explained link:Core-Development#3-2-loadplugin[here]. This class implements two methods:
 
-. `bindMerger()' -> Adds the different merge strategies that a template of the type of the plugin can have set.
-. `bindTriggerInterpreter()`-> Implement the trigger type for the new plugin.
+. `bindMerger()' -> returns a mapping of merge strategies and its implementation to be registered.
+. `bindTriggerInterpreter()`-> returns the trigger interpreters (normally one) to be provided by this plug-in.
 
-E.g. JavaPlugin
+As an example for the take the JavaPlugin:
 
 [source,java]
 public class JavaPluginActivator implements IGeneratorPluginActivator {
@@ -30,11 +30,11 @@ public class JavaPluginActivator implements IGeneratorPluginActivator {
     }
 }
 
-Here can be seen that both methods create specific merger and trigger interpreter objects of the new plugin. So the next step is to add the implementation of them.
+Both methods create and register instances of mergers and trigger interpreters to be provided by the new plug-in.
 
 == 2. Adding TriggerInterpreter
 
-The trigger interpreter must implements the ITriggerInterpreter interface from the core. The trigger interpreter defines the type for the new plugin and creates new InputReader and new Matcher objects.
+The trigger interpreter has to implement the ITriggerInterpreter interface from the core. The trigger interpreter defines the type for the new plugin and creates new InputReader and new Matcher objects.
 
 E.g JavaPlugin
 
