@@ -4,6 +4,7 @@ toc::[]
 = Adding Plugin
 
 The new plugins can implement an Input Reader, a Merger, a Matcher and/or a Trigger Interpreter as explained link:Core-Development#3-1-mergers-matchers-trigger-interpreters-and-input-readers-provisional-title[here].
+TODO: dead link + please adapt all links to the upper syntax to be compliant with the document generation.
 
 == 1. Plugin Activator
 
