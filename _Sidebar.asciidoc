@@ -29,3 +29,5 @@
 * link:eclipse-plugin_development[Eclipse-Plugin Development]
 * link:cobigen-core_development[Core Development]
 * link:new_plugin[Adding new plugin]
+
+link:../blob/master/.gitignore[TEST]
