@@ -10,3 +10,5 @@ toc::[]
 
 == Hints
 * http://powerman.name/doc/asciidoc-compact[AsciiDoc SheatSheet]
+
+link:../blob/master/.gitignore[TEST]
