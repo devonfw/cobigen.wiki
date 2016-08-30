@@ -7,27 +7,28 @@ toc::[]
 
 **Release tasks:**
 ***1. Preparation***
-* [ ] Check CURRENT_VERSION field and adapt VersionValidator (only cobigen-core)
-* [ ] Check for changed dependencies and document them if necessary (especially if internal cobigen dependendencies have been changed). _As dependencies have been changed:_
-  * [ ] check new dependencies with legal and create new licensing document for new version
-  * [ ] document the changes in the [ChangeLog of the dependency tracking](https://github.com/oasp/tools-cobigen/wiki/mgmt_dependency-and-license-tracking).
 * [ ] Check running maven build
 * [ ] Check if all tests are green and if there are no ignored ones left. As there are ignored ones, please check them if they can be removed or they only should be temporarily ignored. In the latter case fix them!
 * [ ] Deploy snapshot build to OASP Nexus
 
-***2. Merging***
-* [ ] Merge development branch to master branch
-  * [ ] Perform final Review of merged contents
-    * if ok - push
+***2. Merging / Review***
+* [ ] **Locally** merge development branch to master branch
+  * [ ] Check for changed dependencies and document them if necessary (especially if internal cobigen dependendencies have been changed). _As dependencies have been changed:_
+    * [ ] check new dependencies with legal and create new licensing document for new version
+    * [ ] document the changes in the [ChangeLog of the dependency tracking](https://github.com/devonfw/tools-cobigen/wiki/mgmt_dependency-and-license-tracking).
+    * **If there are any issues with the dependencies. Abort**
+  * [ ] Perform final review of merged contents
+    * if ok - commit on master branch **but do not push**
     * if not - abort merge and fix on dev branch
-* [ ] higher version number to release version
 
 ***3. Testing / Consolidation***
+* [ ] Perform a final test of all issues resolved in the milestone to be released.
 * [ ] Perform integration tests
   * especially for cobigen-eclipse if cobigen internal dependencies have been changed
 * [ ] Check/Update documentation according to changelog to be released
 
 ***4. Deployment***
+* [ ] Higher version number to release version on master branch and push
 * [ ] Create a tag according to the naming conventions
 * [ ] Deploy release build to OASP Nexus (only non-eclipse releases)
 * [ ] Deploy release build to network drive (only for Eclipse Plug-in)
