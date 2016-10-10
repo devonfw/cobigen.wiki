@@ -274,3 +274,30 @@ if (firstArgument != null) {
     newExpr.setExpression(newCall);
 }
 out.addChild(newExpr);
+
+
+==== 4. JSBeutify
+
+Having the resultant AST and using the JSBeutify script the source es returned as string with format:
+
+[source, java]
+return jsBeautify(out.toSource(4), indent);
+
+The indent value defines the indentation, set at 4 by default.
+
+[source, java]
+private String jsBeautify(String source, int indent) {
+    Context cx = Context.enter();
+    Scriptable scope = cx.initStandardObjects();
+    InputStream resourceAsStream = JSMerger.class.getResourceAsStream(BEAUTIFY_JS);
+    try {
+        Reader reader = new InputStreamReader(resourceAsStream);
+        cx.evaluateReader(scope, reader, "__beautify.js", 1, null);
+        reader.close();
+    } catch (IOException e) {
+        throw new MergeException(new File(""), "Error reading " + "beautify.js");
+    }
+    scope.put("jsCode", scope, source);
+    return (String) cx.evaluateString(scope, "js_beautify(jsCode, {indent_size:" + indent + "})",
+        "inline", 1, null);
+}
