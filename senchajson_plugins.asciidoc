@@ -171,95 +171,96 @@ that the node is another ObjectLiteral. The merge will add the inexistent object
 and handling the conflicts at the StringLiteral, ArrayLiteral and ObjectProperty nodes depending the value
 of the `patchOverride`:
 
-[source,java]
+[source, java]
 private void JSMerge(ObjectLiteral nodesBase, ObjectLiteral nodesPatch, boolean patchOverrides) {
-        Map<String, AstNode> entryPatch = new HashMap<>();
-        Map<String, AstNode> entryBase = new HashMap<>();
-        for (ObjectProperty node : nodesPatch.getElements()) {
-            entryPatch.put(node.getLeft().toSource(), node.getRight());
-        }
-        for (ObjectProperty node : nodesBase.getElements()) {
-            entryBase.put(node.getLeft().toSource(), node.getRight());
-        }
-        for (Map.Entry<String, AstNode> obj : entryPatch.entrySet()) {
-            String patchKey = obj.getKey();
-            AstNode patchValue = obj.getValue();
-            if (entryBase.containsKey(patchKey)) { // conflict
-                if (entryPatch.get(patchKey) instanceof ObjectLiteral
-                    && entryBase.get(patchKey) instanceof ObjectLiteral) { // If is another ObjectLiteral --> Recursion
-                    JSMerge((ObjectLiteral) entryBase.get(patchKey), (ObjectLiteral) entryPatch.get(patchKey),
-                        patchOverrides);
-                } else if (entryPatch.get(patchKey) instanceof ArrayLiteral
-                    && entryBase.get(patchKey) instanceof ArrayLiteral) {
-                    if (patchOverrides) { // IF patchOverrides, just replace Value
-                        handleConflictOverride(nodesBase, patchValue, patchKey);
-                    } else { // If not patchOverride, add non existent properties
-                        ArrayLiteral arrayPatch = (ArrayLiteral) entryPatch.get(patchKey);
-                        ArrayLiteral arrayBase = (ArrayLiteral) entryBase.get(patchKey);
-                        for (AstNode node : arrayPatch.getElements()) {
-                            boolean exists = false;
-                            for (AstNode contains : arrayBase.getElements()) {
-                                if (contains.toSource().equals(node.toSource())) {
-                                    exists = true;
-                                    break;
-                                }
-                            }
-                            if (!exists) {
-                                arrayBase.getElements().add(node);
-                            }
-                        }
-                    }
-                } else if (entryPatch.get(patchKey) instanceof StringLiteral
-                    && entryBase.get(patchKey) instanceof StringLiteral) {
-                    if (patchOverrides) {
-                        handleConflictOverride(nodesBase, patchValue, patchKey);
-                    }
-                } else { // IF not ObjectLiteral, not StringLiteral neither ArrayLiteral, and patchOverrides = true, merge
-                    if (patchOverrides) {
-                        handleConflictOverride(nodesBase, patchValue, patchKey);
-                    }
-                }
-            } else { // If no conflict, add the property
-                ObjectProperty toAdd = new ObjectProperty();
-                toAdd.setLeftAndRight((AstNode) Node.newString(patchKey), patchValue);
-                nodesBase.getElements().add(toAdd);
-            }
-        }
-    }
+      Map<String, AstNode> entryPatch = new HashMap<>();
+      Map<String, AstNode> entryBase = new HashMap<>();
+      for (ObjectProperty node : nodesPatch.getElements()) {
+          entryPatch.put(node.getLeft().toSource(), node.getRight());
+      }
+      for (ObjectProperty node : nodesBase.getElements()) {
+          entryBase.put(node.getLeft().toSource(), node.getRight());
+      }
+      for (Map.Entry<String, AstNode> obj : entryPatch.entrySet()) {
+          String patchKey = obj.getKey();
+          AstNode patchValue = obj.getValue();
+          if (entryBase.containsKey(patchKey)) { // conflict
+              if (entryPatch.get(patchKey) instanceof ObjectLiteral
+                  && entryBase.get(patchKey) instanceof ObjectLiteral) { // If is another ObjectLiteral --> Recursion
+                  JSMerge((ObjectLiteral) entryBase.get(patchKey), (ObjectLiteral) entryPatch.get(patchKey),
+                      patchOverrides);
+              } else if (entryPatch.get(patchKey) instanceof ArrayLiteral
+                  && entryBase.get(patchKey) instanceof ArrayLiteral) {
+                  if (patchOverrides) { // IF patchOverrides, just replace Value
+                      handleConflictOverride(nodesBase, patchValue, patchKey);
+                  } else { // If not patchOverride, add non existent properties
+                      ArrayLiteral arrayPatch = (ArrayLiteral) entryPatch.get(patchKey);
+                      ArrayLiteral arrayBase = (ArrayLiteral) entryBase.get(patchKey);
+                      for (AstNode node : arrayPatch.getElements()) {
+                          boolean exists = false;
+                          for (AstNode contains : arrayBase.getElements()) {
+                              if (contains.toSource().equals(node.toSource())) {
+                                  exists = true;
+                                  break;
+                              }
+                          }
+                          if (!exists) {
+                              arrayBase.getElements().add(node);
+                          }
+                      }
+                  }
+              } else if (entryPatch.get(patchKey) instanceof StringLiteral
+                  && entryBase.get(patchKey) instanceof StringLiteral) {
+                  if (patchOverrides) {
+                      handleConflictOverride(nodesBase, patchValue, patchKey);
+                  }
+              } else { // IF not ObjectLiteral, not StringLiteral neither ArrayLiteral, and patchOverrides = true, merge
+                  if (patchOverrides) {
+                      handleConflictOverride(nodesBase, patchValue, patchKey);
+                  }
+              }
+          } else { // If no conflict, add the property
+              ObjectProperty toAdd = new ObjectProperty();
+              toAdd.setLeftAndRight((AstNode) Node.newString(patchKey), patchValue);
+              nodesBase.getElements().add(toAdd);
+          }
+      }
+}
 
-==== 3. Building the resultant AST
 
-    When the merge process ends, the resultant AST is built to, afterwards, return 
-    the code as a string.
+=== 3. Building the resultant AST
 
-    During the building, the first argument of the Ext function is overrided or not depending
-    the value of patchOverrides:
+When the merge process ends, the resultant AST is built to, afterwards, return 
+the code as a string.
 
-    [source,java]
-    // Build the resultant AST
-    StringLiteral firstArgument = null;
-    if (patchOverrides) {
-        firstArgument = nodesPatch.getFirstArgument();
-    } else {
-        firstArgument = nodesBase.getFirstArgument();
-    }
-    List<PropertyGet> prop = nodesBase.getFunctionCall();
-    FunctionCall newCall = new FunctionCall();
-    ExpressionStatement newExpr = new ExpressionStatement();
-    ObjectLiteral newObj = new ObjectLiteral();
-    List<AstNode> arguments = new LinkedList<>();
-    newCall.setTarget(prop.get(0));
-    if (firstArgument != null) {
-        arguments.add(0, firstArgument);
-        newObj = nodesBase.getSecondArgument();
-        arguments.add(1, newObj);
-        newCall.setArguments(arguments);
-        newExpr.setExpression(newCall);
-    } else {
-        newObj = nodesBase.getSecondArgument();
-        arguments.add(0, newObj);
-        newCall.setArguments(arguments);
-        newExpr.setExpression(newCall);
-    }
-    out.addChild(newExpr);
+During the building, the first argument of the Ext function is overrided or not depending
+the value of patchOverrides:
+
+[source, java]
+// Build the resultant AST
+StringLiteral firstArgument = null;
+if (patchOverrides) {
+    firstArgument = nodesPatch.getFirstArgument();
+} else {
+    firstArgument = nodesBase.getFirstArgument();
+}
+List<PropertyGet> prop = nodesBase.getFunctionCall();
+FunctionCall newCall = new FunctionCall();
+ExpressionStatement newExpr = new ExpressionStatement();
+ObjectLiteral newObj = new ObjectLiteral();
+List<AstNode> arguments = new LinkedList<>();
+newCall.setTarget(prop.get(0));
+if (firstArgument != null) {
+    arguments.add(0, firstArgument);
+    newObj = nodesBase.getSecondArgument();
+    arguments.add(1, newObj);
+    newCall.setArguments(arguments);
+    newExpr.setExpression(newCall);
+} else {
+    newObj = nodesBase.getSecondArgument();
+    arguments.add(0, newObj);
+    newCall.setArguments(arguments);
+    newExpr.setExpression(newCall);
+}
+out.addChild(newExpr);
 
