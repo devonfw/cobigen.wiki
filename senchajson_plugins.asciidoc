@@ -301,3 +301,6 @@ private String jsBeautify(String source, int indent) {
     return (String) cx.evaluateString(scope, "js_beautify(jsCode, {indent_size:" + indent + "})",
         "inline", 1, null);
 }
+
+== JSON Plugin
+
