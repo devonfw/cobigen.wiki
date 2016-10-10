@@ -309,3 +309,114 @@ JSBeautifier: http://jsbeautifier.org/
 
 == JSON Plugin
 
+=== Introduction
+
+The JSON plugin uses the *GSON 2.7* library from Google as parser/interpreter of the JSON code.
+
+=== Merge Process
+
+The parsed JSON code is stored in a Jsonlement that can be accessed recursively to get all the objects and merge them following the same principles of the Sencha merger.
+The JSON merger is a little more simple due to only is needed to take into account two node types:
+
+* JSONObject
+* JSONArray
+
+==== 1. Parsing
+
+The JSON parsed code is stored into a JsonElement. The JsonElement class is extended for the different JSON elements:
+
+[source, java]
+JsonObject objBase = null;
+try {
+    JsonParser parser = new JsonParser();
+    JsonElement jsonBase = parser.parse(new FileReader(file));
+    objBase = jsonBase.getAsJsonObject();
+} catch (JsonIOException e) {
+    throw new MergeException(base, "Not JSON file");
+} catch (JsonSyntaxException e) {
+    throw new MergeException(base, "JSON syntax error. " + e.getMessage());
+} catch (FileNotFoundException e) {
+    throw new MergeException(base, "File not found");
+}
+
+==== 2. Merging
+
+The recursion is made over the JsonObjects in conflict and just overriding in case of JsonArray because, due to the nature of JSON, is impossible to know if the current index of the base array correspond to the same index of the patch array.
+
+The concept for the JSON merger is very similar to the Sencha merger:
+
+[source, java]
+private void jsonObjectMerge(JsonObject leftObj, JsonObject rightObj, boolean patchOverrides) {
+    for (Map.Entry<String, JsonElement> rightEntry : rightObj.entrySet()) {
+        String rightKey = rightEntry.getKey();
+        JsonElement rightVal = rightEntry.getValue();
+        if (leftObj.has(rightKey)) {
+            // conflict
+            JsonElement leftVal = leftObj.get(rightKey);
+            if (leftVal.isJsonArray() && rightVal.isJsonArray()) {
+                JsonArray leftArr = leftVal.getAsJsonArray();
+                JsonArray rightArr = rightVal.getAsJsonArray();
+                if (patchOverrides) {
+                    int size = leftArr.size();
+                    for (int i = 0; i < size; i++) {
+                        leftArr.remove(0);
+                    }
+                    for (int i = 0; i < rightArr.size(); i++) {
+                        leftArr.add(rightArr.get(i));
+                    }
+                } else {
+                    // add patch elements without add the duplicates
+                    int size = rightArr.size();
+                    boolean exist = false;
+                    int posToAdd = 0;
+                    for (int i = 0; i < size; i++) {
+                        int size2 = leftArr.size();
+                        for (int j = 0; j < size2; j++) {
+                            if (leftArr.get(j).equals(rightArr.get(i))) {
+                                exist = true;
+                                break;
+                            } else {
+                                posToAdd = i;
+                            }
+                        }
+                        if (!exist) {
+                            leftArr.add(rightArr.get(posToAdd));
+                        }
+                        exist = false;
+                    }
+                }
+            } else if (leftVal.isJsonObject() && rightVal.isJsonObject()) {
+                // recursive merging
+                jsonObjectMerge(leftVal.getAsJsonObject(), rightVal.getAsJsonObject(), patchOverrides);
+            } else {// not both arrays or objects, normal merge with conflict resolution
+                if (patchOverrides) {
+                    leftObj.add(rightKey, rightVal);// right side auto-wins, replace left val with its val
+                }
+            }
+        } else {// no conflict, add to the object
+            leftObj.add(rightKey, rightVal);
+        }
+    }
+}
+
+==== 4. Outputting
+
+To output the code with format, the library *Json 20160810* is used only to build a JSONObject with the resultant code of the merge process and return a formatted code specifying  and indentation.
+
+[source, java]
+String result = jsonObjectMerge(objBase, patchOverrides, objPatch);
+JSONTokener tokensBase = new JSONTokener(result);
+JSONObject jsonBase = new JSONObject(tokensBase);
+return jsonBase.toString(4);
+
+
+
+
+
+
+
+
+
+
+
+ 
