@@ -1,5 +1,7 @@
-:toc:
+:toc: macro
 toc::[]
+:idprefix:
+:idseparator: -
 
 = Sencha/JSON Plugins
 
