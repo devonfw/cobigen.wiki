@@ -276,7 +276,7 @@ if (firstArgument != null) {
 out.addChild(newExpr);
 
 
-==== 4. JSBeutify
+==== 4. Outputting
 
 Having the resultant AST and using the JSBeutify script the source es returned as string with format:
 
@@ -401,7 +401,7 @@ private void jsonObjectMerge(JsonObject leftObj, JsonObject rightObj, boolean pa
 
 ==== 4. Outputting
 
-To output the code with format, the library *Json 20160810* is used only to build a JSONObject with the resultant code of the merge process and return a formatted code specifying  and indentation.
+To output the code with format, the library *Json 20160810* is used only to build a JSONObject with the resultant code of the merge process and return a formatted code specifying  and indentation (4 by default).
 
 [source, java]
 String result = jsonObjectMerge(objBase, patchOverrides, objPatch);
@@ -409,6 +409,9 @@ JSONTokener tokensBase = new JSONTokener(result);
 JSONObject jsonBase = new JSONObject(tokensBase);
 return jsonBase.toString(4);
 
+== Relevant Notes
+
+As the input for both plug-ins is a java class, the same `InputReader` and `Matcher` of the Java Plug-in are used at both. For the moment there is no need to add any constant to the FreeMarker model.  
 
 
 
