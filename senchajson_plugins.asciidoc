@@ -168,7 +168,7 @@ JSMerge(nodesBase.getSecondArgument(), nodesPatch.getSecondArgument(), patchOver
 
 The method will go through the nodes contained into the ObjectLiteral calling himself in case 
 that the node is another ObjectLiteral. The merge will add the inexistent object properties at the base
-and habdling the conflicts at the StringLiteral, ArrayLiteral and ObjectProperty nodes dependening the value
+and handling the conflicts at the StringLiteral, ArrayLiteral and ObjectProperty nodes depending the value
 of the `patchOverride`:
 
 [source,java]
