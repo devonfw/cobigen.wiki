@@ -227,3 +227,39 @@ private void JSMerge(ObjectLiteral nodesBase, ObjectLiteral nodesPatch, boolean 
         }
     }
 
+==== 3. Building the resultant AST
+
+    When the merge process ends, the resultant AST is built to, afterwards, return 
+    the code as a string.
+
+    During the building, the first argument of the Ext function is overrided or not depending
+    the value of patchOverrides:
+
+    [source,java]
+    // Build the resultant AST
+    StringLiteral firstArgument = null;
+    if (patchOverrides) {
+        firstArgument = nodesPatch.getFirstArgument();
+    } else {
+        firstArgument = nodesBase.getFirstArgument();
+    }
+    List<PropertyGet> prop = nodesBase.getFunctionCall();
+    FunctionCall newCall = new FunctionCall();
+    ExpressionStatement newExpr = new ExpressionStatement();
+    ObjectLiteral newObj = new ObjectLiteral();
+    List<AstNode> arguments = new LinkedList<>();
+    newCall.setTarget(prop.get(0));
+    if (firstArgument != null) {
+        arguments.add(0, firstArgument);
+        newObj = nodesBase.getSecondArgument();
+        arguments.add(1, newObj);
+        newCall.setArguments(arguments);
+        newExpr.setExpression(newCall);
+    } else {
+        newObj = nodesBase.getSecondArgument();
+        arguments.add(0, newObj);
+        newCall.setArguments(arguments);
+        newExpr.setExpression(newCall);
+    }
+    out.addChild(newExpr);
+
