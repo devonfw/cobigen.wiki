@@ -35,8 +35,8 @@ must be used especific libraries. These are *RhinoJS 1.7R4* for Sencha merger an
 
 === Introduction
 
-Ext JS is a JavaScript library for the intercative web applications development
-using tecnologies like AJAX, DOM and DHTML developed by Sencha.
+Ext JS is a JavaScript library for the interactive web applications development
+using technologies like AJAX, DOM and DHTML developed by Sencha.
 
 As it is a JS library, for the merger implementation the Abstract Syntax Tree(AST)
 must be managed adding, removing or updating nodes to fit the needs.
@@ -85,7 +85,7 @@ Is important to notice that the plugin is specific for EXT JS code
 
 First of all, a node visitor must be extended from the `NodeVisitor` interface from Rhino.
 The node visitor must override the method called visit that defines which nodes and
-with which conditions that the node must have to be extacted.
+with which conditions that the node must have to be extracted.
 
 The `JSNodeVisitor` is located at *merge.libextension* package.
 
@@ -227,7 +227,7 @@ private void JSMerge(ObjectLiteral nodesBase, ObjectLiteral nodesPatch, boolean 
       }
 }
 
-In the case of a conflict and with patchOverride set at true, the method `handleConflictOverride()` will be called setting the right value of the base porperty with the right value of the patch property:
+In the case of a conflict and with `patchOverride` set at true, the method `handleConflictOverride()` will be called setting the right value of the base property with the right value of the patch property:
 
 [source, java]
 private void handleConflictOverride(ObjectLiteral nodesBase, AstNode patchValue, String patchKey) {
@@ -244,8 +244,8 @@ private void handleConflictOverride(ObjectLiteral nodesBase, AstNode patchValue,
 When the merge process ends, the resultant AST is built to, afterwards, return 
 the code as a string.
 
-During the building, the first argument of the Ext function is overrided or not depending
-the value of patchOverrides:
+During the building, the first argument of the Ext function is overrode or not depending
+the value of `patchOverrides`:
 
 [source, java]
 // Build the resultant AST
@@ -274,4 +274,3 @@ if (firstArgument != null) {
     newExpr.setExpression(newCall);
 }
 out.addChild(newExpr);
-
