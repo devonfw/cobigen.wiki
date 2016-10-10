@@ -318,8 +318,8 @@ The JSON plugin uses the *GSON 2.7* library from Google as parser/interpreter of
 The parsed JSON code is stored in a Jsonlement that can be accessed recursively to get all the objects and merge them following the same principles of the Sencha merger.
 The JSON merger is a little more simple due to only is needed to take into account two node types:
 
-* JSONObject
-* JSONArray
+* *JSONObject*
+* *JSONArray*
 
 ==== 1. Parsing
 
