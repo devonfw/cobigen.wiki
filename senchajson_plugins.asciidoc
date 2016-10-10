@@ -227,6 +227,17 @@ private void JSMerge(ObjectLiteral nodesBase, ObjectLiteral nodesPatch, boolean 
       }
 }
 
+In the case of a conflict and with patchOverride set at true, the method `handleConflictOverride()` will be called setting the right value of the base porperty with the right value of the patch property:
+
+[source, java]
+private void handleConflictOverride(ObjectLiteral nodesBase, AstNode patchValue, String patchKey) {
+    for (AstNode node : nodesBase.getElements()) {
+        ObjectProperty ob = (ObjectProperty) node;
+        if (ob.getLeft().toSource().equals(patchKey)) {
+            ob.setRight(patchValue);
+        }
+    }
+}
 
 ==== 3. Building the resultant AST
 
