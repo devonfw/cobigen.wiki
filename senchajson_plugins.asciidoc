@@ -302,5 +302,9 @@ private String jsBeautify(String source, int indent) {
         "inline", 1, null);
 }
 
+[NOTE]
+=========
+JSBeautifier: http://jsbeautifier.org/ 
+
 == JSON Plugin
 
