@@ -30,4 +30,7 @@
 * link:cobigen-core_development[Core Development]
 * link:new_plugin[Adding new plugin]
 
+=== Plug-ins
+* link:senchajson_plugins[Sencha/JSON Plugins]
+
 link:../blob/master/.gitignore[TEST]
