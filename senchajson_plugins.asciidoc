@@ -72,7 +72,7 @@ Ext.define('Sample.model.table.Table', {
 });
 
 The resultant AST after the parsing would be:
-image:images/howtos/sencha-jsone-plugin/01_ast.png[AST,width="450",link="images/howtos/sencha-json-plugins/01_ast.png"]
+image:images/howtos/sencha-jsone-plugins/01_ast.png[AST,width="450",link="images/howtos/sencha-json-plugins/01_ast.png"]
 
 [NOTE]
 =======
