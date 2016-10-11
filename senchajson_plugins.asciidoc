@@ -411,8 +411,6 @@ return jsonBase.toString(4);
 
 == Relevant Notes
 
-* As the input for both plug-ins is a java class, the same `InputReader` and `Matcher` of the Java Plug-in are used at both. For the moment there is no need to add any constant to the FreeMarker model. 
-
 * For the Sencha Architect Project generation, the FreeMarker model must have pre-loaded hexadecimal ID's once CobiGen Eclipse plug-in is initialized. That ID's (modelId, controllerId, viewId) are random hexadecimal strings that must follow the format 8-4-4-4-12. These ID's are used by Sencha Architect to identify at the project the respective generated JSON files.
 
 
