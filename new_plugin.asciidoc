@@ -8,7 +8,7 @@ TODO: dead link + please adapt all links to the upper syntax to be compliant wit
 
 == 1. Plugin Activator
 
-Each plugin has to have an plug-in activator class implementing the interface `IGeneratorPluginActivator` from the core. This class will be used to load the plug-in using the PluginRegistry as explained link:Core-Development#3-2-loadplugin[here]. This class implements two methods:
+Each plugin has to have an plug-in activator class implementing the interface `GeneratorPluginActivator` from the core. This class will be used to load the plug-in using the PluginRegistry as explained link:Core-Development#3-2-loadplugin[here]. This class implements two methods:
 
 . `bindMerger()` -> returns a mapping of merge strategies and its implementation to be registered.
 . `bindTriggerInterpreter()`-> returns the trigger interpreters (normally one) to be provided by this plug-in.
@@ -60,13 +60,13 @@ public class JavaTriggerInterpreter implements ITriggerInterpreter {
 
 == 3. Adding InputReader
 
-The input reader is responsible of read the input object and parse it into FreeMarker models.
+The input reader is responsible of read the input object and parse it into FreeMarker models. The input reader must be imnplemented for the type of the input file. If there is any existent plugin that has the same file type as input, there will be no need to add a new input reader at the new plug-in.
 
 === 3-1. InputReader Interface
 
-The interface needed to add a new input reader is defined at the core. Each new sub plugin must implements this interface if is needed an input reader for it.
+The interface needed to add a new input reader is defined at the core. Each new sub plug-in must implements this interface if is needed an input reader for it.
 
-The interface implements the basic methods that an input reader must have, but if additional methods are required, the developer must add a new interface that extends the original interface and implement that on the sub plugin. For example, for the Java Input Reader, the core has an extended interface from *__IInputReader.java__* called *__InputReaderV13.java__* that is implemented at the java sub plugin. (Shown https://github.com/devonfw/tools-cobigen/wiki/Core-Development#2-1-mergers-matchers-trigger-interpreters-and-input-readers-provisional-title[here])
+The interface implements the basic methods that an input reader must have, but if additional methods are required, the developer must add a new interface that extends the original interface and implement that on the sub plugin. For example, for the Java Input Reader, the core has an extended interface from *__InputReader.java__* called *__InputReaderV13.java__* that is implemented at the java sub plugin. (Shown https://github.com/devonfw/tools-cobigen/wiki/Core-Development#2-1-mergers-matchers-trigger-interpreters-and-input-readers-provisional-title[here])
  
 The methods to be implemented by the input reader of the new sub plugin are:
 
