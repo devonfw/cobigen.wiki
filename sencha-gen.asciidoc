@@ -27,7 +27,7 @@ The project has the templates for the Sencha Client and Sencha Architect project
 
 The input file for the generation must be the *Eto* file because is the object transferred between the server and the client.
 
-image:images/howtos/senchacligen/sench_01.png[CobiGen Menu,width="450",link="images/howtos/senchacligen/sench_01.png]
+image:images/howtos/senchacligen/sench_01.png[CobiGen Menu,width="450",link="images/howtos/senchaasdasdasdligen/sench_01.png]
 
 == 2-2. Wizard
 
