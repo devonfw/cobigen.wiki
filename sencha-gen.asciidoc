@@ -43,6 +43,8 @@ For the first time generation, the `sencha_client` and sencha_architect folder w
 [NOTE]
 ==========
 Due to an open issue, the file `.xds` must be unchecked from the generation in case the user is merging files of an already created component. Even leaving it checked will no carry any problem at the Sencha Architect project, the result `.xds`file merged will have dirty code.
+
+image:images/howtos/senchacligen/sench_05.png[width="450",link="images/howtos/senchacligen/sench_05.png"]
 ==========
 
 = 3. Deploying
@@ -57,7 +59,7 @@ Due to an open issue, the file `.xds` must be unchecked from the generation in c
 [NOTE]
 =======
 All the changes made over the sencha files copied at the application directory will not be present over the files generated at the root of the origin Eclipse project. So it would be a good idea to work always over the generated files copying the `app` folder and launch the command each time.
-========
+=======
 
 * To deploy the Sencha Architect Project
 . just double click over the `.xds` file or opening it with the Sencha Architect menu.
