@@ -1,0 +1,68 @@
+:toc:
+toc::[]
+
+= Sencha Client and Sencha Architect project generation
+
+The generation can create a full Sencha client using the StarterTemplates of the Devon4Sencha package asswell a project for Sencha Architect. For more details about the project layout and the template used, please refer to Devon4Sencha documentation link:https://github.com/devonfw/devon/wiki/Client-GUI-Sencha-devon4sencha-application-structure[here].
+
+= 1. Getting ready
+
+== 1-1. Sencha WorkSpace and App
+
+For a new Sencha project, the first step is to create the work space and the application following the instructions of Devon4Sencha link:https://github.com/devonfw/devon/wiki/Client-GUI-Sencha-create-new-application[here].
+
+== 1-2. Sencha Templates
+
+Before begin the generation, the Sencha templates for CobiGen must be imported into the eclipse work space
+
+image:images/howtos/senchacligen/sench_02.png[width="450", link="images/howtos/senchacligen/sench_02.png"]
+image:images/howtos/senchacligen/sench_03.png[width="450", link="images/howtos/senchacligen/sench_03.png"]
+image:images/howtos/senchacligen/sench_04.png[width="450", link="images/howtos/senchacligen/sench_04.png"]
+
+The project has the templates for the Sencha Client and Sencha Architect project generation.
+
+= 2. Generating
+
+== 2-1. Input
+
+The input file for the generation must be the *Eto* file because is the object transferred between the server and the client.
+
+image:images/howtos/senchacligen/sench_01.png[CobiGen Menu,width="450",link="images/howtos/senchacligen/sench_01.png"]
+
+== 2-2. Wizard
+
+If the templates are imported at the Eclipse workspace, and the input file is an *Eto*, the wizard will open, this increments can be chosen:
+
+* Sencha Client App
+* Sencha Architect Project
+
+The details about how to use the wizard are described link:https://github.com/devonfw/tools-cobigen/wiki/cobigen-eclipse_usage[here].
+
+For the first time generation, the `sencha_client` and sencha_architect folder will be created at the root of the origin project with all the folders and files generated. After that, all the next generations will be merged at thus folders.
+
+[NOTE]
+==========
+Due to an open issue, the file `.xds` must be unchecked from the generation in case the user is merging files of an already created component. Even leaving it checked will no carry any problem at the Sencha Architect project, the result `.xds`file merged will have dirty code.
+==========
+
+= 3. Deploying
+
+* To deploy the Sencha Client App:
+
+. Delete the old `app` folder inside the application folder of the Sencha workspace.
+. Copy the generated `app`folder.
+. Launch `sencha app watch` over the application directory using the console.
+. By default, the application will be deployed at `http://localhost:1841/MyApp`
+
+[NOTE]
+=======
+All the changes made over the sencha files copied at the application directory will not be present over the files generated at the root of the origin Eclipse project. So it would be a good idea to work always over the generated files copying the `app` folder and launch the command each time.
+========
+
+* To deploy the Sencha Architect Project
+. just double click over the `.xds` file or opening it with the Sencha Architect menu.
+
+
+
+
+
