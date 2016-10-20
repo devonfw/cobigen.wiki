@@ -10,7 +10,7 @@
 * link:cobigen-maven_configuration[Maven Build Plug-in Configuration]
 
 === HowTo's
-* link:sencha-gen[EXT JS Client Generation]
+* link:sencha-gen[EXT JS Client and Sencha Architect project Generation]
 
 === Eclipse Plug-in
 * link:cobigen-eclipse_installation[Installation]
