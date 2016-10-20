@@ -20,6 +20,7 @@
 * link:cobigen-xmlplugin[XML Plug-in]
 * link:cobigen-propertyplugin[Property Plug-in]
 * link:cobigen-textmerger[Text Merger Plug-in]
+* link:cobigen-senchaplugin[Sencha Plug-in]
 
 === CobiGen Development
 * link:mgmt__release_and_deployment_process[Release and Deployment Process]
