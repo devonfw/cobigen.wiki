@@ -14,6 +14,7 @@ For a new Sencha project, the first step is to create the work space and the app
 == 1-2. Sencha Templates
 
 Before begin the generation, the Sencha templates for CobiGen must be imported into the eclipse work space
+
 image:images/howtos/senchacligen/sench_02.png[Import existing project,width="450",link="images/howtos/senchacligen/sench_02.png]
 image:images/howtos/senchacligen/sench_03.png[Sencha Templates,width="450",link="images/howtos/senchacligen/sench_03.png]
 image:images/howtos/senchacligen/sench_04.png[Imported ,width="450",link="images/howtos/senchacligen/sench_04.png]
