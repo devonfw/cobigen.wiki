@@ -1,0 +1,14 @@
+:toc:
+toc::[]
+
+= Sencha Merger Plug-in
+The sencha Merger Plug-in enables merging result Ext JS files to existing ones.
+This plug-in is used for generte an Ext JS 6 client with all CRUD functionalities enabled.
+The plug-in also generates de i18n files just appending at the end of the word the `ES` or `EN` suffixes, to put into
+the developer knowledge that this words must been translated to the correspondent language.  
+
+== Merger extensions
+There are currently two merge strategies:
+
+* merge strategy `senchamerge` (add the new code respecting the existing is case of conflict)
+* merge strategy `senchamerge_override` (add the new code overwriting the existent in case of conflict)
