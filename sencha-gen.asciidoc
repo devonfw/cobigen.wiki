@@ -31,11 +31,38 @@ image:images/howtos/senchacligen/sench_01.png[CobiGen Menu,width="450",link="ima
 
 == 2-2. Wizard
 
-If the templates are imported at the Eclipse workspace, and the input file is an *Eto*, the wizard will open:
+If the templates are imported at the Eclipse workspace, and the input file is an *Eto*, the wizard will open, this increments can be chosen:
 
-image:images/howtos/senchacligen/sench_05.png[Sencha Wizard,width="450",link="images/howtos/senchacligen/sench_05.png"]
+* Sencha Client App
+* Sencha Architect Project
 
-== 3-1. Generating Sencha Client App
+The details about how to use the wizard are described link:https://github.com/devonfw/tools-cobigen/wiki/cobigen-eclipse_usage[here].
+
+For the first time generation, the `sencha_client` and sencha_architect folder will be created at the root of the origin project with all the folders and files generated. After that, all the next generations will be merged at thus folders.
+
+[NOTE]
+==========
+Due to an open issue, the file `.xds` must be unchecked from the generation in case the user is merging files of an already created component. Even leaving it checked will no carry any problem at the Sencha Architect project, the result `.xds`file merged will have dirty code.
+==========
+
+= 3. Deploying
+
+* To deploy the Sencha Client App:
+
+. Delete the old `app` folder inside the application folder of the Sencha workspace.
+. Copy the generated `app`folder.
+. Launch `sencha app watch` over the application directory using the console.
+. By default, the application will be deployed at `http://localhost:1841/MyApp`
+
+[NOTE]
+=======
+All the changes made over the sencha files copied at the application directory will not be present over the files generated at the root of the origin Eclipse project. So it would be a good idea to work always over the generated files copying the `app` folder and launch the command each time.
+========
+
+* To deploy the Sencha Architect Project
+. just double click over the `.xds` file or opening it with the Sencha Architect menu.
+
+
 
 
 
