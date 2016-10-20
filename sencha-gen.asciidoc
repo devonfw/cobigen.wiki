@@ -31,6 +31,10 @@ image:images/howtos/senchacligen/sench_01.png[CobiGen Menu,width="450",link="ima
 
 == 2-2. Wizard
 
+If the templates are imported at the Eclipse workspace, and the input file is an *Eto*, the wizard will open:
+
+image:images/howtos/senchacligen/sench_05.png[Sencha Wizard,width="450",link="images/howtos/senchacligen/sench_05.png"]
+
 == 3-1. Generating Sencha Client App
 
 
