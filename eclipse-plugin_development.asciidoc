@@ -19,20 +19,9 @@ An ID for the plugin is defined for configuration at https://github.com/devonfw/
 */
 public static final String PLUGIN_ID = "com.capgemini.cobigen.eclipseplugin"; //$NON-NLS-1$
 
-The overrode `__start()__` method starts the plugin and loads all the sub-plugins using the *PluginRegistry* from the core:  
+The overrode `__start()__` method starts the plugin and loads all the sub-plugins using the *PluginRegistry* from the core for each plug-in:  
 [source,java]
- @Override
-    public void start(BundleContext context) throws Exception {
-        MDC.put(InfrastructureConstants.CORRELATION_ID, UUID.randomUUID().toString());
-        super.start(context);
-        plugin = this;
-        PluginRegistry.loadPlugin(JavaPluginActivator.class);
-        PluginRegistry.loadPlugin(XmlPluginActivator.class);
-        PluginRegistry.loadPlugin(PropertyMergerPluginActivator.class);
-        PluginRegistry.loadPlugin(TextMergerPluginActivator.class);
-        startConfigurationProjectListener();
-        MDC.remove(InfrastructureConstants.CORRELATION_ID);
-    }
+PluginRegistry.loadPlugin(X_PluginActivator.class);
 
 [NOTE]
 ===============================
@@ -72,7 +61,7 @@ public void startConfigurationProjectListener() {
 
 === 1-2. Plugin xml
 
-Plugin.xml file is used to initialize plugin. Here are defined the commands and the handler for each command, and also in wich views should be shown the plugin menu with the commands.
+Plugin.xml file is used to initialize plugin. Here are defined the commands and the handler for each command, and also in which views should be shown the plugin menu with the commands.
 
 The command configuration:
 
