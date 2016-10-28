@@ -18,32 +18,18 @@ CobiGen uses Apache FreeMarker as engine for generation through FreeMarker templ
 . https://github.com/devonfw/tools-cobigen/wiki/cobigen-templates_helpful-links[Helpful Links]
 ================
 
-
-== 1. Structure
-
-TODO: Finish the table
-
-Main packages and classes:
-
-[frame="topbot",options="header,footer"]
-|======================
-|Package |Sub-Package | File | Description
-|  |  |   |
-|======================
-
-== 2. Extension Mechanism
+== 1. Extension Mechanism
 
 The *extension* package contains the interfaces to be implemented if necessary by the sub plugins:
 
-* *__IGeneratorPluginActivaotr.java__*
-* *__IInputReader.java__*
-* *__IMatcher.java__*
-* *__IMerger.java__*
-* *__ITriggerInterpreter.java__*
-* *__InputReaderV13.java__* (used for java sub plugin)
-* *__IModelBuilder.java__*
+* *__GeneratorPluginActivator.java__*
+* *__InputReader.java__*
+* *__MatcherInterpreter.java__*
+* *__Merger.java__*
+* *__TriggerInterpreter.java__*
+* *__ModelBuilder.java__*
 
-The IModelBuilder is an interface for accessing the internal model builder instance. Is implemented by *__ModelBuilder.java__* from the *model* package that provides the methods to call the `createModel()` from the correspondent input reader from the correspondent trigger interpreter to create the object models for a given object.
+The ModelBuilder is an interface for accessing the internal model builder instance. Is implemented by *__ModelBuilder.java__* from the *model* package that provides the methods to call the `createModel()` from the correspondent input reader from the correspondent trigger interpreter to create the object models for a given object.
 
 The *extension* package has the *to* sub package that have the transfer objects of `template`, `matcher`, `increment` and `variable assignment` classes that will be used as "communication channel" between the core and sub plugins methods
 
@@ -53,7 +39,7 @@ The core must load all the sub plugins to get their Merger, Matcher, TriggerInte
 
 === 3-1. Mergers, Matchers, Trigger Interpreters and Input Readers (provisional title)
 
-At the case of Java plugin, an extension of the IInputReader is used because defines a method to get items recursively for the case of a multiple selection or a package as input.
+At the case of Java plugin, an extension of the InputReader is used because defines a method to get items recursively for the case of a multiple selection or a package as input.
 
 image:images/howtos/cobigen-core/cobigen-core_diag1.png[Diagram 1,width="450",link="images/howtos/cobigen-core/cobigen-core_diag1.png"]
 
@@ -69,37 +55,12 @@ image:images/howtos/cobigen-core/cobigen-core_diag3.png[Diagram 3,width="450",li
 
 The process of loading plugins to the core is done at the https://github.com/devonfw/tools-cobigen/wiki/Eclipse-Plugin-Development#2-1-activator-java[eclipse-plugin initialization].
 
-Each sub plugin has an activator class that extends the *__IGeneratorPluginActivator__* interface from the *extension* package. That class implements the methods `bindMerger()` and `bindTriggerInterpreter()`.
+Each sub plugin has an activator class that extends the *__GeneratorPluginActivator__* interface from the *extension* package. That class implements the methods `bindMerger()` and `bindTriggerInterpreter()`.
 
 
 image:images/howtos/cobigen-core/cobigen-core_diag4.png[Diagram 4,width="450",link="images/howtos/cobigen-core/cobigen-core_diag4.png"]
 
 This is the class passed as argument to the `loadPlugin()` method of *__PluginRegister.java__* of the *pluginmanager* package.
-
-[source,java]
-public static <T extends IGeneratorPluginActivator> void loadPlugin(Class<T> generatorPlugin) {
-    try {
-        Object plugin = generatorPlugin.newInstance();
-        LOG.info("Register CobiGen Plug-in '{}'.", generatorPlugin.getCanonicalName());
-        if (plugin instanceof IGeneratorPluginActivator) {
-            // Collect IMerger
-            if (((IGeneratorPluginActivator) plugin).bindMerger() != null) {
-                for (IMerger merger : ((IGeneratorPluginActivator) plugin).bindMerger()) {
-                    PluginRegistry.registerMerger(merger);
-                }
-            }
-            // Collect ITriggerInterpreter
-            if (((IGeneratorPluginActivator) plugin).bindTriggerInterpreter() != null) {
-                for (ITriggerInterpreter triggerInterpreter : ((IGeneratorPluginActivator) plugin)                                         
-                           .bindTriggerInterpreter()) {
-                    PluginRegistry.registerTriggerInterpreter(triggerInterpreter);
-                }
-            }
-        }
-    } catch (InstantiationException | IllegalAccessException e) {
-        LOG.error("Could not intantiate CobiGen Plug-in '{}'.", generatorPlugin.getCanonicalName(), e);
-    }
-}
 
 This method registers the mergers and the trigger interpreter of the sub plugins to the core.
 The trigger interpreter has the correspondent input reader of the plugin.
@@ -115,7 +76,7 @@ The CobiGen initialization must initialize the context configuration and the Fre
 
 === 4-1. FreeMarker Initialization
 
-When a CobiGen object is instantited, the constructor initializes the Freemarker configuration creating a configuration instance from the class *freemarker.template.Configuration* and adjust its settings.
+When a CobiGen object is instantiated, the constructor initializes the Freemarker configuration creating a configuration instance from the class *freemarker.template.Configuration* and adjust its settings.
 
 [source,java]
 import freemarker.template.Configuration;
