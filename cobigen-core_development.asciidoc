@@ -53,7 +53,7 @@ image:images/howtos/cobigen-core/cobigen-core_diag3.png[Diagram 3,width="450",li
 
 === 3-2. LoadPlugin
 
-The process of loading plugins to the core is done at the https://github.com/devonfw/tools-cobigen/wiki/Eclipse-Plugin-Development#2-1-activator-java[eclipse-plugin initialization].
+The process of loading plugins to the core is done at the https://github.com/devonfw/tools-cobigen/wiki/eclipse-plugin_development#1-1-activator-java[eclipse-plugin initialization].
 
 Each sub plugin has an activator class that extends the *__GeneratorPluginActivator__* interface from the *extension* package. That class implements the methods `bindMerger()` and `bindTriggerInterpreter()`.
 
