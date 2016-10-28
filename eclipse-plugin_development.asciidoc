@@ -6,38 +6,9 @@ toc::[]
 
 The Eclipse plugin is where all the other plugins (JavaPlugin, XMLPlugin, PropertyPlugin, TextMerger and the core) are loaded.
 
-== 1. Structure
+== 1. Configuration
 
-TODO: Finish the table
-
-Main packages and classes:
-
-[frame="topbot",options="header,footer"]
-|======================
-|Package |Sub-Package | File | Description
-|*common*      |  |__AbstractCobiGenJob.java__ | Abstract long running background job providing exception handling facilities.
-| | *constants* |__InfrastructureConstants.java__ | Where `*__correlationID__*` is defined, used for logging needs.
-| | *constants* | __ResourceConstants.java__ | Where `*__CONFIG_PROJECT_NAME__*` is defined. This variable determines the name of the template project, where the configuration and templates files are. (Default: *CobiGen_Templates*)
-| |*exceptions* | | 
-| |*exceptions* | | 
-| |*exceptions* | | 
-| |*exceptions* | | 
-| |*tools* | | 
-| |*tools* | | 
-| |*tools* | | 
-| |*tools* | | 
-| |*tools* | | 
-|*generator* | | __GeneratorWrapperFactory.java__ | Generator creation factory, which creates a specific generator instance dependent on the current selection within the eclipse IDE.
-| | | __AbstractCobiGenWrapper.java__ | Creates and initializes the generator using the configuration specified at the project determined by `*__CONFIG_PROJECT_NAME__*` variable from *__ResourceConstant.java__*
-| | | __CobiGenWrapper.java__ | Extends *__AbstractCobiGenWrapper.java__*. Wrapper for CobiGen providing an eclipse compliant API.
-| | | __AnalizeInputJob.java__ | Job implementation for processing long running operations of CobiGen off the UI thread.
-| |*xml/java* | __Xml/JavaInputconverter.java__ | Converter to convert the IDE representation of IDE elements to valid input types for the CobiGen generator.
-| |*xml/java*| __Xml/JavaGeneratorWrapper.java__ |
-|======================
-
-== 2. Configuration
-
-=== 2-1. Activator java
+=== 1-1. Activator java
 
 Activator class is the start point of the plugin. Activator class is loaded initially and it extends the *AbstractUIPlugin*, which tells the Eclipse Run-time that this Plugin is someway related to the Eclipse Platform UI.
 An ID for the plugin is defined for configuration at https://github.com/devonfw/tools-cobigen/wiki/Eclipse-Plugin-Development#plugin-xml[Plugin.xml] needs.
@@ -99,7 +70,7 @@ public void startConfigurationProjectListener() {
         });
     }
 
-=== 2-2. Plugin xml
+=== 1-2. Plugin xml
 
 Plugin.xml file is used to initialize plugin. Here are defined the commands and the handler for each command, and also in wich views should be shown the plugin menu with the commands.
 
@@ -161,11 +132,11 @@ After that, is defined the views where we want to show the CobiGen menu as Popup
 
 image:images/howtos/eclipse-plugin/eclipse-plugin_sshot1.png[CobiGen Menu,width="450",link="images/howtos/eclipse-plugin/eclipse-plugin_sshot1.png"]
 
-== 3. Handlers
+== 2. Handlers
 
 The *workbenchcontrol* package provides to the plugin the listener regarding to the templates project, the listener for logging needs and the handler for the two main use cases (Generate and HealthCheck).
 
-=== 3-1. Generate Action Handler
+=== 2-1. Generate Action Handler
 
 The wizard launching is the responsibility of the generate handler (*__GenerateHandler.java__*). In case of Generate action and depending of the input provided for that, the handler will create a JavaGeneratorWrapper or XMlGeneratorWrapper object.
 For JavaGeneratorWrapper, if the input is a package or a selection of multiple entity files, the wizard will be launched in batch mode calling the *__GenerateBatchWizard.java__* from the *wizard.generate* package. But if the input is a single entity java class file, it will be launched in normal mode calling the *__GenerateWizard.java__* from the same package.
@@ -183,7 +154,7 @@ In summary, this will be the process for the Generate Action before calling the 
 
 image:images/howtos/eclipse-plugin/eclipse-plugin_diag2.png[diagram 2,width="450",link="images/howtos/eclipse-plugin/eclipse-plugin_diag2.png"]
 
-=== 3-2. Health Check Action Handler
+=== 2-2. Health Check Action Handler
 
 At the case of Health Check action, a success/error dialog is shown instead of a wizard itself. The *__HealtchCheckHandler.java__* will call the execute method of *__HealthCheck.java__* from the *healthcheck* package. That class will test first if the templates project exists at the workspace opening and error dialog if not by throwing and handling the custom exception *__GeneratorProjectNotExistentException.java__* from the *common.exceptions* package.
 [source,java]
@@ -252,8 +223,8 @@ Will check if the template configuration file exists, if it is accessible and if
 . *Show current status to the user* +
 Will call the *__AdvancedHealthCheckDialog.java__* showing a dialog with the current state of each configuration template, showing an __UPGRADE__ button if the configuration version can be upgraded.
 
-== 4. Wizard Development
-=== 4-1. Starting the Wizard
+== 3. Wizard Development
+=== 3-1. Starting the Wizard
 
 To open a wizard, use the *WizardDialog* class from the *org.eclipse.jface.wizard* package.
 The plugin does that at *__GenerateHandler.java__* as previously explained https://github.com/devonfw/tools-cobigen/wiki/Eclipse-Plugin-Development#3-1-generate-action-handler[here]:
@@ -273,7 +244,7 @@ if (((IStructuredSelection) sel).size() > 1 || (((IStructuredSelection) sel).siz
      LOG.info("Generate Wizard opened.");
 }
 
-=== 4-2. Wizard and WizardPages
+=== 3-2. Wizard and WizardPages
 
 The Wizard class from the *org.eclipse.jface.wizard* package provides the functionality to build custom wizards. This class controls the navigation between the different pages and provides the base user interface, for example, an area for error and information messages.
 
@@ -288,7 +259,7 @@ The WizardPage class defines the `canFlipToNextPage()` and `setPageComplete()` m
 
 The Wizard class defines the `canFinish()` method in which you can define if the wizard can be completed. This last method is overrode at *__AbstractGenerateWizard.java__*.
 
-=== 4-3. SelectFilesPage and SelectAttributesPage
+=== 3-3. SelectFilesPage and SelectAttributesPage
 
 In case that has been launched in batch mode, the wizard only will have the select increment and files page (initialized and configured at *__SelectFilePage.java__* from the package *wizard.common*)
 
@@ -298,7 +269,7 @@ The pages of the CobiGen wizard is composed essentially for container. The conta
 
 image:images/howtos/eclipse-plugin/eclipse-plugin_diag4.png[Diagram 4,width="450",link="images/howtos/eclipse-plugin/eclipse-plugin_diag4.png"]
 
-==== 4-3-1. Select Files Page
+==== 3-3-1. Select Files Page
 
 The first page (__SelectFilesPage__) is composed by two containers:
 
@@ -329,20 +300,20 @@ incrementSelector.addCheckStateListener(checkListener);incrementSelector.expandA
 To know how a content provider works check the official documentation http://help.eclipse.org/mars/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Freference%2Fapi%2Forg%2Feclipse%2Fjface%2Fviewers%2FITreeContentProvider.html[here].
 ===============================
 
-==== 4-3-1. Select Attributes Page
+==== 3-3-1. Select Attributes Page
 
 As previously explained, this page is optional, the user can press the Finish button at the previous page. Nevertheless, this page can only be accessed in case of a single entity file as input, never on batch mode.
 
 The container is composed by a single *CheckBoxTableViewer* with a __SelectAttributesContentProvider__ as content provider and a __SelectAttributesLabelProvider__ as label provider.
 
-== 5. Finish and perform generation
+== 4. Finish and perform generation
 
 When the user press the Finish button, the generation process will begin. For that, a generation job will be created using as argument a list of templates to be generated retrieving them from the user selection of the first page (Select Files Page).
 The generate wizard will use the *__GenerateSelectionJob.java__* or the *__GenerateBatchSelectionJob.java__* for normal mode or batch mode respectively.
 
 image:images/howtos/eclipse-plugin/eclipse-plugin_diag5.png[Diagram 5,width="450",link="images/howtos/eclipse-plugin/eclipse-plugin_diag5.png"]
 
-=== 5-1. Normal Mode
+=== 4-1. Normal Mode
 [source,java]
 @Override
 protected void generateContents(ProgressMonitorDialog dialog) {
@@ -393,7 +364,7 @@ protected boolean performGeneration(IProgressMonitor monitor) throws Exception {
 
 Calling the `generate()` method from the *CobiGenWrapper* will call the method with the same name from the core and the generation will begin.
 
-=== 5-2. Batch Mode
+=== 4-2. Batch Mode
 
 At batch mode, the generation job will be instantiaed depending if the selection was a container or a multiple files selection.
 
