@@ -42,7 +42,7 @@ For the first time generation, the `sencha_client` and sencha_architect folder w
 
 [NOTE]
 ==========
-Due to an open issue, the file `.xds` must be unchecked from the generation in case the user is merging files of an already created component. Even leaving it checked will no carry any problem at the Sencha Architect project, the result `.xds`file merged will have dirty code.
+Due to an open issue, the file `.xds` must be unchecked from the generation in case the user is merging files of an already created component. Even leaving it checked will no carry any problem at the Sencha Architect project, the result `.xds` file merged will have dirty code.
 
 image:images/howtos/senchacligen/sench_05.png[width="450",link="images/howtos/senchacligen/sench_05.png"]
 ==========
