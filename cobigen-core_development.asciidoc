@@ -43,11 +43,9 @@ The *to* package have the transfer objects of `template`, `matcher`, `increment`
 
 == 3. Plugin Registry
 
-The core must load all the sub plugins to get their Merger, Matcher, TriggerInterpreter and InputReader. Is important to note that all the sub plug-ins need to have implemented a Matcher and an InputReader (advanced information https://github.com/devonfw/tools-cobigen/wiki/new_plugin#3-adding-inputreader[here]. That elements must implement their respective interfaces from the core.
+The core must load all the sub plugins to get their Merger, Matcher, TriggerInterpreter and InputReader. That elements must implement their respective interfaces from the core.
 
-At the case of Java plugin, an extension of the InputReader is used because defines a method to get items recursively for the case of a multiple selection or a package as input.
-
-image:images/howtos/cobigen-core/cobigen-core_diag3.png[Diagram 3,width="450",link="images/howtos/cobigen-core/cobigen-core_diag3.png"]
+Is important to note that all the sub plug-ins need to have implemented a Matcher and an InputReader (advanced information https://github.com/devonfw/tools-cobigen/wiki/new_plugin[here])
 
 === 3-1. LoadPlugin
 
