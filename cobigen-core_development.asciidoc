@@ -28,7 +28,7 @@ Th core implementation are divided in three projects:
 
 == 1. Extension Mechanism
 
-The *extension* package from the api project contains the interfaces to be implemented if necessary by the sub plugins:
+The *extension* package from the API project contains the interfaces to be implemented if necessary by the sub plugins:
 
 * *__GeneratorPluginActivator.java__*
 * *__InputReader.java__*
@@ -39,27 +39,17 @@ The *extension* package from the api project contains the interfaces to be imple
 
 The ModelBuilder is an interface for accessing the internal model builder instance. Is implemented by *__ModelBuilder.java__* from the *model* package from the implementation project that provides the methods to call the `createModel()` from the correspondent input reader from the correspondent trigger interpreter to create the object models for a given object.
 
-The *extension* package has the *to* sub package that have the transfer objects of `template`, `matcher`, `increment` and `variable assignment` classes that will be used as "communication channel" between the core and sub plugins methods
+The *to* package have the transfer objects of `template`, `matcher`, `increment` and `variable assignment` classes that will be used as "communication channel" between the core and sub plug-ins methods
 
 == 3. Plugin Registry
 
-The core must load all the sub plugins to get their Merger, Matcher, TriggerInterpreter and input reader (only for Java and Xml at the moment). That elements must implement their respective interfaces from the core.
-
-=== 3-1. Mergers, Matchers, Trigger Interpreters and Input Readers (provisional title)
+The core must load all the sub plugins to get their Merger, Matcher, TriggerInterpreter and InputReader. Is important to note that all the sub plug-ins need to have implemented a Matcher and an InputReader (advanced information https://github.com/devonfw/tools-cobigen/wiki/new_plugin#3-adding-inputreader[here]. That elements must implement their respective interfaces from the core.
 
 At the case of Java plugin, an extension of the InputReader is used because defines a method to get items recursively for the case of a multiple selection or a package as input.
 
-image:images/howtos/cobigen-core/cobigen-core_diag1.png[Diagram 1,width="450",link="images/howtos/cobigen-core/cobigen-core_diag1.png"]
-
-The xml input reader implements directly the input reader interface.
-
-image:images/howtos/cobigen-core/cobigen-core_diag2.png[Diagram 2,,width="450",link="images/howtos/cobigen-core/cobigen-core_diag2.png"]
-
-For the Text Appender and Property Merger plugins is not needed a trigger interpreter, a matcher neither an input reader.
-
 image:images/howtos/cobigen-core/cobigen-core_diag3.png[Diagram 3,width="450",link="images/howtos/cobigen-core/cobigen-core_diag3.png"]
 
-=== 3-2. LoadPlugin
+=== 3-1. LoadPlugin
 
 The process of loading plugins to the core is done at the https://github.com/devonfw/tools-cobigen/wiki/eclipse-plugin_development#1-1-activator-java[eclipse-plugin initialization].
 
