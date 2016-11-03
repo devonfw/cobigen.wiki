@@ -20,7 +20,7 @@ CobiGen uses Apache FreeMarker as engine for generation through FreeMarker templ
 . https://github.com/devonfw/tools-cobigen/wiki/cobigen-templates_helpful-links[Helpful Links]
 ================
 
-Th core implementation are divided in three projects:
+The core implementation are divided in three projects:
 
 * *__cobigen-core-api__*: Mainly composed by interfaces that will be called from the Eclipse plug-in.
 * *__cobigen-core__*: The implementation of the interfaces are within.
