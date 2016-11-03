@@ -15,10 +15,15 @@ CobiGen uses Apache FreeMarker as engine for generation through FreeMarker templ
 . https://github.com/devonfw/tools-cobigen/wiki/cobigen-xmlplugin[Xml Plugin]
 . https://github.com/devonfw/tools-cobigen/wiki/cobigen-propertyplugin[Property Plugin]
 . https://github.com/devonfw/tools-cobigen/wiki/cobigen-textmerger[Text Plugin]
-. https://github.com/devonfw/tools-cobigen/wiki/cobigen-textmerger[Sencha Plugin]
-. https://github.com/devonfw/tools-cobigen/wiki/cobigen-textmerger[JSON Plugin]
+. https://github.com/devonfw/tools-cobigen/wiki/cobigen-senchaplugin[Sencha Plugin]
+. https://github.com/devonfw/tools-cobigen/wiki/cobigen-jsonplugin[JSON Plugin]
 . https://github.com/devonfw/tools-cobigen/wiki/cobigen-templates_helpful-links[Helpful Links]
 ================
+
+Th core implementation are divided in three projects:
+* *cobigen-core-api*: Mainly composed by interfaces that willbe called from the Eclipse plug-in.
+* *cobigen-core*: The implementation of the interfaces are within.
+* *cobigen-core-test*: As the name suggests, used for test purposes. 
 
 == 1. Extension Mechanism
 
