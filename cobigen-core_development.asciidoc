@@ -28,7 +28,7 @@ Th core implementation are divided in three projects:
 
 == 1. Extension Mechanism
 
-The *extension* package contains the interfaces to be implemented if necessary by the sub plugins:
+The *extension* package from the api project contains the interfaces to be implemented if necessary by the sub plugins:
 
 * *__GeneratorPluginActivator.java__*
 * *__InputReader.java__*
@@ -37,7 +37,7 @@ The *extension* package contains the interfaces to be implemented if necessary b
 * *__TriggerInterpreter.java__*
 * *__ModelBuilder.java__*
 
-The ModelBuilder is an interface for accessing the internal model builder instance. Is implemented by *__ModelBuilder.java__* from the *model* package that provides the methods to call the `createModel()` from the correspondent input reader from the correspondent trigger interpreter to create the object models for a given object.
+The ModelBuilder is an interface for accessing the internal model builder instance. Is implemented by *__ModelBuilder.java__* from the *model* package from the implementation project that provides the methods to call the `createModel()` from the correspondent input reader from the correspondent trigger interpreter to create the object models for a given object.
 
 The *extension* package has the *to* sub package that have the transfer objects of `template`, `matcher`, `increment` and `variable assignment` classes that will be used as "communication channel" between the core and sub plugins methods
 
