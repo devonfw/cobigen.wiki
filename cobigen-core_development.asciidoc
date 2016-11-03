@@ -21,9 +21,10 @@ CobiGen uses Apache FreeMarker as engine for generation through FreeMarker templ
 ================
 
 Th core implementation are divided in three projects:
-* *cobigen-core-api*: Mainly composed by interfaces that willbe called from the Eclipse plug-in.
-* *cobigen-core*: The implementation of the interfaces are within.
-* *cobigen-core-test*: As the name suggests, used for test purposes. 
+
+* *__cobigen-core-api__*: Mainly composed by interfaces that willbe called from the Eclipse plug-in.
+* *__cobigen-core__*: The implementation of the interfaces are within.
+* *__cobigen-core-test__*: As the name suggests, used for test purposes. 
 
 == 1. Extension Mechanism
 
