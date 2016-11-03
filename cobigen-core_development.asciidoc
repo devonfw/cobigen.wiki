@@ -22,7 +22,7 @@ CobiGen uses Apache FreeMarker as engine for generation through FreeMarker templ
 
 Th core implementation are divided in three projects:
 
-* *__cobigen-core-api__*: Mainly composed by interfaces that willbe called from the Eclipse plug-in.
+* *__cobigen-core-api__*: Mainly composed by interfaces that will be called from the Eclipse plug-in.
 * *__cobigen-core__*: The implementation of the interfaces are within.
 * *__cobigen-core-test__*: As the name suggests, used for test purposes. 
 
@@ -63,7 +63,7 @@ The trigger interpreter has the correspondent input reader of the plugin.
 
 [NOTE]
 ======================
-https://github.com/devonfw/tools-cobigen/wiki/Add-new-Input-Readers[How to add a new input reader]
+https://github.com/devonfw/tools-cobigen/wiki/new_plugin#3-adding-inputreader[How to add a new input reader]
 ======================
 
 == 4. CobiGen Initialization
