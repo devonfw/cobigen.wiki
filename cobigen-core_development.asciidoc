@@ -45,7 +45,9 @@ The *to* package have the transfer objects of `template`, `matcher`, `increment`
 
 The core must load all the sub plugins to get their Merger, Matcher, TriggerInterpreter and InputReader. That elements must implement their respective interfaces from the core.
 
-Is important to note that all the sub plug-ins need to have implemented a Matcher and an InputReader (advanced information https://github.com/devonfw/tools-cobigen/wiki/new_plugin[here])
+image:images/howtos/cobigen-core/cobigen-core_diag4.png[Diagram 4,width="450",link="images/howtos/cobigen-core/core_01.png"]
+
+Is important to note that not all the sub plug-ins need to have implemented a Matcher and/or an InputReader (advanced information https://github.com/devonfw/tools-cobigen/wiki/new_plugin[here])
 
 === 2-1. LoadPlugin
 
@@ -54,7 +56,7 @@ The process of loading plugins to the core is done at the https://github.com/dev
 Each sub plugin has an activator class that extends the *__GeneratorPluginActivator__* interface from the *extension* package. That class implements the methods `bindMerger()` and `bindTriggerInterpreter()`.
 
 
-image:images/howtos/cobigen-core/cobigen-core_diag4.png[Diagram 4,width="450",link="images/howtos/cobigen-core/cobigen-core_diag4.png"]
+image:images/howtos/cobigen-core/cobigen-core_diag4.png[Diagram 4,width="450",link="images/howtos/cobigen-core/core_02.png"]
 
 This is the class passed as argument to the `loadPlugin()` method of *__PluginRegister.java__* of the *pluginmanager* package.
 
