@@ -21,7 +21,7 @@ public static final String PLUGIN_ID = "com.capgemini.cobigen.eclipseplugin"; //
 
 The overrode `__start()__` method starts the plugin and loads all the sub-plugins using the *PluginRegistry* from the core for each plug-in:  
 [source,java]
-PluginRegistry.loadPlugin(X_PluginActivator.class);
+PluginRegistry.loadPlugin(PluginActivator.class);
 
 [NOTE]
 ===============================
@@ -29,35 +29,6 @@ How the `loadPlugin` works is explained deeply at https://github.com/devonfw/too
 ===============================
 
 The activator has the listener *__ConfigurationProjectListener.java__* from the *workbenchcontrol* package that checks continuously changes on the templates project
-[source,java]
-/** IResourceChangeListener for the configuration project */
-private IResourceChangeListener configurationProjectListener = new ConfigurationProjectListener();
-/** Current state of the IResourceChangeListener for the configuration project */
-private volatile boolean configurationProjectListenerStarted = false;
-/**
-* Starts the ResourceChangeListener
-*/
-public void startConfigurationProjectListener() {
-        LOG.info("Start configuration project listener");
-        Display.getDefault().asyncExec(new Runnable() {
-            @Override
-            public void run() {
-                MDC.put(InfrastructureConstants.CORRELATION_ID, UUID.randomUUID().toString());
-                synchronized (configurationProjectListener) {
-                    if (configurationProjectListenerStarted) {
-                        return;
-                    }
-                    ResourcesPlugin.getWorkspace().addResourceChangeListener(
-                        configurationProjectListener,
-                        IResourceChangeEvent.PRE_CLOSE | IResourceChangeEvent.POST_BUILD
-                            | IResourceChangeEvent.POST_CHANGE);
-                    configurationProjectListenerStarted = true;
-                    LOG.info("ResourceChangeListener for configuration project started.");
-                }
-                MDC.remove(InfrastructureConstants.CORRELATION_ID);
-            }
-        });
-    }
 
 === 1-2. Plugin xml
 
