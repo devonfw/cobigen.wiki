@@ -160,7 +160,7 @@ try {// parsing the patch
 
 ==== 2. Merging the AST's
 
-Actually, the merger only merge the second attribute of the Ext function. So, the merging will
+Actually, the merger only merge the second attribute of the Ext.define function. So, the merging will
 be performed on the ObjectLiteral stored on the respective base and patch node visitors
 
 [source,java]
