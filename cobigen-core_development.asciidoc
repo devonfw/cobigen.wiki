@@ -357,7 +357,3 @@ If it exists, but the forceOverride is set to `true` or the merge strategy of th
 === 4-2. Single Container Input or multiple files selection
 
 The other case is, or the input is multiple files selection, the generation process will be performed for each individual file of the selection, but the model will be created at the step 6 of the steps of the Single Non Container Input and not allowing the user customization.
-
-=== 4-3. Summary
-
-image:images/howtos/cobigen-core/cobigen-core_diag6.png[Diagram 6,width="450",link="images/howtos/cobigen-core/cobigen-core_diag6.png"]
