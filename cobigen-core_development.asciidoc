@@ -3,8 +3,6 @@ toc::[]
 :idprefix:
 :idseparator: -
 
-TODO: Update UML diagrams
-
 = CobiGen Core Development
 
 CobiGen uses Apache FreeMarker as engine for generation through FreeMarker templates.
