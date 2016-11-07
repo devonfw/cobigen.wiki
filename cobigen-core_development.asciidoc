@@ -79,43 +79,12 @@ The CobiGen initialization must initialize the context configuration and the Fre
 When a CobiGen object is instantiated, the constructor initializes the Freemarker configuration creating a configuration instance from the class *freemarker.template.Configuration* and adjust its settings.
 
 [source,java]
-import freemarker.template.Configuration;
-import freemarker.template.DefaultObjectWrapper;
-import freemarker.template.DefaultObjectWrapperBuilder;
-/**
- * The {@link CobiGen} provides the API for generating Code/Files from FreeMarker templates.
- *
- */
-public class CobiGen {
-    /**
-    * The ContextConfiguration for this instance
-    */
-    private ContextConfiguration contextConfiguration;
-    /**
-    * The FreeMarker configuration
-    */
-    private Configuration freeMarkerConfig;
-    /**
-    * Configuration folder of CobiGen.
-    */
-    private Path configFolder;
-    public CobiGen(URI configFileOrFolder) throws InvalidConfigurationException, IOException {
-        if (configFileOrFolder == null) {
-            throw new IllegalArgumentException("The configuration file could not be null");
-        }
-        configFolder = FileSystemUtil.createFileSystemDependentPath(configFileOrFolder);
-        contextConfiguration = new ContextConfiguration(configFolder);
-        freeMarkerConfig = new Configuration(Configuration.VERSION_2_3_23);
-        freeMarkerConfig.setObjectWrapper(new DefaultObjectWrapperBuilder(Configuration.VERSION_2_3_23).build());
-        freeMarkerConfig.clearEncodingMap();
-        freeMarkerConfig.setDefaultEncoding("UTF-8");
-        freeMarkerConfig.setLocalizedLookup(false);
-        freeMarkerConfig.setTemplateLoader(new NioFileSystemTemplateLoader(configFolder));
-    }
-    ...
-    ..
-    .
-}
+freeMarkerConfig = new Configuration(Configuration.VERSION_2_3_23);
+freeMarkerConfig.setObjectWrapper(new DefaultObjectWrapperBuilder(Configuration.VERSION_2_3_23).build());
+freeMarkerConfig.clearEncodingMap();
+freeMarkerConfig.setDefaultEncoding("UTF-8");
+freeMarkerConfig.setLocalizedLookup(false);
+freeMarkerConfig.setTemplateLoader(new NioFileSystemTemplateLoader(configFolder));
 
 Using the *__FileSystemUtil__* from the *util* package the URI of the root folder containing the `context.xml` and all templates, configurations etc... is converted to a Path object passing it as argument to the *__ContextConfiguration__* constructor.
 The *__ContextConfiguration__* creates a new ContextConfiguration from the *config* package with the contents initially loaded from the `context.xml`
