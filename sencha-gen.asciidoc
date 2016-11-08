@@ -3,13 +3,13 @@ toc::[]
 
 = Sencha Client and Sencha Architect project generation
 
-The generation can create a full Sencha client using the StarterTemplates of the Devon4Sencha package asswell a project for Sencha Architect. For more details about the project layout and the template used, please refer to Devon4Sencha documentation link:https://github.com/devonfw/devon/wiki/Client-GUI-Sencha-devon4sencha-application-structure[here].
+The generation can create a full EXT JS 6 client using the StarterTemplates of the Devon4Sencha package and a Sencha Architect project as well. For more details about the project layout and the template used, please refer to Devon4Sencha documentation link:https://github.com/devonfw/devon/wiki/Client-GUI-Sencha-devon4sencha-application-structure[here].
 
 = Getting ready
 
 == Sencha WorkSpace and App
 
-For a new Sencha project, the first step is to create the work space and the application following the instructions of Devon4Sencha link:https://github.com/devonfw/devon/wiki/Client-GUI-Sencha-create-new-application[here].
+For a new EXT JS 6 project, the first step is to create the work space and the application following the instructions of Devon4Sencha link:https://github.com/devonfw/devon/wiki/Client-GUI-Sencha-create-new-application[here].
 
 == Sencha Templates
 
