@@ -5,13 +5,13 @@ toc::[]
 
 The generation can create a full Sencha client using the StarterTemplates of the Devon4Sencha package asswell a project for Sencha Architect. For more details about the project layout and the template used, please refer to Devon4Sencha documentation link:https://github.com/devonfw/devon/wiki/Client-GUI-Sencha-devon4sencha-application-structure[here].
 
-= 1. Getting ready
+= Getting ready
 
-== 1-1. Sencha WorkSpace and App
+== Sencha WorkSpace and App
 
 For a new Sencha project, the first step is to create the work space and the application following the instructions of Devon4Sencha link:https://github.com/devonfw/devon/wiki/Client-GUI-Sencha-create-new-application[here].
 
-== 1-2. Sencha Templates
+== Sencha Templates
 
 Before begin the generation, the Sencha templates for CobiGen must be imported into the eclipse work space
 
@@ -21,15 +21,15 @@ image:images/howtos/senchacligen/sench_04.png[width="450", link="images/howtos/s
 
 The project has the templates for the Sencha Client and Sencha Architect project generation.
 
-= 2. Generating
+= Generating
 
-== 2-1. Input
+== Input
 
 The input file for the generation must be the *Eto* file because is the object transferred between the server and the client.
 
 image:images/howtos/senchacligen/sench_01.png[CobiGen Menu,width="450",link="images/howtos/senchacligen/sench_01.png"]
 
-== 2-2. Wizard
+== Wizard
 
 If the templates are imported at the Eclipse workspace, and the input file is an *Eto*, the wizard will open, this increments can be chosen:
 
@@ -47,7 +47,7 @@ Due to an open issue, the file `.xds` must be unchecked from the generation in c
 image:images/howtos/senchacligen/sench_05.png[width="450",link="images/howtos/senchacligen/sench_05.png"]
 ==========
 
-= 3. Deploying
+= Deploying
 
 * To deploy the Sencha Client App:
 
