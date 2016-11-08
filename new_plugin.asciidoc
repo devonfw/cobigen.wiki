@@ -6,7 +6,7 @@ toc::[]
 The new plug-ins can implement an Input Reader, a Merger, a Matcher and/or a Trigger Interpreter as explained link:Core-Development#3-1-mergers-matchers-trigger-interpreters-and-input-readers-provisional-title[here].
 TODO: dead link + please adapt all links to the upper syntax to be compliant with the document generation.
 
-== 1. Plugin Activator
+== Plugin Activator
 
 Each plug-in has to have an plug-in activator class implementing the interface `GeneratorPluginActivator` from the core-api. This class will be used to load the plug-in using the PluginRegistry as explained link:Core-Development#3-2-loadplugin[here]. This class implements two methods:
 
@@ -32,7 +32,7 @@ public class JavaPluginActivator implements GeneratorPluginActivator {
 
 Both methods create and register instances of mergers and trigger interpreters to be provided by the new plug-in.
 
-== 2. Adding TriggerInterpreter
+== Adding TriggerInterpreter
 
 The trigger interpreter has to implement the ITriggerInterpreter interface from the core. The trigger interpreter defines the type for the new plugin and creates new InputReader and new Matcher objects.
 
@@ -58,14 +58,14 @@ public class JavaTriggerInterpreter implements ITriggerInterpreter {
     }
 }
 
-== 3. Adding InputReader
+== Adding InputReader
 
 The input reader is responsible of read the input object and parse it into
  FreeMarker models. The input reader must be imnplemented for the type of the 
  input file. If there is any existent plugin that has the same file type as input, 
  there will be no need to add a new input reader at the new plug-in.
 
-=== 3-1. InputReader Interface
+=== InputReader Interface
 
 The interface needed to add a new input reader is defined at the core. Each new 
 sub plug-in must implements this interface if is needed an input reader for it.
@@ -88,12 +88,12 @@ The methods to be implemented by the input reader of the new sub plugin are:
 | `getInputObjectsRecursively(Object input, Charset inputCharset)` | *List<Object>* | Will return the set of combined input objects if the given input combines multiple input objects.
 |======================
 
-=== 3-2. Model Constants
+=== Model Constants
 
 The Input reader will create a model for FreeMarker. A Freemarker model must
 have variables to use them at the `.ftl` template file. Refer to https://github.com/devonfw/tools-cobigen/wiki/cobigen-javaplugin#java-input-reader[Java Model] to see the FreeMarker model example for java input files.
 
-=== 3-3. Registering the Input Reader
+=== Registering the Input Reader
 
 The input reader is an object that can be retrieved using the correspondent get
  method of the trigger interpreter object. The trigger interpreter object is 
@@ -101,7 +101,7 @@ The input reader is an object that can be retrieved using the correspondent get
  https://github.com/devonfw/tools-cobigen/wiki/Core-Development#2-2-loadplugin[here]. 
  That way, when the core needs the input reader, only needs to call that `getInputReader` method.
 
-== 4. Adding Matcher
+== Adding Matcher
 
 The matcher implements the MatcherInterpreter interface from the core-api. 
 Should be implemented for providing a new input matcher. Input matcher are 
@@ -135,7 +135,7 @@ private enum VariableType {
     REGEX
 }
 
-== 5. Adding Merger
+== Adding Merger
 
 The merger is responsible to perform merge action between new output with the 
 existent data at the file if it already exists. Must implement the Merger 
