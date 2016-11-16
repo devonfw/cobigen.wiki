@@ -52,7 +52,7 @@ image:images/howtos/senchacligen/sench_05.png[width="450",link="images/howtos/se
 * To deploy the Sencha Client App:
 
 . Delete the old `app` folder inside the application folder of the Sencha workspace.
-. Copy the generated `app`folder.
+. Copy the generated `app` folder.
 . Edit the file ApplicationConfig.js to set the server URL.
 . Launch `sencha app watch` over the application directory using the console.
 . By default, the application will be deployed at `http://localhost:1841/MyApp`
