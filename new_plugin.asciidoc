@@ -11,59 +11,20 @@ TODO: dead link + please adapt all links to the upper syntax to be compliant wit
 Each plug-in has to have an plug-in activator class implementing the interface `GeneratorPluginActivator` from the core-api. This class will be used to load the plug-in using the PluginRegistry as explained link:Core-Development#3-2-loadplugin[here]. This class implements two methods:
 
 . `bindMerger()` -> returns a mapping of merge strategies and its implementation to be registered.
-. `bindTriggerInterpreter()`-> returns the trigger interpreters (normally one) to be provided by this plug-in.
-
-As an example for the take the JavaPlugin:
-
-[source,java]
-public class JavaPluginActivator implements GeneratorPluginActivator {
-    @Override
-    public List<IMerger> bindMerger() {
-        List<IMerger> merger = Lists.newLinkedList();
-        merger.add(new JavaMerger("javamerge", false));
-        merger.add(new JavaMerger("javamerge_override", true));
-        return merger;
-    }
-    @Override
-    public List<ITriggerInterpreter> bindTriggerInterpreter() {
-        return Lists.<ITriggerInterpreter> newArrayList(new JavaTriggerInterpreter("java"));
-    }
-}
+. `bindTriggerInterpreter()`-> returns the trigger interpreters to be provided by this plug-in.
 
 Both methods create and register instances of mergers and trigger interpreters to be provided by the new plug-in.
 
 == Adding TriggerInterpreter
 
-The trigger interpreter has to implement the ITriggerInterpreter interface from the core. The trigger interpreter defines the type for the new plugin and creates new InputReader and new Matcher objects.
-
-E.g JavaPlugin
-
-[source,java]
-public class JavaTriggerInterpreter implements ITriggerInterpreter {
-    public String type;
-    public JavaTriggerInterpreter(String type) {
-        this.type = type;
-    }
-    @Override
-    public String getType() {
-        return type;
-    }
-    @Override
-    public IInputReader getInputReader() {
-        return new JavaInputReader();
-    }
-    @Override
-    public IMatcher getMatcher() {
-        return new JavaMatcher();
-    }
-}
+The trigger interpreter has to implement the TriggerInterpreter interface from the core. The trigger interpreter defines the type for the new plugin and creates new InputReader and new Matcher objects.
 
 == Adding InputReader
 
 The input reader is responsible of read the input object and parse it into
- FreeMarker models. The input reader must be imnplemented for the type of the 
+ FreeMarker models. The input reader must be implemented for the type of the 
  input file. If there is any existent plugin that has the same file type as input, 
- there will be no need to add a new input reader at the new plug-in.
+ there will be no need to add a new input reader to the new plug-in.
 
 === InputReader Interface
 
