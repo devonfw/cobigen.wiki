@@ -10,16 +10,24 @@ CobiGen will be configured using a configuration folder containing
 * one templates configuration per template folder
 * y templates in each template folder
 
-Thus the folder structure might look like this:
+Thus, a simple folder structure might look like this:
 
 ```
-CobiGen_templates
+CobiGen_Templates
  |- templateFolder1
     |- templates.xml
  |- templateFolder2
     |- templates.xml
  |- context.xml
 ```
+
+== Java Template Logic
+
+In addition, it is possible to implement more complex template logic by custom Java code _since cobigen-core-3.0.0 which is included in the Eclipse and Maven Plugin since version 2.0.0_. To enable this feature, you can simply turn the `CobiGen_Templates` into a simple maven project (if it is not already) and implement any Java logic in the common maven layout (e.g. in the source folder `src/main/java`). Each Java class will be instantiated by CobiGen for each generation process. Thus, you can even store any state within a Java class instance during generation. However, there is currently no guarantee according to the template processing order. 
+
+As a consequence, you have to implement your Java classes with a public default (non-parameter) constructor to be used by any template. Methods of the implemented Java classes can be called within templates by the simple standard FreeMarker expression for calling Bean methods: `SimpleType.methodName(param1)`. Until now, CobiGen will shadow multiple types with the same simple name indeterministically. So please prevent yourself from that situation.
+
+Finally, if you would like to do some reflection within your Java code accessing any type of the template project or any type referenced by the input, you should load classes by making use of the classloader of the util classes. CobiGen will take care of the correct classloader building including the classpath of the input source as well as of the classpath of the template project. If you use any other classloader or build it by your own, there will be no guarantee, that generation succeeds.
 
 == Context configuration
 
