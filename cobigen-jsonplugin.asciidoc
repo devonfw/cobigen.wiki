@@ -1,10 +1,8 @@
 :toc:
 toc::[]
 
-= JSON Merger Plug-in
-The sencha Merger Plug-in enables merging result JSON files of a Sencha Architect project to existing ones.
-This plug-in is used for generate a Sencha Architect project with all CRUD functionalities implemented for the component chosen as input.
-
+= JSON Plug-in
+Ín future, the JSON plugin should be able to also merge arbitrary JSON files. However, currently due to business needs, we just support a specific merge algorithm for sencha architect configuration files. Thus, CobiGen is able to generate sencha architect projects for client generation and potentially add new views to already existing sench archtiect projects.
 
 == Merger extensions
 There are currently two merge strategies:
