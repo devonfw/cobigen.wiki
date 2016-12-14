@@ -6,20 +6,24 @@ This document contains the documentation of the CobiGen core module as well as a
 
 **Current versions:**
 
-* CobiGen - Eclipse Plug-in v1.4.0
-* CobiGen - Maven Build Plug-in v1.1.0
+* CobiGen - Eclipse Plug-in v2.0.0
+* CobiGen - Maven Build Plug-in v2.0.1
 
 ---
 
-* CobiGen v2.1.0
-* Cobigen - Java Plug-in v1.3.1
-* CobiGen - XML Plug-in v2.1.0
-* CobiGen - Property Plug-in v1.0.0
-* CobiGen - Text Merger v1.0.1
+* CobiGen v3.0.0
+* Cobigen - Java Plug-in v1.4.0
+* CobiGen - XML Plug-in v3.0.0
+* CobiGen - Property Plug-in v1.1.1
+* CobiGen - Text Merger v1.1.0
+* CobiGen - Sencha Plug-in v1.0.0
+* CobiGen - JSON Plug-in v1.0.0
 
 **Authors:**
 
 * Malte Brunnlieb <malte.brunnlieb@capgemini.com>
+* Steffen Holzer <steffen.holzer@capgemini.com>
+* Ruben Diaz Martinez <ruben.diaz-martinez@capgemini.com>
 * Fabian Kreis <fabian.kreis@capgemini.com>
 * Lukas Görlach <lukas.goerlach@capgemini.com>
 * Marco Rose <marco.rose@capgemini.com>
@@ -55,6 +59,10 @@ include::cobigen-propertyplugin[]
 include::cobigen-xmlplugin[]
 
 include::cobigen-textmerger[]
+
+include::cobigen-senchaplugin[]
+
+include::cobigen-jsonplugin[]
 
 :leveloffset: 0
 == Maven Build Plug-in
