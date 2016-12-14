@@ -230,3 +230,21 @@ toc::[]
 | updated | cobigen-javaplugin | 1.3.2 |  | 
 | added | ant | 1.9.6 | Apache License 2.0 | http://www.apache.org/licenses/LICENSE-2.0.html
 |=============================================
+
+=== cobigen-javaplugin v1.4.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| updated | cobigen-core | 3.0.0 |  | 
+|=============================================
+
+=== cobigen-jsonplugin v1.0.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| added | cobigen-core | 3.0.0 |  | 
+| added | cobigen-core | 3.0.0 |  | 
+| added | mmm-util-core | 5.0.0 | Apache License 2.0 | 
+| added | json | 20160810 | MIT | https://github.com/stleary/JSON-java
+| added | gson | 2.7 | Apache License 2.0 | https://github.com/google/gson
+|=============================================
