@@ -241,7 +241,6 @@ toc::[]
 | added | js-beautify | 1.6.3 | MIT | https://github.com/beautify-web/js-beautify
 |=============================================
 
-
 === cobigen-xmlplugin v3.0.0
 [options="header"]
 |=============================================
@@ -252,4 +251,14 @@ toc::[]
 | removed | javax.inject | 1 |  |
 | removed | jdom | 1.1.3 |  |
 | added | lexeme | 1.0.0 | Apache License 2.0 | https://github.com/maybeec/lexeme
+|=============================================
+
+=== cobigen-maven v2.0.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| updated | cobigen-core | 2.1.0 |  | 
+| updated | cobigen-javaplugin | 1.3.1 |  | 
+| updated | cobigen-core | 2.1.0 |  | 
+| updated | cobigen-core | 2.1.0 |  | 
 |=============================================
