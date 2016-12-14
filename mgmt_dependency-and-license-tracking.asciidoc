@@ -199,22 +199,6 @@ toc::[]
 | updated | cobigen-javaplugin | 1.3.1 |  | 
 |=============================================
 
-=== cobigen-xmlplugin v2.2.0
-[options="header"]
-|=============================================
-|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
-| updated | cobigen-core | 1.2.0 |  | 
-| removed | module-core | 3.1 |  |
-| removed | module-xml_merge-common | 3.2 |  |
-| removed | javax.inject | 1 |  |
-| removed | jdom | 1.1.3 |  |
-| added | xml-law-merger | 0.0.1 |  |
-| transitive | sax | 2.0.1 | Public Domain |
-| transitive | jdom2 | 2.0.6 | "Apache-style open source license" | 
-| transitive | jaxen | 1.1.6 | https://confluence.sakaiproject.org/display/LIC/Jaxen+License+1.3 |
-| transitive | mockito-core | 1.10.19 | MIT |
-|=============================================
-
 === cobigen-core v2.1.1
 [options="header"]
 |=============================================
@@ -255,4 +239,17 @@ toc::[]
 | added | cobigen-core | 3.0.0 |  | 
 | added | rhino | 1.7R4 | Mozilla Public License 2.0 | https://github.com/mozilla/rhino/blob/master/LICENSE.txt
 | added | js-beautify | 1.6.3 | MIT | https://github.com/beautify-web/js-beautify
+|=============================================
+
+
+=== cobigen-xmlplugin v3.0.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| updated | cobigen-core | 3.0.0 |  | 
+| removed | XMLMerge | 3.1 |  |
+| removed | module-xml_merge-common | 3.2 |  |
+| removed | javax.inject | 1 |  |
+| removed | jdom | 1.1.3 |  |
+| added | lexeme | 1.0.0 | Apache License 2.0 | https://github.com/maybeec/lexeme
 |=============================================
