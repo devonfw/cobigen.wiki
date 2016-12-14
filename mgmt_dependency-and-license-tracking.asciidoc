@@ -277,7 +277,7 @@ toc::[]
 
 [options="header"]
 |=============================================
-|*Dependency Name*  | *Version* |*License* | *URL*
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
 | updated | cobigen-core | 3.0.0 |  | 
 | updated | cobigen-javaplugin | 1.4.0 |  | 
 | updated | cobigen-xmlplugin | 3.0.0 |  | 
