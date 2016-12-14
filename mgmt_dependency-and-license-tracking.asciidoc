@@ -243,8 +243,15 @@ toc::[]
 |=============================================
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
 | added | cobigen-core | 3.0.0 |  | 
-| added | cobigen-core | 3.0.0 |  | 
 | added | mmm-util-core | 5.0.0 | Apache License 2.0 | 
 | added | json | 20160810 | MIT | https://github.com/stleary/JSON-java
 | added | gson | 2.7 | Apache License 2.0 | https://github.com/google/gson
+|=============================================
+
+=== cobigen-senchaplugin v1.0.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| added | cobigen-core | 3.0.0 |  | 
+| added | rhino | 1.7R4 | Mozilla Public License 2.0 | https://github.com/mozilla/rhino/blob/master/LICENSE.txt
 |=============================================
