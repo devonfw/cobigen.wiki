@@ -9,7 +9,6 @@ toc::[]
 ***1. Preparation***
 * [ ] Check running maven build
 * [ ] Check if all tests are green and if there are no ignored ones left. As there are ignored ones, please check them if they can be removed or they only should be temporarily ignored. In the latter case fix them!
-* [ ] Deploy snapshot build to Devon Nexus
 
 ***2. Merging / Review***
 * [ ] **Locally** merge development branch to master branch
@@ -30,9 +29,7 @@ toc::[]
 ***4. Deployment***
 * [ ] Higher version number to release version on master branch and push
 * [ ] Create a tag according to the naming conventions
-* [ ] Deploy release build to Devon Nexus (only non-eclipse releases)
-* [ ] Deploy release build to network drive (only for Eclipse Plug-in)
-* [ ] Close milestone and create new release on GitHub
+* [ ] Close milestone and create new release with binaries on GitHub
 
 ***5. Follow-up***
 * [ ] Merge master branch back to development branch which previously had been merged into master
