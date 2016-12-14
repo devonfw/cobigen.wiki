@@ -266,6 +266,19 @@ toc::[]
 | added | cobigen-jsonplugin | 1.0.0 |  | 
 |=============================================
 
+=== cobigen-maven v2.0.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| updated | cobigen-core | 3.0.0 |  | 
+| updated | cobigen-javaplugin | 1.4.0 |  | 
+| updated | cobigen-xmlplugin | 3.0.0 |  | 
+| updated | cobigen-propertyplugin | 1.1.1 |  | 
+| updated | cobigen-textmerger | 1.1.0 |  | 
+| added | cobigen-senchaplugin | 1.0.0 |  | 
+| added | cobigen-jsonplugin | 1.0.0 |  | 
+|=============================================
+
 === cobigen-eclipse v2.0.0
 
 [options="header"]
@@ -275,7 +288,7 @@ toc::[]
 | updated | cobigen-javaplugin | 1.4.0 |  | 
 | updated | cobigen-xmlplugin | 3.0.0 |  | 
 | updated | cobigen-propertyplugin | 1.1.0 |  | 
-| updated | cobigen-textmerger | 1.1.0 |  | 
+| updated | cobigen-textmerger | 1.1.1 |  | 
 | added | cobigen-senchaplugin | 1.0.0 |  | 
 | added | cobigen-jsonplugin | 1.0.0 |  | 
 |=============================================
