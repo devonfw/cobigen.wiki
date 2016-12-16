@@ -9,8 +9,33 @@ The generation can create a full EXT JS 6 client using the StarterTemplates of t
 
 == Sencha Work Space and App
 
-For a new EXT JS 6 project, the first step is to create the work space and the application following the instructions of Devon4Sencha link:https://github.com/devonfw/devon/wiki/Client-GUI-Sencha-create-new-application[here].
-The work space should be generated at the core folder of the java project, and the EXT JS application MUST have the same name of the  
+For a new EXT JS 6 project:
+
+=== Step 1: Devon4Sencha workspace
+
+Copy from workspaces\examples of your Devon distribution the devon4sencha folder into the core folder of your OASP4j project.
+
+[IMG workspace1]
+
+=== Step 2: Create app
+
+Open a console and navigate to the decon4sencha directory from the core folder and write the following command:
+
+[source,bash]
+----
+sencha generate app -ext --starter StarterTemplate <<APP_NAME>> <<APP_NAME>>
+----
+
+For example:
+[IMG refering names between OASP4J project and sencha app]
+
+Refresh your OASP4J project (F5)
+
+=== Step 3: Config.js and ConfigDevelopment.js
+
+Edit this two files to point the deployed OASP4J project server URL:
+
+[IMG configdevelopment]
 
 == Sencha Templates
 
