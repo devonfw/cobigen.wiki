@@ -13,13 +13,13 @@ For a new EXT JS 6 project:
 
 === Step 1: Devon4Sencha workspace
 
-Copy from workspaces\examples of your Devon distribution the devon4sencha folder into the core folder of your OASP4j project.
+Copy from workspaces\examples of your DevonFW distribution the devon4sencha folder into the core folder of your OASP4J project.
 
 [IMG workspace1]
 
 === Step 2: Create app
 
-Open a console and navigate to the decon4sencha directory from the core folder and write the following command:
+Open a console and navigate to the decon4sencha directory from the core folder and write the following command, beaing APP_NAME the same name as the root package of the OASP4J project:
 
 [source,bash]
 ----
@@ -27,6 +27,7 @@ sencha generate app -ext --starter StarterTemplate <<APP_NAME>> <<APP_NAME>>
 ----
 
 For example:
+
 [IMG refering names between OASP4J project and sencha app]
 
 Refresh your OASP4J project (F5)
