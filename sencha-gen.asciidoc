@@ -39,14 +39,14 @@ Open a console and navigate to the decon4sencha directory from the core folder a
 
 [source,bash]
 ----
-sencha generate app -ext --starter StarterTemplate <<APP_NAME>> <<APP_NAME>>
+sencha generate app -ext <<APP_NAME>> <<APP_NAME>>
 ----
 
 For example:
 
 [IMG refering names between OASP4J project and sencha app]
 
-Refresh your OASP4J project (F5)
+Refresh your OASP4J project (F5).
 
 === Step 3: Config.js and ConfigDevelopment.js
 
