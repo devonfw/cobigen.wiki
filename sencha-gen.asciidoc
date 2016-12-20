@@ -1,4 +1,4 @@
-:toc:
+:toc: macro
 toc::[]
 
 = Sencha Client and Sencha Architect project generation
@@ -35,7 +35,7 @@ oasp4j/
 
 === Step 2: Create app
 
-Open a console and navigate to the decon4sencha directory from the core folder and write the following command, beaing APP_NAME the same name as the root package of the OASP4J project:
+Open a console and navigate to the decon4sencha directory from the core folder and write the following command, being APP_NAME the same name as the last part of the basePackage, the name of the package where the SpringBootApp class is:
 
 [source,bash]
 ----
@@ -49,7 +49,8 @@ For example:
 sencha generate app -ext restaurant restaurant
 ----
 
-[IMG APPNAMES]
+image::images/devonfw-cobigen/devon_guide_cobigen9_sencha_app_gen.png[link="images/devonfw-cobigen/devon_guide_cobigen9_sencha_app_gen.png"]
+
 
 Refresh your OASP4J project (F5).
 
@@ -60,8 +61,6 @@ Edit this two files to configure the endpoint where the ajax calls have to be ma
 During development you will be deploying client and server code independently, this is more productive since you avoid building the whole package only for changes on the JavaScript files. What this is that JavaScript code has to make ajax request to a different domain to where the code is being called. 
 
 To enable this and avoid getting cross domain browser errors you have to enable CORS on the server side.
-
-[IMG configdevelopment]
 
 == CobiGen Templates
 
@@ -75,7 +74,7 @@ The project has the templates for the Sencha Client and Sencha Architect project
 
 The input file for the generation must be the *Eto* file because is the object transferred between the server and the client.
 
-image:images/howtos/senchacligen/sench_01.png[CobiGen Menu,width="450",link="images/howtos/senchacligen/sench_01.png"]
+image:images/devonfw-cobigen/devon_guide_cobigen9c_sencha_app_gen.png[CobiGen Menu,width="450",link="images/devonfw-cobigen/devon_guide_cobigen9c_sencha_app_gen.png"]
 
 == Wizard
 
@@ -83,8 +82,6 @@ If the templates are imported at the Eclipse workspace, and the input file is an
 
 * Sencha Client App
 * Sencha Architect Project
-
-The details about how to use the wizard are described link:https://github.com/devonfw/tools-cobigen/wiki/cobigen-eclipse_usage[here].
 
 For the first time generation, the APPNAME_architect_project folder will be created at the root of the origin project with all the folders and files generated. After that, all the next generations will be merged at thus folders.
 
@@ -101,8 +98,3 @@ sencha app watch
 
 * To deploy the Sencha Architect Project
 . just double click over the `.xds` file or opening it with the Sencha Architect menu.
-
-
-
-
-
