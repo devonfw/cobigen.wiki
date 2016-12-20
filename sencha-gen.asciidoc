@@ -50,7 +50,11 @@ Refresh your OASP4J project (F5)
 
 === Step 3: Config.js and ConfigDevelopment.js
 
-Edit this two files to point the deployed OASP4J project server URL:
+Edit this two files to configure the endpoint where the ajax calls have to be made. ConfigDevelopment overrides the values in Config.js but it is skipped when doing production builds. 
+
+During development you will be deploying client and server code independently, this is more productive since you avoid building the whole package only for changes on the JavaScript files. What this is that JavaScript code has to make ajax request to a different domain to where the code is being called. 
+
+To enable this and avoid getting cross domain browser errors you have to enable CORS on the server side.
 
 [IMG configdevelopment]
 
