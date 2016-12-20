@@ -44,7 +44,12 @@ sencha generate app -ext <<APP_NAME>> <<APP_NAME>>
 
 For example:
 
-[IMG refering names between OASP4J project and sencha app]
+[source,bash]
+----
+sencha generate app -ext restaurant restaurant
+----
+
+[IMG APPNAMES]
 
 Refresh your OASP4J project (F5).
 
