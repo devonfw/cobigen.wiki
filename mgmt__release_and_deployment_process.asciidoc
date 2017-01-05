@@ -29,10 +29,10 @@ toc::[]
 ***4. Deployment***
 * [ ] Higher version number to release version on master branch and push
 * [ ] Deploy eclipse updateSite (in case of cobigen-eclipse release)+
-----
+\```
 cd cobigen-eclipse
 mvn clean install -PuploadRelease
-----
+\```
 * [ ] Create a tag according to the naming conventions
 * [ ] Close milestone and create new release with binaries on GitHub
 
