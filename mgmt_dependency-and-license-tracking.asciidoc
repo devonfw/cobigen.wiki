@@ -286,3 +286,10 @@ toc::[]
 | added | cobigen-senchaplugin | 1.0.0 |  | 
 | added | cobigen-jsonplugin | 1.0.0 |  | 
 |=============================================
+
+=== cobigen-htmlmerger v1.0.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| added | JSoup | 1.10.2 |  | 
+|=============================================
