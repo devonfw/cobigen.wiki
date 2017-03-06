@@ -140,10 +140,10 @@ No matter whether you use reflection objects or parsed java classes as input, yo
 **** *javaDoc* (see pojo.javaDoc)
 **** *annotations* (see pojo.annotations)
 
-Furthermore, when providing a `Class<?>` object as input, the Java Plug-in will provide additional functionalities as template methods: 
+Furthermore, when providing a `Class<?>` object as input, the Java Plug-in will provide additional functionalities as template methods _(deprecated)_: 
 
-. `isAbstract(String fqn)` (Checks whether the type with the given full qualified name is an abstract class. Returns a boolean value.) _(since cobigen-javaplugin v1.1.1)_
-. `isSubtypeOf(String subType, String superType)` (Checks whether the `subType` declared by its full qualified name is a sub type of the `superType` declared by its full qualified name. Equals the Java expression `subType instanceof superType` and so also returns a boolean value.) _(since cobigen-javaplugin v1.1.1)_
+. `isAbstract(String fqn)` (Checks whether the type with the given full qualified name is an abstract class. Returns a boolean value.) _(since cobigen-javaplugin v1.1.1)_  _(deprecated)_
+. `isSubtypeOf(String subType, String superType)` (Checks whether the `subType` declared by its full qualified name is a sub type of the `superType` declared by its full qualified name. Equals the Java expression `subType instanceof superType` and so also returns a boolean value.) _(since cobigen-javaplugin v1.1.1)_  _(deprecated)_
 
 
 ==== Model Restrictions
