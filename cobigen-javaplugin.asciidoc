@@ -56,8 +56,8 @@ This trigger will be enabled if the package name (`package`) of the declaring in
 +
 This trigger will be enabled if the expression evaluates to true. Valid expressions are
 
-* `instanceof fqn`: checks an 'is a' relation of the input type
-* `isAbstract`: checks, whether the input type is declared abstract
+* `instanceof fqn`: checks an 'is a' relation of the input type _(deprecated)_
+* `isAbstract`: checks, whether the input type is declared abstract _(deprecated)_
 
 === ContainerMatcher types
 Additionally, the java plugin provides the ability to match packages (containers) as follows:
