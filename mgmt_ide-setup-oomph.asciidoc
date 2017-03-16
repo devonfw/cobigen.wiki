@@ -1,0 +1,38 @@
+:toc:
+toc::[]
+
+= IDE Setup with the Oomph Installer
+
+
+[WARNING]
+===============================
+This page is still under construction.
+===============================
+
+
+As an alternate and faster way to set up Eclipse for CobiGen development we also provide an customized Eclipse Installer and Oomph setups.
+
+. The installer can be downloaded http://de-mucevolve02/files/oomph/installer/releases/[from within the corp network].
+. Unarchive it in a folder of your choice (typically into `%home%\Eclipse Installer Capgemini\`)
+. Run `eclipse-inst.exe` or `eclipse-inst` on linux
+
+[WARNING]
+===============================
+Before starting the installation make sure to
+
+. have `git` configured for your prefered github authentication method
+. have `git` configured to handle long file names (e.g. by setting `git config --system core.longpaths true`)
+. have reading access to http://de-mucevolve02/ in the corp network
+===============================
+
+On the first installer page you need to choose a product. Basically a product is an Eclipse bundle.
+image:images/howtos/ide-setup-oomph/01_installer.png[Product page of the installer]
+
+. the current Product Catalog
+. the Eclipse version to be installed.
+. the bitness of the Eclipse version. Be sure to choose the bitness of your OS
+. the Java VM used _during_ installation.
+. the bundle pool. If activated Eclipse will create a p2 pool. This can be helpfull if you want to create multiple installations of eclipse. It's deactivated by default
+. the update indicator. If those arrows spin you can update the installer or any of it's components by clicking on this button
+. Chooses the selected product and continues with the installation
+
