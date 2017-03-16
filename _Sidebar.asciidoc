@@ -31,6 +31,7 @@
 * link:cobigen-documentation[Documentation]
 * link:mgmt_dependency-and-license-tracking[License tracking of dependencies]
 * link:mgmt_ide-setup[IDE-Setup]
+* link:mgmt_ide-setup-oomph[IDE-Setup with Oomph]
 * link:eclipse-plugin_development[Eclipse-Plugin Development]
 * link:cobigen-core_development[Core Development]
 * link:new_plugin[Adding new plugin]
