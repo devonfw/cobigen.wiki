@@ -25,10 +25,10 @@ Before starting the installation make sure to
 . have reading access to http://de-mucevolve02/ in the corp network
 ===============================
 
-On the first installer page you need to choose a product. Basically a product is an Eclipse bundle.
+On the first installer page you need to choose what Eclipse bundle you want to use. The _Product page_ (picture below) displays the possible choices.
 image:images/howtos/ide-setup-oomph/01_installer.png[Product page of the installer]
 
-. the current Product Catalog
+. the current Product Catalog. Each entry represents a pre-configured Eclipse bundle. In case of doubt choose _ConiGen IDE_
 . the Eclipse version to be installed.
 . the bitness of the Eclipse version. Be sure to choose the bitness of your OS
 . the Java VM used _during_ installation.
@@ -36,3 +36,5 @@ image:images/howtos/ide-setup-oomph/01_installer.png[Product page of the install
 . the update indicator. If those arrows spin you can update the installer or any of it's components by clicking on this button
 . Chooses the selected product and continues with the installation
 
+On the next page you need to
+image:images/howtos/ide-setup-oomph/02_installer.png[Project page of the installer]
