@@ -13,7 +13,7 @@ This page is still under construction.
 As an alternate and faster way to set up Eclipse for CobiGen development we also provide an customized Eclipse Installer and Oomph setups.
 
 . The installer can be downloaded http://de-mucevolve02/files/oomph/installer/releases/[from within the corp network].
-. Unarchive it in a folder of your choice (typically into `%home%\Eclipse Installer Capgemini\`)
+. Unarchive it in a folder of your choice (e.g. `%home%\Eclipse Installer Capgemini\` if you want to use the installer frequently)
 . Run `eclipse-inst.exe` or `eclipse-inst` on linux
 
 [WARNING]
@@ -32,6 +32,8 @@ Before starting the installation make sure to
 .. `development` clones all development branches and the master branch from the specified origin into `%installation location%/workspaces/cobigen-development` and the master branch from the devonfw repository into `%installation location%/workspaces/cobigen-master`
 
 == Detailed Walkthrough
+
+=== Clean (with Eclipse installation)
 
 On the first installer page you need to choose what Eclipse bundle you want to use. The _Product page_ (picture below) displays the possible choices.
 image:images/howtos/ide-setup-oomph/01_installer.png[Product page of the installer]
@@ -73,15 +75,15 @@ image:images/howtos/ide-setup-oomph/04_installer.png[Variable page of the instal
 .. `HTTPS`: The remote URI to access the repository via https. Activiates the `Github user ID` and `Github user Password` variables. User id and password are stored in the cloning scripts in *plain* text.
 .. Two-Factor-Authentifications aren't supported and probably won't be in the future
 . the Github remote URI for cloning a CobiGen repository.
-.. `Existing own fork (SSH)`: Same as above. The `Github user ID` is used in the remote URI instead of `devonfw`. Activates the `Github user ID` variable.
-.. `Existing own fork (HTTPS`: Same as above. The `Github user ID` is used in the remote URI instead of `devonfw`.
+.. `Existing own fork (SSH)`: Same as above. The `Github user ID` is used in the remote URI instead of `devonfw`. Activates and requires the `Github user ID` variable.
+.. `Existing own fork (HTTPS)`: Same as above. The `Github user ID` is used in the remote URI instead of `devonfw`.
 .. `devonfw repository`: Uses the remote URI from above.
-. The Eclipse version you want to develop cobigen for. This is *not* the Eclipse version to be installed. When running integration test for CobiGen this Eclipse version is launched.
+. The Eclipse version you want to develop cobigen for. This is *not* the Eclipse version to be installed. When running integration tests for the CobiGen Eclipse Plugin this Eclipse version is launched.
 . Your Github user id.
 . Your Github user password. Be aware that this is stored in plain text!
 . Reveals all variables that can be setted. Activated by default. If not activated preset variables and variables with default values are hidden.
 
-The _Next_ button only activates if *all* variables are set. Proceeding the installer opens the _Confirmation page_. All tasks needed for installation are shown here with all variables resolved. Only the tasks needed for installation are activated. Tasks like _Project import_ are triggered at first startup of Eclipse.
+The _Next_ button can only be used if *all* variables are set. Proceeding the installer opens the _Confirmation page_. All tasks needed for installation are shown here with all variables resolved. Only the tasks needed for the installation are activated. Tasks like _Project import_ are triggered at first startup of Eclipse.
 
 image:images/howtos/ide-setup-oomph/05_installer.png[Confirmation page]
 
@@ -93,3 +95,14 @@ image:images/howtos/ide-setup-oomph/06_installer.png[Progress page]
 . the task output. Provides progress and debugging information
 . if activated the installer exits after successfull installation
 . stops the installation
+
+=== Into an existing Eclipse installation
+
+The following instructions only hold for OASP4J-like Eclipse installations. Furthermore you need to install `Oomph Setup` from the http://download.eclipse.org/oomph/updates/milestone/latest[Oomph Update site]. When _Oomph_ is installed activate the Oomph tool bar via the _Show tool bar contributions_ check box.
+
+image:images/howtos/ide-setup-oomph/07_preferences.png[Oomph preferences page]
+
+The tool bar looks like this: image:images/howtos/ide-setup-oomph/08_tool-bar.png[Oomph tool bar]
+
+== Configuration of the CobiGen Oomph Setup
+
