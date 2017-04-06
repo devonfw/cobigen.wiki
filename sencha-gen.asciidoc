@@ -39,14 +39,14 @@ Open a console and navigate to the decon4sencha directory from the core folder a
 
 [source,bash]
 ----
-sencha generate app -ext <<APP_NAME>> <<APP_NAME>>
+sencha generate app -ext --starter StarterTemplate <<APP_NAME>> <<APP_NAME>>
 ----
 
 For example:
 
 [source,bash]
 ----
-sencha generate app -ext restaurant restaurant
+sencha generate app -ext --starter StarterTemplate restaurant restaurant
 ----
 
 image::images/howtos/senchacligen/devon_guide_cobigen9_sencha_app_gen.png[link="images/howtos/senchacligen/devon_guide_cobigen9_sencha_app_gen.png"]
