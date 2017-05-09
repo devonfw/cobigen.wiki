@@ -294,3 +294,10 @@ toc::[]
 |added | cobigen-core | 3.0.0 |  | 
 | added | JSoup | 1.10.2 | MIT | https://jsoup.org/
 |=============================================
+
+=== cobigen-jsonplugin v1.1.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| removed | mmm-util-core |  |  | 
+|=============================================
