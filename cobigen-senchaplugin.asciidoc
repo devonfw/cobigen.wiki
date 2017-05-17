@@ -98,7 +98,7 @@ var myObject = {
 var myObject = {
     sProp: 'patch value'
 };
-//Result NONOVERRIDE
+//Result NON OVERRIDE
 var myObject = {
     sProp: 'base value'
 };
