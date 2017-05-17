@@ -64,7 +64,7 @@ var myObject = {
 **Patch**
 [source, javascript]
 var myObject = {
-    arrayProp: [element1, element2],               //
+    arrayProp: [element1, element2],
     newProperty
 };
 
@@ -79,4 +79,26 @@ var myObject = {
         property3
     },
     newPorperty
+};
+
+==== StringLiteral
+
+This merge just will replace the value of base StringLiteral with the one of patch side in case of override merge strategy, leaving the base value in case of non override merge strategy
+
+[source, javascript]
+//Base
+var myObject = {
+    sProp: 'base value'
+};
+//Patch
+var myObject = {
+    sProp: 'patch value'
+};
+//Result OVERRIDE
+var myObject = {
+    sProp: 'patch value'
+};
+//Result NONOVERRIDE
+var myObject = {
+    sProp: 'base value'
 };
