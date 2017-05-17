@@ -29,7 +29,7 @@ Mainly, the merge handles the following nodes types:
 
 ==== ObjectLiteral
 Exmple of ObjectLiteral
-[code, javascript]
+[source, javascript]
 var myObject = {
     sProp: 'some string value',
     numProp: 2,
