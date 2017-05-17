@@ -1,20 +1,16 @@
 :toc:
 toc::[]
 
-= Sencha Merger Plug-in
-The sencha Merger Plug-in enables merging result Ext JS files to existing ones.
-This plug-in is used for generte an Ext JS 6 client with all CRUD functionalities enabled.
+= CobiGen - Sencha Plug-in
+The sencha Merger Plug-in enables merging result ExtJS files to existing ones.
+This plug-in is used for generate an ExtJS 6 client with all CRUD functionalities enabled.
 The plug-in also generates de i18n files just appending at the end of the word the `ES` or `EN` suffixes, to put into
-the developer knowledge that this words must been translated to the correspondent language.  
+the developer knowledge that this words must been translated to the correspondent language.
+This kind of generation requires an ETO object as input so, there is no need to implemente an input reader for js artifacts.
 
 == Trigger Extensions
 
-As for the ExtJS generation, the input is a java object, the trigger expressions are java type:
-
-[source,xml]
-<trigger id="..." type="java" templateFolder="...">
-    ...
-</trigger>
+As for the ExtJS generation, the input is a java object, the trigger expressions are implemented as link:https://github.com/devonfw/tools-cobigen/wiki/cobigen-javaplugin#trigger-extension[Java]. 
 
 === Merger extensions
 There are currently two merge strategies:
