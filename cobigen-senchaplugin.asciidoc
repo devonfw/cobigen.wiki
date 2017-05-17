@@ -110,14 +110,16 @@ With an override strategy, just the base array is replaced with the patch one:
 [source, javascript]
 //Base
 var myObject = {
-    arrayProp: [baseElement1, baseElement2],
+    arrayProp: [baseElement1, baseElement2]
 };
 //Patch
 var myObject = {
-    arrayProp: [patchElement1, patchElement2, patchElement3],
+    arrayProp: [patchElement1, patchElement2, patchElement3]
 };
 //Result OVERRIDE
 var myObject = {
-    arrayProp: [patchElement1, patchElement2, patchElement3],
+    arrayProp: [patchElement1, patchElement2, patchElement3]
 };
+
+With a non override merge strategy, if a patch element is non existent at base, it would be added at the end of the array.
 
