@@ -28,11 +28,19 @@ Mainly, the merge handles the following nodes types:
 . ObjectProperty
 
 ==== ObjectLiteral
+
+ObjectLiteral's contains kinds of ObjectProperty:
+
 Exmple of ObjectLiteral
+
 [source, javascript]
 var myObject = {
-    sProp: 'some string value',
-    numProp: 2,
-    bProp: false
+    sProp: 'some string value', //StringLiteral
+    arrayProp: [element1, element2, element3], //ArrayLiteral 
+    oProp: {            //
+        property1,      // 
+        property2,      // ObjectLiteral
+        property3       //
+    }                   //
 };
 
