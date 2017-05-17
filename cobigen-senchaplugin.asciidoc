@@ -25,7 +25,6 @@ Mainly, the merge handles the following nodes types:
 . ObjectLiteral
 . ArrayLiteral
 . StringLiteral
-. ObjectProperty
 
 ==== ObjectLiteral
 
@@ -44,3 +43,40 @@ var myObject = {
     }                   //
 };
 
+The merge process of two ObjectLiteral's will be performed if are existent at base and patch files ObjectLiteral's with same signature.
+The merge of an ObjectLiteral will be recursive going through each ObjectProperty and will be handled depending of the type of the this last and merge strategy.
+In case of an patch ObjectProperty is nonexistent at base, it will be added to the resultant ObjectLiteral with any merge strategy:
+
+Example:
+
+**Base**
+[source, javascript]
+var myObject = {
+    sProp: 'some string value',
+    arrayProp: [element1, element2, element3],
+    oProp: {
+        property1,
+        property2,
+        property3
+    }
+};
+
+**Patch**
+[source, javascript]
+var myObject = {
+    arrayProp: [element1, element2],               //
+    newProperty
+};
+
+**Result**
+[source, javascript]
+var myObject = {
+    sProp: 'some string value',
+    arrayProp: [element1, element2, element3],
+    oProp: {
+        property1,
+        property2,
+        property3
+    },
+    newPorperty
+};
