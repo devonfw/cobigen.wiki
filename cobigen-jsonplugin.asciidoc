@@ -15,6 +15,6 @@ There are currently two merge strategies:
 * merge strategy `sencharchmerge_override` (add the new code overwriting the existent in case of conflict)
 
 . JsonArray's will be ignored / replaced in total
-. JsonObjects in conclict will be processed recursively ignoring adding non existent values.
+. JsonObjects in conclict will be processed recursively ignoring adding non existent elements.
 
 Technical info about the merge process and how the merge extensions work are link:https://github.com/devonfw/tools-cobigen/wiki/senchajson_plugins#json-plugin[here].
