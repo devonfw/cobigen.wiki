@@ -4,6 +4,10 @@ toc::[]
 = JSON Plug-in
 Ín future, the JSON plugin should be able to also merge arbitrary JSON files. However, currently due to business needs, we just support a specific merge algorithm for sencha architect configuration files. Thus, CobiGen is able to generate sencha architect projects for client generation and potentially add new views to already existing sench archtiect projects.
 
+= Trigger Extensions
+
+As for the ExtJS generation the input is a java object, the trigger expressions are implemented as Java.
+
 == Merger extensions
 There are currently two merge strategies:
 
