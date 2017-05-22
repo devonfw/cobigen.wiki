@@ -9,7 +9,7 @@ The TypeScript Plug-in enables merging result TS files to existing ones. This pl
 
 As for the Angular2 generation the input is a java object, the trigger expressions (including matchers and variable assignments) are implemented as link:https://github.com/devonfw/tools-cobigen/wiki/cobigen-javaplugin#trigger-extension[Java]. 
 
-== Merger extensions
+= Merger extensions
 There are currently two merge strategies:
 
 * merge strategy `html-ng*` (add the new code respecting the existing is case of conflict)
@@ -19,4 +19,13 @@ The merging of two Angular2 files will be processed as follows:
 
 Mainly, the merge handles the following nodes types:
 
-. 
+. ImportDeclaration
+. ClassDeclaration
+. PropertyDeclaration
+. MethodDeclaration
+. Annotation
+. VariableDeclaration
+
+== ImportDeclaration
+
+Will add non existent imports whatever the merge strategy is.
