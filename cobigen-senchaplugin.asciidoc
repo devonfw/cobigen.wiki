@@ -12,7 +12,7 @@ Currently, the generation of ExtJS client requires an ETO java object as input s
 
 As for the ExtJS generation the input is a java object, the trigger expressions are implemented as link:https://github.com/devonfw/tools-cobigen/wiki/cobigen-javaplugin#trigger-extension[Java]. 
 
-=== Merger extensions
+== Merger extensions
 There are currently two merge strategies:
 
 * merge strategy `senchamerge` (add the new code respecting the existing is case of conflict)
