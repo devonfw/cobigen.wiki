@@ -123,3 +123,5 @@ var myObject = {
 
 With a non override merge strategy, if a patch element is non existent at base, it would be added at the end of the array.
 
+More technical info about the merge process can be founded link:https://github.com/devonfw/tools-cobigen/wiki/senchajson_plugins[here].
+
