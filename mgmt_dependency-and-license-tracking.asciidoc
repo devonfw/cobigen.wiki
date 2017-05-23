@@ -301,3 +301,10 @@ toc::[]
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
 | removed | mmm-util-core |  |  | 
 |=============================================
+
+=== cobigen-core v4.0.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| added | mmm-util-core | 7.4.0 | Apache License 2.0 | https://github.com/m-m-m/mmm/wiki/FAQ#will-mmm-ever-change-its-license-in-later-releases
+|=============================================
