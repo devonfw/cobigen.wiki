@@ -28,4 +28,12 @@ Mainly, the merge handles the following nodes types:
 
 == ImportDeclaration
 
-Will add non existent imports whatever the merge strategy is.
+. Will add non existent imports whatever the merge strategy is.
+. For different imports from same module, the import clauses will be merged.
+[source,ts]
+import { a } from 'b';
+import { c } from 'b';
+//Result
+import { a, c } from 'b';
+
+. 
