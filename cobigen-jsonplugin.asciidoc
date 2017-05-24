@@ -10,12 +10,12 @@ As for the Sencha Architect generation the input is a java object, the trigger e
 = Merger extensions
 There are currently these merge strategies:
 
-*Generic JSON Merge
+*Generic JSON Merge*
 
 * merge strategy `jsonmerge`(add the new code respecting the existent is case of conflict)
 * merge strategy `jsonmerge_override` (add the new code overwriting the existent in case of conflict)
 
-*Sencha Architect
+*Sencha Architect*
 
 * merge strategy `sencharchmerge`(add the new code respecting the existent is case of conflict)
 * merge strategy `sencharchmerge_override` (add the new code overwriting the existent in case of conflict)
