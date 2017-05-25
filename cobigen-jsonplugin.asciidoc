@@ -42,13 +42,13 @@ JsonParser parser = new JsonParser();
 JsonElement jsonBase = parser.parse(new FileReader(file));
 JsonObject objBase = jsonBase.getAsJsonObject();
 
-==== 2. Merging
+=== 2. Merging
 
 The recursion is made over the JsonObjects in conflict and just overriding in case of JsonArray because, due to the nature of JSON, is impossible to know if the current index of the base array correspond to the same index of the patch array.
 
 The concept for the JSON merger is very similar to the Sencha merger:
 
-==== 3. Outputting
+=== 3. Outputting
 
 To output the code with format, the library *Json 20160810* is used only to build a JSONObject with the resultant code of the merge process and return a formatted code specifying and indentation (4 by default).
 
