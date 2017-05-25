@@ -251,7 +251,8 @@ private void handleConflictOverride(ObjectLiteral nodesBase, AstNode patchValue,
         }
     }
 }
-=== 4. Outputting
+
+=== 3. Outputting
 
 Having the resultant AST and using the JSBeutify script the source es returned as string with format:
 
