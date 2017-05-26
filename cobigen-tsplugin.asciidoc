@@ -23,17 +23,20 @@ Mainly, the merge handles the following nodes types:
 . ClassDeclaration
 . PropertyDeclaration
 . MethodDeclaration
-. Annotation
 . VariableDeclaration
 
 == ImportDeclaration
 
 . Will add non existent imports whatever the merge strategy is.
 . For different imports from same module, the import clauses will be merged.
+
 [source,ts]
 import { a } from 'b';
 import { c } from 'b';
 //Result
 import { a, c } from 'b';
 
-. 
+== ClassDeclaration
+
+. Add non existent base properties from patch based on the name property.
+.  
