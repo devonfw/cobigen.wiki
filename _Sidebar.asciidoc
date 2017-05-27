@@ -25,6 +25,7 @@
 * link:cobigen-textmerger[Text Merger Plug-in]
 * link:cobigen-senchaplugin[Sencha Plug-in]
 * link:cobigen-jsonplugin[JSON Plug-in]
+* link:cobigen-htmlplugin[HTML Plug-in]
 * link:cobigen-tsplugin[TypeScript Plug-in]
 
 === CobiGen Development
