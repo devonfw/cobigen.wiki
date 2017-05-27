@@ -23,7 +23,6 @@ Mainly, the merge handles the following nodes types:
 . ClassDeclaration
 . PropertyDeclaration
 . MethodDeclaration
-. VariableDeclaration
 
 == ImportDeclaration
 
@@ -39,4 +38,14 @@ import { a, c } from 'b';
 == ClassDeclaration
 
 . Add non existent base properties from patch based on the name property.
-.  
+. Add non existent base methods from patch based on the name signature.
+. Add non existent annotations to class, properties and methods.
+
+== PropertyDeclaration
+
+. Add non existent base elements of cobigen_columns property from patch.
+. Add non existent base elements of cobigen_searchTerms property from patch.
+. Add non existent base elements of cobigen_items property from patch.
+. With override startegy, the value of the property will be replaced by the patch value.
+
+
