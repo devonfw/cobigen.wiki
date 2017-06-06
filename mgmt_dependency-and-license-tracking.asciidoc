@@ -313,5 +313,6 @@ toc::[]
 [options="header"]
 |=============================================
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
-| updated| mmm-util-core | 7.4.0 |  | 
+| removed | mmm-util-core |  |  | 
+| added | mmm-util-pojo | 7.4.0 | Apache Software License 2.0 | https://github.com/m-m-m/mmm/wiki/License
 |=============================================
