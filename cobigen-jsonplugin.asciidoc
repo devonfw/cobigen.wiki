@@ -4,10 +4,10 @@ toc::[]
 = JSON Plug-in
 At the moment the plug-in can be used for merge generic JSOn files and Sencha Architect generation depending on the merge strategy defined at the templates.
 
-= Trigger Extensions
+== Trigger Extensions
 As for the Sencha Architect generation the input is a java object, the trigger expressions (including matchers and variable assignments) are implemented as link:https://github.com/devonfw/tools-cobigen/wiki/cobigen-javaplugin#trigger-extension[Java].
 
-= Merger extensions
+== Merger extensions
 There are currently these merge strategies:
 
 *Generic JSON Merge*
