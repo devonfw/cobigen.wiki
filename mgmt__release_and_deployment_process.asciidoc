@@ -40,6 +40,7 @@ toc::[]
 cd cobigen-eclipse
 mvn clean install -PuploadRelease
 \```
+* [ ] Check the update site `http://de-mucevolve02/files/cobigen/updatesite/stable/` by installing/updating it once to an eclipse distribution.
 * [ ] Assure, that everything is committed and the working copy is clean
 * [ ] Create a tag according to the naming conventions
 * [ ] Push
