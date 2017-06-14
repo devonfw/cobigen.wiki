@@ -10,6 +10,8 @@ toc::[]
 * [ ] Check running maven build on the development branch `mvn clean install`
   * especially for eclipse plugin release run `mvn clean install` in cobigen-eclipse folder to run SWTBot UI tests locally. **Keep patient, do not touch mouse and keyboard.**
 * [ ] Check if all tests are green and if there are no ignored ones left. As there are ignored ones, please check them if they can be removed or they only should be temporarily ignored. Potentially fix them.
+* [ ] Check/Update documentation according to changelog to be released
+  * [ ] Update the wiki submodule and commit the latest version to target the updated release version of the wiki
 
 ***2. Merging / Review***
 * [ ] **Locally** merge development branch to master branch
@@ -28,7 +30,6 @@ toc::[]
 * [ ] Perform a final manual test of all issues resolved in the milestone to be released.
 * [ ] Perform integration tests
   * especially for cobigen-eclipse if cobigen internal dependencies have been changed
-* [ ] Check/Update documentation according to changelog to be released
 
 ***4. Deployment***
 * [ ] Higher component version number to release version
