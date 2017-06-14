@@ -14,7 +14,36 @@ CobiGen_Templates
  |- context.xml
 ```
 
-== Java Template Logic
+== Basic Template Model
+
+In addition to what is served by the different model builders of the different plugins, CobiGen provides a minimal model based on context variables as well as CobiGen properties. The following model is independent of the input format and will be served as a template model all the time:
+
+* variables
+** all triggered xref:variableassignment-node[context variables] mapped to its assigned/mapped value
+** all xref:template-properties[template properties]
+* all simple names of xref:java-template-logic[Java template logic] implementation classes
+* all full qualified names of xref:java-template-logic[Java template logic] implementation classes
+* further input related model, e.g. link:cobigen-javaplugin#template-object-model[model from Java inputs]
+
+=== Template Properties
+
+Using a configuration with xref:templatescan-node[template scan], you can make use of properties in templates specified in property files named `cobigen.properties` next to the templates. The property files are specified as https://en.wikipedia.org/wiki/.properties[Java property files]. Property files can be nested in subfolders. Properties will be resolved including property shading.
+
+=== Multi module support or template target path redirects
+
+One special property you can specify in the template properties is the property `relocate`. It will cause the current folder and its subfolders to be relocated at destination path resolution time. Take the following example:
+
+```
+folder
+  - sub1
+    Tempalte.java.ftl
+    cobigen.properties
+```
+
+Let the `cobigen.properties` file contain the line `relocate=../sub2/${cwd}`. Given that, the relative destination path of `Template.java.ftl` will be resolved to `folder/sub2/Template.java`. Compare xref:templatescan-node[template scan] configuration for more information about basic path resolution. The `relocate` property specifies a relative path from the location of the `cobigen.properties`. The `${cwd}` placeholder will contain the remaining relative path from the `cobigen.properties` location to the template file. In this basic example it just contains `Template.java.ftl`, but it may even be any relative path including subfolders of sub1 and its templates.
+Given the `relocate` feature, you can even step out of the root path, which in general is the project/maven module the input is located in. This enables template designers to even adress, e.g., maven modules located next to the module the input is coming from.
+
+=== Java Template Logic
 
 In addition, it is possible to implement more complex template logic by custom Java code _since cobigen-core-3.0.0 which is included in the Eclipse and Maven Plugin since version 2.0.0_. To enable this feature, you can simply turn the `CobiGen_Templates` into a simple maven project (if it is not already) and implement any Java logic in the common maven layout (e.g. in the source folder `src/main/java`). Each Java class will be instantiated by CobiGen for each generation process. Thus, you can even store any state within a Java class instance during generation. However, there is currently no guarantee according to the template processing order. 
 
