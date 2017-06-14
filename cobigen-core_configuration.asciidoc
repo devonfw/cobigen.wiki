@@ -27,10 +27,12 @@ In addition to what is served by the different model builders of the different p
 
 === Template Properties
 
+_since cobigen-core-4.0.0_
 Using a configuration with xref:templatescan-node[template scan], you can make use of properties in templates specified in property files named `cobigen.properties` next to the templates. The property files are specified as https://en.wikipedia.org/wiki/.properties[Java property files]. Property files can be nested in subfolders. Properties will be resolved including property shading.
 
 === Multi module support or template target path redirects
 
+_since cobigen-core-4.0.0_
 One special property you can specify in the template properties is the property `relocate`. It will cause the current folder and its subfolders to be relocated at destination path resolution time. Take the following example:
 
 ```
@@ -45,7 +47,8 @@ Given the `relocate` feature, you can even step out of the root path, which in g
 
 === Java Template Logic
 
-In addition, it is possible to implement more complex template logic by custom Java code _since cobigen-core-3.0.0 which is included in the Eclipse and Maven Plugin since version 2.0.0_. To enable this feature, you can simply turn the `CobiGen_Templates` into a simple maven project (if it is not already) and implement any Java logic in the common maven layout (e.g. in the source folder `src/main/java`). Each Java class will be instantiated by CobiGen for each generation process. Thus, you can even store any state within a Java class instance during generation. However, there is currently no guarantee according to the template processing order. 
+_since cobigen-core-3.0.0 which is included in the Eclipse and Maven Plugin since version 2.0.0_
+In addition, it is possible to implement more complex template logic by custom Java code. To enable this feature, you can simply turn the `CobiGen_Templates` into a simple maven project (if it is not already) and implement any Java logic in the common maven layout (e.g. in the source folder `src/main/java`). Each Java class will be instantiated by CobiGen for each generation process. Thus, you can even store any state within a Java class instance during generation. However, there is currently no guarantee according to the template processing order. 
 
 As a consequence, you have to implement your Java classes with a public default (non-parameter) constructor to be used by any template. Methods of the implemented Java classes can be called within templates by the simple standard FreeMarker expression for calling Bean methods: `SimpleType.methodName(param1)`. Until now, CobiGen will shadow multiple types with the same simple name indeterministically. So please prevent yourself from that situation.
 
@@ -188,7 +191,8 @@ To get an intuition of the idea, the following will intially describe the first 
     </increments>
 </templatesConfiguration>
 ```
-The root node `<templatesConfiguration>` mainly specifies one attribute. The attribute `version` provides further usability support and will be handled analogous to the `version` attribute of the xref:context-configuration[context configuration]. The node `<templatesConfiguration>` allows two different grouping nodes as children. First, there is the `<templates>` node, which groups all declarations of templates. Second, there is the `<increments>` node, which groups all declarations about increments.
+The root node `<templatesConfiguration>` specifies two attributes. The attribute `version` provides further usability support and will be handled analogous to the `version` attribute of the xref:context-configuration[context configuration]. The optional attribute `templateEngine` specifies the template engine to be used for processing the templates (_since cobigen-core-4.0.0_). By default it is set to `FreeMarker`.
+The node `<templatesConfiguration>` allows two different grouping nodes as children. First, there is the `<templates>` node, which groups all declarations of templates. Second, there is the `<increments>` node, which groups all declarations about increments.
 
 === Template Node
 
