@@ -49,4 +49,7 @@ mvn clean install -PuploadRelease
 
 ***5. Follow-up***
 * [ ] Merge master branch back to corresponding dev_ branch
+* [ ] Create new Milestone (minor version update)
+* [ ] increase version on dev branch to next minor version + SNAPSHOT
+* [ ] Push
 ```
