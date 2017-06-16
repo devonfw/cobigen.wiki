@@ -307,6 +307,7 @@ toc::[]
 |=============================================
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
 | added | mmm-util-core | 7.4.0 | Apache Software License 2.0 | https://github.com/m-m-m/mmm/wiki/License
+| removed | FreeMarker | 2.3.23 | |
 |=============================================
 
 === cobigen-javaplugin v1.5.0
