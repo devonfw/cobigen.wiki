@@ -37,15 +37,25 @@ import { a, c } from 'b';
 
 == ClassDeclaration
 
-. Add non existent base properties from patch based on the name property.
-. Add non existent base methods from patch based on the name signature.
-. Add non existent annotations to class, properties and methods.
+. Adds non existent base properties from patch based on the name property.
+. Adds non existent base methods from patch based on the name signature.
+. Adds non existent annotations to class, properties and methods.
 
 == PropertyDeclaration
-
-. Add non existent base elements of cobigen_columns property from patch.
-. Add non existent base elements of cobigen_searchTerms property from patch.
-. Add non existent base elements of cobigen_items property from patch.
+. Adds non existent decorators.
+. Merge existent decorators.
 . With override startegy, the value of the property will be replaced by the patch value.
+
+== Method
+. With override startegy, the body will be replaced.
+. The parameters will be merged.
+
+== Parameter
+. Replace type and modifiers with override merge strategy.
+
+== Constructor
+. Merged in the same way as Method is.
+
+
 
 
