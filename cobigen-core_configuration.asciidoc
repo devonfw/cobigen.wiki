@@ -28,7 +28,10 @@ In addition to what is served by the different model builders of the different p
 === Template Properties
 
 _since cobigen-core-4.0.0_
-Using a configuration with xref:templatescan-node[template scan], you can make use of properties in templates specified in property files named `cobigen.properties` next to the templates. The property files are specified as https://en.wikipedia.org/wiki/.properties[Java property files]. Property files can be nested in subfolders. Properties will be resolved including property shading.
+Using a configuration with xref:templatescan-node[template scan], you can make use of properties in templates specified in property files named `cobigen.properties` next to the templates. The property files are specified as https://en.wikipedia.org/wiki/.properties[Java property files]. Property files can be nested in subfolders. Properties will be resolved including property shading. Properties definied nearest to the template to be generated will take precedence.
+In addition, a `cobigen.properties` file can be specified in the target folder root (in eclipse plugin, this is equal to the source project root). These properties take precedence over template properties specified in the template folder.
+
+NOTE: It is not allowed to override context variables in `cobigen.properties` specifications. As this is most probably an error of the template designer, CobiGen will raise an error in this case.
 
 === Multi module support or template target path redirects
 
