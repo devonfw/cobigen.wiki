@@ -317,3 +317,10 @@ toc::[]
 | removed | mmm-util-core |  |  | 
 | added | mmm-util-pojo | 7.4.0 | Apache Software License 2.0 | https://github.com/m-m-m/mmm/wiki/License
 |=============================================
+
+=== cobigen-tempeng-velocity-plugin v1.0.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| added | velocity | 1.7 | Apache Software License 2.0 | http://velocity.apache.org/engine/1.7/license.html
+|=============================================
