@@ -329,6 +329,7 @@ toc::[]
 [options="header"]
 |=============================================
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
-| added | cobigen-core | 3.0.0 |  | 
+| added | cobigen-core | 4.0.0 |  | 
+| added | cobigen-core-test| 4.0.0 |  |
 | added | rhino | 1.7R4 | Mozilla Public License 2.0 | https://github.com/mozilla/rhino/blob/master/LICENSE.txt
 |=============================================
