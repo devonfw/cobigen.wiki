@@ -18,3 +18,17 @@ There are currently two merge strategies:
 The merging of two Angular2 files will be processed as follows:
 
 Mainly, the merge handles the following nodes types:
+* md-nav-list
+* a
+* form
+* md-input-container
+* input
+* name (for attributes names)
+* ngIf
+
+== Future Work
+
+Take into account that the HTML merger is not generic and only manage the described tags needed for an Angular client. For future version is planned to implement a generic HTML merger.
+
+
+
