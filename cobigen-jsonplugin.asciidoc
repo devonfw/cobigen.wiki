@@ -57,13 +57,6 @@ String result = jsonObjectMerge(objBase, patchOverrides, objPatch);
 JSONObject jsonBase = new JSONObject(new JSONTokener(result));
 return jsonBase.toString(4);
 
-== Relevant Notes
-
-* For the Sencha Architect Project generation, the FreeMarker model must have pre-loaded hexadecimal ID's once CobiGen Eclipse plug-in is initialized. That ID's (modelId, controllerId, viewId, viewControllerId, viewModelId) are random hexadecimal strings that must follow the format 8-4-4-4-12. These ID's are used by Sencha Architect to identify at the project the respective generated JSON files. (Currently adding this functionallity to the templates instead)
-
-
-image:images/howtos/sencha-json-plugins/02_ids.png[AST,width="450",link="images/howtos/sencha-json-plugins/02_ids.png"]
-
 
 
 
