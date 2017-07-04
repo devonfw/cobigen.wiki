@@ -53,7 +53,7 @@ import { a, c } from 'b';
 * The parameters will be merged.
 
 == Parameter
-* Replace type and modifiers with override merge strategy.
+* Replace type and modifiers with override merge strategy, adding non existent from patch into base.
 
 == Constructor
 * Merged in the same way as Method is.
