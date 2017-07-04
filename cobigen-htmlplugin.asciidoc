@@ -18,6 +18,7 @@ There are currently two merge strategies:
 The merging of two Angular2 files will be processed as follows:
 
 Mainly, the merge handles the following nodes types:
+
 * md-nav-list
 * a
 * form
