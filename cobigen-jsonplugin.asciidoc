@@ -25,6 +25,33 @@ There are currently these merge strategies:
 
 == Merge Process
 
+=== Generic JSON Merging
+
+The merge process will be:
+
+. Add non existent JSON Objects from patch file to base file.
+. For existent object in both files, will add non existent keys from patch to base object. This process will be done recursively for all existent objects.
+. For Json Arrays existent in both files, the arryas will be just concatenated.
+
+=== Sencha Architect JSON Merging
+
+The process is similar for the generic merging, but it only takes into account some specific keys for Sencha Architect itself because these keys need specific actions:
+
+* Ext.grid.column.Column
+* cn
+* type
+* name
+* userConfig
+* reference
+* Ext.form.Label
+* designerId
+* viewControllerInstanceId
+* viewModelInstanceId
+* Ext.grid.Panel
+* Ext.app.Controller
+
+
+
 The JSON plugin uses the *GSON 2.7* library from Google as parser/interpreter of the JSON code.
 
 The parsed JSON code is stored in a Jsonlement that can be accessed recursively to get all the objects and merge them following the same principles of the Sencha merger.
