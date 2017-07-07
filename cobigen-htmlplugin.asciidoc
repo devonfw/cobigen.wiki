@@ -24,7 +24,7 @@ Mainly, the merge handles the following nodes types:
 * form
 * md-input-container
 * input
-* name (for attributes names)
+* name (for name attribute)
 * ngIf
 
 == Future Work
