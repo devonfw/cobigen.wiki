@@ -13,7 +13,7 @@ For a new EXT JS 6 project:
 
 === Step 1: Devon4Sencha workspace
 
-Copy from workspaces\examples of your DevonFW distribution the devon4sencha folder into the core folder of your OASP4J project.
+Copy from workspaces\examples of your DevonFW distribution the devon4sencha folder into the root of your oasp4j project parent folder.
 
 ____
 In windows you can use a "junction" to create a symbolic link to the devon4sencha folder instead of copying it. To leverage this NTFS feature you need to use a external tool (https://technet.microsoft.com/en-us/sysinternals/bb896768.aspx) since Windows doesn't provide an utility to create them 
@@ -21,14 +21,12 @@ ____
 
 Using the restaurant example, the project structure will be like this:
 
-----
-oasp4j/
-      samples/
-              core/
-                   src/main/java/
-                   devon4sencha/
-                   ...
-----
+[filetree]
+* root/
+** devon4sencha/
+** oasp4j-project-parent/
+*** core/
+*** server/
 
 
 [IMG workspace1]
