@@ -52,39 +52,5 @@ The process is similar for the generic merging, but it only takes into account s
 
 
 
-The JSON plugin uses the *GSON 2.7* library from Google as parser/interpreter of the JSON code.
-
-The parsed JSON code is stored in a Jsonlement that can be accessed recursively to get all the objects and merge them following the same principles of the Sencha merger.
-The JSON merger is a little more simple due to only is needed to take into account two node types:
-
-* *JSONObject*
-* *JSONArray*
-
-=== 1. Parsing
-
-The JSON parsed code is stored into a JsonElement. The JsonElement class is extended for the different JSON elements:
-
-[source, java]
-JsonParser parser = new JsonParser();
-JsonElement jsonBase = parser.parse(new FileReader(file));
-JsonObject objBase = jsonBase.getAsJsonObject();
-
-=== 2. Merging
-
-The recursion is made over the JsonObjects in conflict and just overriding in case of JsonArray because, due to the nature of JSON, is impossible to know if the current index of the base array correspond to the same index of the patch array.
-
-The concept for the JSON merger is very similar to the Sencha merger:
-
-=== 3. Outputting
-
-To output the code with format, the library *Json 20160810* is used only to build a JSONObject with the resultant code of the merge process and return a formatted code specifying and indentation (4 by default).
-
-[source, java]
-String result = jsonObjectMerge(objBase, patchOverrides, objPatch);
-JSONObject jsonBase = new JSONObject(new JSONTokener(result));
-return jsonBase.toString(4);
-
-
-
 
 
