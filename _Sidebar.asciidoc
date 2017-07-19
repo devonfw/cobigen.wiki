@@ -11,6 +11,7 @@
 
 === HowTo's
 * link:sencha-gen[EXT JS Client and Sencha Architect project Generation]
+* link:howto_migration_2_3[Migration of Eclipse/Maven Plugin 2.x to 3.x]
 
 === Eclipse Plug-in
 * link:cobigen-eclipse_installation[Installation]
