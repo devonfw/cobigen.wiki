@@ -1,3 +1,17 @@
+:toc:
+toc::[]
+
 = Migrating Eclipse and Maven Plugin 2.x to 3.x
 
-The Eclipse Plugin and the Maven Plugin will undergo major changes in the way they discover Plugins. As soon as these changes are made this page will provide all the information needed to upgrade existing 2.x versions. 
+The Eclipse Plugin and the Maven Plugin will undergo major changes in the way they discover Plugins. As soon as these changes are made this page will provide all the information needed to upgrade existing 2.x versions.
+
+== Eclipse Plugin
+
+The Eclipse plugin no longer comes with all CobiGen plugins bundled. Each Plugin and even the CobiGen Core are now provided as so called OSGi Fragments that need to be installed separately. The update site of the plugins are:
+
+* http://de-mucevolve02/files/cobigen/plugins/experimental
+* http://de-mucevolve02/files/cobigen/plugins/nightly
+* http://de-mucevolve02/files/cobigen/plugins/stable
+
+You need at least to install the core package to get the eclipse plugin working, although you need to install the eclipse plugin first (this is due to the other packages beeing fragments that need a base  or host package, in this case the eclipse plugin).
+

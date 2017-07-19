@@ -1,5 +1,5 @@
 :toc: macro
-toc::[] 
+toc::[]
 
 = Adding Plugin
 
@@ -22,19 +22,19 @@ The trigger interpreter has to implement the TriggerInterpreter interface from t
 == Adding InputReader
 
 The input reader is responsible of read the input object and parse it into
- FreeMarker models. The input reader must be implemented for the type of the 
- input file. If there is any existent plugin that has the same file type as input, 
+ FreeMarker models. The input reader must be implemented for the type of the
+ input file. If there is any existent plugin that has the same file type as input,
  there will be no need to add a new input reader to the new plug-in.
 
 === InputReader Interface
 
-The interface needed to add a new input reader is defined at the core. Each new 
+The interface needed to add a new input reader is defined at the core. Each new
 sub plug-in must implements this interface if is needed an input reader for it.
 
-The interface implements the basic methods that an input reader must have, 
-but if additional methods are required, the developer must add a new interface 
-that extends the original interface *__InputReader.java__* from the core-api 
-and implement that on the sub plug-in. 
+The interface implements the basic methods that an input reader must have,
+but if additional methods are required, the developer must add a new interface
+that extends the original interface *__InputReader.java__* from the core-api
+and implement that on the sub plug-in.
 
 The methods to be implemented by the input reader of the new sub plugin are:
 
@@ -45,7 +45,7 @@ The methods to be implemented by the input reader of the new sub plugin are:
 | `createModel(Object input)` | *Map<String, Object>*  |This function should create the FreeMarker object model from the given input.
 | `combinesMultipleInputObjects(Object input)` | *boolean*  | States whether the given input object combines multiple input objects to be used for generation.
 | `getInputObjects(Object input, Charset inputCharset)` |  *List<Object>*  |Will return the set of combined input objects if the given input combines multiple input objects.
-| `getTemplateMethods(Object input)` | *Map<String, Object>* | This method returns available template methods from the plugins as Map. If the plugin which corresponds to the input does not provide any template methods an empty Map will be returned. 
+| `getTemplateMethods(Object input)` | *Map<String, Object>* | This method returns available template methods from the plugins as Map. If the plugin which corresponds to the input does not provide any template methods an empty Map will be returned.
 | `getInputObjectsRecursively(Object input, Charset inputCharset)` | *List<Object>* | Will return the set of combined input objects if the given input combines multiple input objects.
 |======================
 
@@ -57,16 +57,16 @@ have variables to use them at the `.ftl` template file. Refer to https://github.
 === Registering the Input Reader
 
 The input reader is an object that can be retrieved using the correspondent get
- method of the trigger interpreter object. The trigger interpreter object is 
- loaded at the eclipse plug-in using the load plug-in method explained 
- https://github.com/devonfw/tools-cobigen/wiki/Core-Development#2-2-loadplugin[here]. 
+ method of the trigger interpreter object. The trigger interpreter object is
+ loaded at the eclipse plug-in using the load plug-in method explained
+ https://github.com/devonfw/tools-cobigen/wiki/Core-Development#2-2-loadplugin[here].
  That way, when the core needs the input reader, only needs to call that `getInputReader` method.
 
 == Adding Matcher
 
-The matcher implements the MatcherInterpreter interface from the core-api. 
-Should be implemented for providing a new input matcher. Input matcher are 
-defined as part of a trigger and provide the ability to restrict specific 
+The matcher implements the MatcherInterpreter interface from the core-api.
+Should be implemented for providing a new input matcher. Input matcher are
+defined as part of a trigger and provide the ability to restrict specific
 inputs to a set of templates.
 This restriction is implemented with a MatcherType `enum`.
 
@@ -82,8 +82,8 @@ private enum MatcherType {
     EXPRESSION
 }
 
-Furthermore, matchers may provide several variable assignments, which might be 
-dependent on any information of the matched input and thus should be resolvable 
+Furthermore, matchers may provide several variable assignments, which might be
+dependent on any information of the matched input and thus should be resolvable
 by the defined matcher.
 
 E.g JavaPlugin
@@ -98,8 +98,8 @@ private enum VariableType {
 
 == Adding Merger
 
-The merger is responsible to perform merge action between new output with the 
-existent data at the file if it already exists. Must implement the Merger 
+The merger is responsible to perform merge action between new output with the
+existent data at the file if it already exists. Must implement the Merger
 interface from the core-api.
 The implementation of the Merge interface must override the following methods:
 
@@ -111,4 +111,66 @@ The implementation of the Merge interface must override the following methods:
 |======================
 
 Is important to know that any exception caused by the merger must throw a MergeException from the core-api to the eclipse-plugin handle it.
- 
+
+== Changes since Eclipse / Maven 3.x
+
+Since version 3.x the Eclipse and Maven plugins of CobiGen utilize the Java `ServiceLoader` mechanic to find and register plugins at runtime. To enable a new plugin to be discovered by this mechanic the following steps are needed:
+
+* create the file `META-INF/services/com.capgemini.cobigen.api.extension.GeneratorPluginActivator` containing just the full qualified name of the class implementing the `GeneratorPluginActivator` interface, if the plugin provides a `Merger` and/or a `TriggerInterpreter`
+* create the file `META-INF/services/com.capgemini.cobigen.api.extension.TextTemplateEngine` containing just the full qualified name of the class implementing the `TextTemplateEngine` interface, if provided by the plugin
+* include `META-INF` into the target bundle (i.e. the folder `META-INF` has to be present in the target jar file)
+
+.Example: Java Plugin
+****
+The java plugin provides both a `Merger` and a `TriggerInterpreter`. It contains therefore a `com.capgemini.cobigen.api.extension.GeneratorPluginActivator` file with the followong content:
+```
+com.capgemini.cobigen.javaplugin.JavaPluginActivator
+```
+This makes the `JavaPluginActivator` class discoverable by the `ServiceLoader` at runtime.
+****
+
+* to properly include the plugin into the current system and use existing infrastructure, you need to add the plugin as a module in `/cobigen/pom.xml` (in case of a `Merger`/`TriggerInterpreter` providing plugin) and declare that as the plugin's parent in it's own `pom.xml` via
+[source,xml]
+----
+<parent>
+    <groupId>com.capgemini</groupId>
+    <artifactId>cobigen-parent</artifactId>
+    <version>dev-SNAPSHOT</version>
+</parent>
+----
+or `/cobigen/cobigen-templateengines/pom.xml` (in case of a `Merger`/`TriggerInterpreter` providing plugin) and declare that as the plugin's parent in it's own `pom.xml` via
+[source,xml]
+----
+<parent>
+    <groupId>com.capgemini</groupId>
+    <artifactId>cobigen-tempeng-parent</artifactId>
+    <version>dev-SNAPSHOT</version>
+</parent>
+----
+If the plugin provides both just use the `/cobigen/pom.xml`.
+
+* To make the plugin available to the Eclipse plugin it must be included into the current `compositeContent.xml` and `compositeArtifacts.xml` files. Both files are located in link:http://de-mucevolve02/files/cobigen/plugins[`http://de-mucevolve02/files/cobigen/plugins/{experimental|nightly|stable}`]. To do so, add an `<child>` entry to the `<children>` tag in both files and adapt the `size` attribute to match the new number of references. The `location` attribute of the new `<child>` tag needs to be the artifact id of the plugins `pom.xml`.
+
+.Example: Java Plugin
+****
+In case of the Java plugin, the entry is
+[source,xml]
+----
+<child location="cobigen-javaplugin"/>
+----
+****
+=== Deployment
+
+==== For the Maven Plugin
+
+Execute `mvn clean deploy` from the plugins project folder. You need to configure write access to the link:https://devon.s2-eu.capgemini.com/nexus/[devon nexus] (e.g in the CobiGen IDE via the `variables-customized` script)
+
+==== For the Eclipse Plugin
+
+Depending on the kind of release you want to publish you can chose from the following maven profiles:
+
+* `p2Experimental` is for, as the name suggests, experimental snapshot builds. In case of new plugins this is a good place to upload first drafts.
+* `p2Nightly` is for periodically CI deployment.
+* `p2Stable` is solely for releases.
+
+In each case execute `mvn clean install` with the chosen profile (e.g. `mvn clean install -Pp2Stable`). To do so you need the have write access to the link:http://de-mucevolve02[iCSD Fileserver] configured (e.g in the CobiGen IDE via the `variables-customized` script).
