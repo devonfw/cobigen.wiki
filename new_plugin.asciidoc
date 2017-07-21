@@ -149,6 +149,34 @@ or `/cobigen/cobigen-templateengines/pom.xml` (in case of a `Merger`/`TriggerInt
 ----
 If the plugin provides both just use the `/cobigen/pom.xml`.
 
+* The dependencies of the plugin are included in the bundle, so the bundle classpath needs to be adapted. To do so set the `bundle.classpath` maven property in the plugins's pom to include all dependencies. All dependencies will be placed in a lib folder in the bundle. The dependendencies are copied into `src/main/resources`.
+
+.Example: Java Plugin
+****
+[source,xml]
+----
+<properties>
+	<bundle.classpath>lib/cobigen-core-4.0.0.jar,
+  		lib/cobigen-core-api-4.0.0.jar,
+  		lib/commons-beanutils-1.9.1.jar,
+  		lib/commons-collections-3.2.1.jar,
+  		lib/commons-io-2.4.jar,
+  		lib/commons-jxpath-1.3.jar,
+  		lib/commons-lang3-3.1.jar,
+  		lib/dozer-5.5.1.jar,
+  		lib/guava-17.0.jar,
+  		lib/javax.inject-1.jar,
+  		lib/jaxen-1.1.4.jar,
+  		lib/jcl-over-slf4j-1.7.21.jar,
+  		lib/log4j-over-slf4j-1.7.21.jar,
+  		lib/mmm-util-core-7.4.0.jar,
+  		lib/mmm-util-pojo-7.4.0.jar,
+  		lib/qdox-2.0-M3.jar
+	</bundle.classpath>
+</properties>
+----
+****
+
 * To make the plugin available to the Eclipse plugin it must be included into the current `compositeContent.xml` and `compositeArtifacts.xml` files. Both files are located in link:http://de-mucevolve02/files/cobigen/plugins[`http://de-mucevolve02/files/cobigen/plugins/{experimental|nightly|stable}`]. To do so, add an `<child>` entry to the `<children>` tag in both files and adapt the `size` attribute to match the new number of references. The `location` attribute of the new `<child>` tag needs to be the artifact id of the plugins `pom.xml`.
 
 .Example: Java Plugin
