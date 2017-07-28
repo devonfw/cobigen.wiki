@@ -7,11 +7,15 @@ The Eclipse Plugin and the Maven Plugin will undergo major changes in the way th
 
 == Eclipse Plugin
 
-The Eclipse plugin no longer comes with all CobiGen plugins bundled. Each Plugin and even the CobiGen Core are now provided as so called OSGi Fragments that need to be installed separately. The update site of the plugins are:
+The Eclipse plugin no longer comes with all CobiGen plugins bundled. Each Plugin is now provided as so called OSGi Fragments that need to be installed separately. The update site of the plugins are:
 
-* http://de-mucevolve02/files/cobigen/plugins/experimental
-* http://de-mucevolve02/files/cobigen/plugins/nightly
-* http://de-mucevolve02/files/cobigen/plugins/stable
+* http://de-mucevolve02/files/cobigen/updatesite/experimental
+* http://de-mucevolve02/files/cobigen/updatesite/nightly
+* http://de-mucevolve02/files/cobigen/updatesite/stable
 
-You need at least to install the core package to get the eclipse plugin working, although you need to install the eclipse plugin first (this is due to the other packages beeing fragments that need a base  or host package, in this case the eclipse plugin).
+For a minimal CobiGen installation you need:
 
+* `cobigen-javaplugin`
+* `cobigen-xmlplugin`
+
+You can install other plugins anytime and use them after an IDE restart.
