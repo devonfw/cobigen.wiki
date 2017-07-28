@@ -6,6 +6,11 @@ toc::[]
 The new plug-ins can implement an Input Reader, a Merger, a Matcher and/or a Trigger Interpreter as explained link:Core-Development#3-1-mergers-matchers-trigger-interpreters-and-input-readers-provisional-title[here].
 TODO: dead link + please adapt all links to the upper syntax to be compliant with the document generation.
 
+[NOTE]
+====
+It is discouraged to have `cobigen-core` dependencies ar runtime, except for `cobigen-core-api` which definitly must be present 
+====
+
 == Plugin Activator
 
 Each plug-in has to have an plug-in activator class implementing the interface `GeneratorPluginActivator` from the core-api. This class will be used to load the plug-in using the PluginRegistry as explained link:Core-Development#3-2-loadplugin[here]. This class implements two methods:
@@ -149,35 +154,9 @@ or `/cobigen/cobigen-templateengines/pom.xml` (in case of a `Merger`/`TriggerInt
 ----
 If the plugin provides both just use the `/cobigen/pom.xml`.
 
-* The dependencies of the plugin are included in the bundle, so the bundle classpath needs to be adapted. To do so set the `bundle.classpath` maven property in the plugins's pom to include all dependencies. All dependencies will be placed in a lib folder in the bundle. The dependendencies are copied into `src/main/resources`.
+* The dependencies of the plugin are included in the bundle
 
-.Example: Java Plugin
-****
-[source,xml]
-----
-<properties>
-	<bundle.classpath>lib/cobigen-core-4.0.0.jar,
-  		lib/cobigen-core-api-4.0.0.jar,
-  		lib/commons-beanutils-1.9.1.jar,
-  		lib/commons-collections-3.2.1.jar,
-  		lib/commons-io-2.4.jar,
-  		lib/commons-jxpath-1.3.jar,
-  		lib/commons-lang3-3.1.jar,
-  		lib/dozer-5.5.1.jar,
-  		lib/guava-17.0.jar,
-  		lib/javax.inject-1.jar,
-  		lib/jaxen-1.1.4.jar,
-  		lib/jcl-over-slf4j-1.7.21.jar,
-  		lib/log4j-over-slf4j-1.7.21.jar,
-  		lib/mmm-util-core-7.4.0.jar,
-  		lib/mmm-util-pojo-7.4.0.jar,
-  		lib/qdox-2.0-M3.jar
-	</bundle.classpath>
-</properties>
-----
-****
-
-* To make the plugin available to the Eclipse plugin it must be included into the current `compositeContent.xml` and `compositeArtifacts.xml` files. Both files are located in link:http://de-mucevolve02/files/cobigen/plugins[`http://de-mucevolve02/files/cobigen/plugins/{experimental|nightly|stable}`]. To do so, add an `<child>` entry to the `<children>` tag in both files and adapt the `size` attribute to match the new number of references. The `location` attribute of the new `<child>` tag needs to be the artifact id of the plugins `pom.xml`.
+* To make the plugin available to the Eclipse plugin it must be included into the current `compositeContent.xml` and `compositeArtifacts.xml` files. Both files are located in link:http://de-mucevolve02/files/cobigen/updatesite[`http://de-mucevolve02/files/cobigen/updatesite/{experimental|nightly|stable}`]. To do so, add an `<child>` entry to the `<children>` tag in both files and adapt the `size` attribute to match the new number of references. The `location` attribute of the new `<child>` tag needs to be the artifact id of the plugins `pom.xml`.
 
 .Example: Java Plugin
 ****
@@ -197,8 +176,17 @@ Execute `mvn clean deploy` from the plugins project folder. You need to configur
 
 Depending on the kind of release you want to publish you can chose from the following maven profiles:
 
-* `p2Experimental` is for, as the name suggests, experimental snapshot builds. In case of new plugins this is a good place to upload first drafts.
-* `p2Nightly` is for periodically CI deployment.
-* `p2Stable` is solely for releases.
+* `experimental` is for, as the name suggests, experimental snapshot builds. In case of new plugins this is a good place to upload first drafts.
+* `nightly` is for periodically CI deployment.
+* `stable` is solely for releases.
 
-In each case execute `mvn clean install` with the chosen profile (e.g. `mvn clean install -Pp2Stable`). To do so you need the have write access to the link:http://de-mucevolve02[iCSD Fileserver] configured (e.g in the CobiGen IDE via the `variables-customized` script).
+E.g. you want an experimental release you need to follow these steps:
+```shell
+# Builds the Manifest and bundles the dependencies
+mvn clean package bundle:bundle -Pp2Bundle
+# Uses the created bundle and builds a p2 update site for it. Do NOT use clean
+mvn install bundle:bundle -Pp2Bundle p2:site
+# Uploades the p2 update site to the experimental repository. Do NOT use clean
+mvn install -Pexperimental
+```
+You need write access to the link:http://de-mucevolve02[iCSD Fileserver] configured (e.g in the CobiGen IDE via the `variables-customized` script).
