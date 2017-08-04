@@ -29,3 +29,11 @@ Select _CobiGen Eclipse Plug-in_ -> _Next_ -> _Next_ -> accept the license -> _F
 . Now you can start generating. To get an introduction of CobiGen try the oasp4j templates and work on the oasp4j sample application. There you might want to start with Entity objects as a selection to run CobiGen with, which will give you a good overview of what CobiGen can be used for right out of the box in oasp4j based development. If you need some more introduction in how to come up with your templates and increments, please be referred to the documentation of the link:cobigen-core_configuration#context-configuration[context configuration] and the link:cobigen-core_configuration#templates-configuration[templates configuration]
 
 Dependent on your context configuration menu entry _Generate..._ may be greyed out or not. See  for more information about valid selections for generation.
+
+= Updating
+
+In general updating CobiGen for eclipse is done via the update mechanism of eclipse directly.
+
+== Upgrading to v3
+
+Upgrading from eclipse previous to v3.0.0 to v3.0.0 will take some more attention due to a changed plug-in architecture of link:cobigen-core_configuration#plugin-mechanism[cobigen-core] and the eclipse integration. Eventually, we were able to provide any plug-in of CobiGen seperately as its own eclipse bundle (fragment), which is automatically discovered by the main CobiGen Eclipse Plug-in after installation.
