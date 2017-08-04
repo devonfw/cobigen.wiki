@@ -116,4 +116,6 @@ Using the following configuration you will be able to customize your generation 
 </build>
 ``` 
 
+== Additions Since v3
 
+Since version 3.0.0, the link:cobigen-core_configuration#plugin-mechanism[plug-in mechanism] has changed to support modular releases of the CobiGen plug-ins. Therefore, you need to add 
