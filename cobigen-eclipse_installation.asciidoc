@@ -36,4 +36,4 @@ In general updating CobiGen for eclipse is done via the update mechanism of ecli
 
 == Upgrading to v3
 
-Upgrading from eclipse previous to v3.0.0 to v3.0.0 will take some more attention due to a changed plug-in architecture of link:cobigen-core_configuration#plugin-mechanism[cobigen-core] and the eclipse integration. Eventually, we were able to provide any plug-in of CobiGen seperately as its own eclipse bundle (fragment), which is automatically discovered by the main CobiGen Eclipse Plug-in after installation.
+Upgrading eclipse CobiGen plug-in to v3.0.0 needs some more attention of the user due to a changed plug-in architecture of CobiGen's link:cobigen-core_configuration#plugin-mechanism[core module] and the eclipse integration. Eventually, we were able to provide any plug-in of CobiGen seperately as its own eclipse bundle (fragment), which is automatically discovered by the main CobiGen Eclipse Plug-in after installation.
