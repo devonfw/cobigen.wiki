@@ -9,7 +9,7 @@ Now, plug-ins are automatically disovered by the Java https://docs.oracle.com/ja
 
 = Configuration
 
-CobiGen will be configured using a configuration folder containing a context configuration, multiple template folders with a templates configuration per template folder, and a number of templates in each template folder. See some examples https://github.com/devonfw/tools-cobigen/tree/master/cobigen-templates[here]. Thus, a simple folder structure might look like this:
+CobiGen will be configured using a configuration folder containing a context configuration, multiple template folders with a templates configuration per template folder, and a number of templates in each template folder. Findsome examples https://github.com/devonfw/tools-cobigen/tree/master/cobigen-templates[here]. Thus, a simple folder structure might look like this:
 
 ```
 CobiGen_Templates
