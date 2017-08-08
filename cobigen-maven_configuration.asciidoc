@@ -118,4 +118,45 @@ Using the following configuration you will be able to customize your generation 
 
 == Additions Since v3
 
-Since version 3.0.0, the link:cobigen-core_configuration#plugin-mechanism[plug-in mechanism] has changed to support modular releases of the CobiGen plug-ins. Therefore, you need to add 
+Since version 3.0.0, the link:cobigen-core_configuration#plugin-mechanism[plug-in mechanism] has changed to support modular releases of the CobiGen plug-ins. Therefore, you need to add all plug-ins to be used for generation. Take the following example to get the idea:
+
+```xml
+ <build>
+    <plugins>
+      <plugin>
+        <groupId>com.capgemini</groupId>
+        <artifactId>cobigen-maven-plugin</artifactId>
+        <version>${pluginVersion}</version>
+        <executions>
+          <execution>
+            <id>generate</id>
+            <phase>package</phase>
+            <goals>
+              <goal>generate</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          ...
+        </configuration>
+        <dependencies>
+          <dependency>
+            <groupId>com.capgemini</groupId>
+            <artifactId>cobigen-templates-oasp4j</artifactId>
+            <version>2.0.0</version>
+          </dependency>
+          <dependency>
+            <groupId>com.capgemini</groupId>
+            <artifactId>cobigen-tempeng-freemarker</artifactId>
+            <version>1.0.0</version>
+          </dependency>
+          <dependency>
+            <groupId>com.capgemini</groupId>
+            <artifactId>cobigen-javaplugin</artifactId>
+            <version>1.6.0</version>
+          </dependency>
+        </dependencies>
+      </plugin>
+    </plugins>
+  </build>
+```
