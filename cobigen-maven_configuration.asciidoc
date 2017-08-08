@@ -8,22 +8,22 @@ For maven integration of CobiGen you can include the following build plugin into
 .Build integration of CobiGen
 ```xml
 <build>
-    <plugins>
-        <plugin>
-            <groupId>com.capgemini</groupId>
-            <artifactId>cobigen-maven-plugin</artifactId>
-            <version>VERSION-YOU-LIKE</version>
-            <executions>
-                <execution>
-                    <id>cobigen-generate</id>
-                    <phase>site</phase>
-                    <goals>
-                        <goal>generate</goal>
-                    </goals>
-                </execution>
-            </executions>
-        </plugin>
-    </plugins>
+  <plugins>
+    <plugin>
+      <groupId>com.capgemini</groupId>
+      <artifactId>cobigen-maven-plugin</artifactId>
+      <version>VERSION-YOU-LIKE</version>
+      <executions>
+        <execution>
+          <id>cobigen-generate</id>
+          <phase>site</phase>
+          <goals>
+            <goal>generate</goal>
+          </goals>
+        </execution>
+      </executions>
+    </plugin>
+  </plugins>
 </build>
 ```
 
@@ -42,15 +42,15 @@ For generation using the CobiGen maven plug-in, the CobiGen configuration can be
 .Provide CobiGen configuration by configuration folder (file)
 ```xml
 <build>
-    <plugins>
-        <plugin>
-            ...
-            <configuration>
-                <configurationFolder>cobigen-templates</configurationFolder>
-            </configuration>
-            ...
-        </plugin>
-    </plugins>
+  <plugins>
+    <plugin>
+      ...
+      <configuration>
+        <configurationFolder>cobigen-templates</configurationFolder>
+      </configuration>
+       ...
+     </plugin>
+  </plugins>
 </build>
 ```
 . By maven dependency, whereas the maven dependency should stick on the same conventions as the configuration folder. This explicitly means that it should contain non-compiled resources as well as the `context.xml` on top-level.
@@ -59,19 +59,19 @@ For generation using the CobiGen maven plug-in, the CobiGen configuration can be
 .Provide CobiGen configuration by maven dependency (jar)
 ```xml
 <build>
-    <plugins>
-        <plugin>
-            ...
-            <dependencies>
-                <dependency>
-                    <groupId>com.capgemini</groupId>
-                    <artifactId>cobigen-templates-XYZ</artifactId>
-                    <version>VERSION-YOU-LIKE</version>
-                </dependency>
-            </dependencies>
-            ...
-        </plugin>
-    </plugins>
+  <plugins>
+    <plugin>
+      ...
+      <dependencies>
+        <dependency>
+          <groupId>com.capgemini</groupId>
+          <artifactId>cobigen-templates-XYZ</artifactId>
+          <version>VERSION-YOU-LIKE</version>
+        </dependency>
+      </dependencies>
+      ...
+    </plugin>
+  </plugins>
 </build>
 ```
 +
@@ -91,30 +91,30 @@ Using the following configuration you will be able to customize your generation 
 .Example for a simple build configuration
 ```xml
 <build>
-    <plugins>
-        <plugin>
-            ...
-            <configuration>
-                <destinationRoot>${basedir}</destinationRoot>
-                <inputPackages>
-                    <inputPackage>package.to.be.used.as.input</inputPackage>
-                </inputPackages>
-                <inputFiles>
-                    <inputFile>path/to/file/to/be/used/as/input</inputFile>
-                </inputFiles>
-                <increments>
-                    <increment>IncrementID</increment>
-                </increments>
-                <templates>
-                    <template>TemplateID</template>
-                </templates>
-                <forceOverride>false</forceOverride>
-            </configuration>
-            ...
-        </plugin>
-    </plugins>
+  <plugins>
+    <plugin>
+       ...
+      <configuration>
+        <destinationRoot>${basedir}</destinationRoot>
+        <inputPackages>
+          <inputPackage>package.to.be.used.as.input</inputPackage>
+        </inputPackages>
+        <inputFiles>
+          <inputFile>path/to/file/to/be/used/as/input</inputFile>
+        </inputFiles>
+        <increments>
+          <increment>IncrementID</increment>
+        </increments>
+        <templates>
+          <template>TemplateID</template>
+        </templates>
+        <forceOverride>false</forceOverride>
+      </configuration>
+        ...
+    </plugin>
+  </plugins>
 </build>
-``` 
+```
 
 == Plugin Injection Since v3
 
@@ -127,7 +127,7 @@ Since version 3.0.0, the link:cobigen-core_configuration#plugin-mechanism[plug-i
     <plugin>
       <groupId>com.capgemini</groupId>
       <artifactId>cobigen-maven-plugin</artifactId>
-      <version>${pluginVersion}</version>
+      <version>VERSION-YOU-LIKE</version>
       <executions>
         ...
       </executions>
