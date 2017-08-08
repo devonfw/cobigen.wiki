@@ -7,8 +7,6 @@ The generation can create a full Angular4 client using the oasp4js-application-t
 
 You have to have into account that the TypeScript merging using CobiGen needs Node 6 or higher to be installed at your machine.
 
-= Getting ready
-
 == Step 1: Angular4 workspace
 
 Copy from workspaces\examples of your DevonFW distribution the oasp4js-application-template folder into the root of your oasp4j project parent folder.
@@ -50,15 +48,15 @@ Before begin the generation, import the CobiGen_templates project included at yo
 
 The project has the templates for the Sencha Client and Sencha Architect project generation.
 
-= Generating
+== Generating
 
-== Input
+=== Input
 
 The input file for the generation must be the *Eto* file because is the object transferred between the server and the client.
 
 image:images/howtos/senchacligen/devon_guide_cobigen9c_sencha_app_gen.png[CobiGen Menu,width="450",link="images/howtos/senchacligen/devon_guide_cobigen9c_sencha_app_gen.png"]
 
-== Wizard
+=== Wizard
 
 If the templates are imported at the Eclipse workspace, and the input file is an *Eto*, the wizard will open, this increments can be chosen:
 
@@ -68,7 +66,7 @@ If the templates are imported at the Eclipse workspace, and the input file is an
 For the first time generation, the APPNAME_architect_project folder will be created at the root of the origin project with all the folders and files generated. After that, all the next generations will be merged at thus folders.
 
 
-= Deploying
+=== Deploying
 
 * To deploy the Sencha Client App:
 
