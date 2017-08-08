@@ -1,7 +1,7 @@
 :toc:
 toc::[]
 
-= CobiGen - Java Plug-in
+= Java Plug-in
 The CobiGen Java Plug-in comes with a new input reader for java artifacts, new java related trigger and matchers, as well as a merging mechanism for Java sources.
 
 == Trigger extension
