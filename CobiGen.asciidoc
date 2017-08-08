@@ -27,7 +27,7 @@ This document contains the documentation of the CobiGen core module as well as a
 * Steffen Holzer <steffen.holzer@capgemini.com>
 * Ruben Diaz Martinez <ruben.diaz-martinez@capgemini.com>
 * Fabian Kreis <fabian.kreis@capgemini.com>
-* Lukas Görlach <lukas.goerlach@capgemini.com>
+* Lukas Goerlach <lukas.goerlach@capgemini.com>
 * Marco Rose <marco.rose@capgemini.com>
 
 :leveloffset: 2
@@ -65,6 +65,10 @@ include::cobigen-textmerger[]
 include::cobigen-senchaplugin[]
 
 include::cobigen-jsonplugin[]
+
+include::cobigen-tsplugin[]
+
+include::cobigen-htmlplugin[]
 
 :leveloffset: 0
 == Maven Build Plug-in
