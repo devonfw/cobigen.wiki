@@ -122,7 +122,7 @@ Since version 3.0.0, the link:cobigen-core_configuration#plugin-mechanism[plug-i
 
 .Example of a full configuration including plug-ins
 ```xml
- <build>
+<build>
     <plugins>
       <plugin>
         <groupId>com.capgemini</groupId>
@@ -160,7 +160,7 @@ Since version 3.0.0, the link:cobigen-core_configuration#plugin-mechanism[plug-i
 
 . A complete maven configuration example
 ```
- <build>
+<build>
     <plugins>
       <plugin>
         <groupId>com.capgemini</groupId>
