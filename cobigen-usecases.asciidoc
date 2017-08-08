@@ -50,7 +50,7 @@ Person person = new PersonBuilder()
                 .birthyear(1909)
                 .address(
                     new AddressBuilder().postcode("22222")
-                        .city("Hamburg").street("Lübecker Str. 123")
+                        .city("Hamburg").street("Luebecker Str. 123")
                         .createNew())
                 .addChild(
                     new PersonBuilder()[...].createNew()).createNew();
