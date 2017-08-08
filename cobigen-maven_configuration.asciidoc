@@ -116,10 +116,11 @@ Using the following configuration you will be able to customize your generation 
 </build>
 ``` 
 
-== Additions Since v3
+== Plugin Injection Since v3
 
 Since version 3.0.0, the link:cobigen-core_configuration#plugin-mechanism[plug-in mechanism] has changed to support modular releases of the CobiGen plug-ins. Therefore, you need to add all plug-ins to be used for generation. Take the following example to get the idea:
 
+.Example of a full configuration including plug-ins
 ```xml
  <build>
     <plugins>
@@ -127,6 +128,44 @@ Since version 3.0.0, the link:cobigen-core_configuration#plugin-mechanism[plug-i
         <groupId>com.capgemini</groupId>
         <artifactId>cobigen-maven-plugin</artifactId>
         <version>${pluginVersion}</version>
+        <executions>
+          ...
+        </executions>
+        <configuration>
+          ...
+        </configuration>
+        <dependencies>
+          <dependency>
+            <groupId>com.capgemini</groupId>
+            <artifactId>cobigen-templates-oasp4j</artifactId>
+            <version>2.0.0</version>
+          </dependency>
+          <dependency>
+            <groupId>com.capgemini</groupId>
+            <artifactId>cobigen-tempeng-freemarker</artifactId>
+            <version>1.0.0</version>
+          </dependency>
+          <dependency>
+            <groupId>com.capgemini</groupId>
+            <artifactId>cobigen-javaplugin</artifactId>
+            <version>1.6.0</version>
+          </dependency>
+        </dependencies>
+      </plugin>
+    </plugins>
+  </build>
+```
+
+== A full example
+
+. A complete maven configuration example
+```
+ <build>
+    <plugins>
+      <plugin>
+        <groupId>com.capgemini</groupId>
+        <artifactId>cobigen-maven-plugin</artifactId>
+        <version>3.0.0</version>
         <executions>
           <execution>
             <id>generate</id>
@@ -137,7 +176,13 @@ Since version 3.0.0, the link:cobigen-core_configuration#plugin-mechanism[plug-i
           </execution>
         </executions>
         <configuration>
-          ...
+          <inputFiles>
+            <inputFile>src/main/java/io/github/devonfw/cobigen/generator/dataaccess/api/InputEntity.java</inputFile>
+          </inputFiles>
+          <increments>
+            <increment>dataaccess_infrastructure</increment>
+            <increment>daos</increment>
+          </increments>
         </configuration>
         <dependencies>
           <dependency>
