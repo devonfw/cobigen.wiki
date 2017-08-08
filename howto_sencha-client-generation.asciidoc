@@ -42,7 +42,7 @@ image::images/howtos/senchacligen/devon_guide_cobigen9_sencha_app_gen.png[link="
 
 Refresh your OASP4J project (F5).
 
-=== Step 3 - Adapt Configuration Files
+== Step 3 - Adapt Configuration Files
 
 Edit Config.js and ConfigDevelopment.js to configure the endpoint where the ajax calls have to be made. ConfigDevelopment overrides the values in Config.js but it is skipped when doing production builds. 
 
@@ -50,11 +50,11 @@ During development you will be deploying client and server code independently, t
 
 To enable this and avoid getting cross domain browser errors you have to enable CORS on the server side.
 
-=== Step 4 - Import CobiGen Templates
+== Step 4 - Import CobiGen Templates
 
 Before we start generating, import the `CobiGen_Templates` project already part of your DevonFW distribution into your Eclipse workspace. The project includes the templates for the Sencha Client and Sencha Architect project generation.
 
-=== Step 5 - Generate
+== Step 5 - Generate
 
 . *Select the input file*
 +
@@ -73,7 +73,7 @@ If the templates are imported at the Eclipse workspace, and the input file is an
 For the first time generation, the APPNAME_architect_project folder will be created at the root of the origin project with all the folders and files generated. After that, all the next generations will be merged at thus folders.
 
 
-=== Step 6 - Run your Application
+== Step 6 - Run your Application
 
 . Run your application by executing `sencha app watch`.
 . Open the Sencha Architect Project by just double clicking on the `.xds` file or by opening it within the Sencha Architect application menu.
