@@ -1,7 +1,7 @@
 :toc:
 toc::[]
 
-= CobiGen - Sencha Plug-in
+= Sencha Plug-in
 The sencha Merger Plug-in enables merging result ExtJS files to existing ones.
 This plug-in is used for generate an ExtJS 6 client with all CRUD functionalities enabled.
 The plug-in also generates de i18n files just appending at the end of the word the `ES` or `EN` suffixes, to put into

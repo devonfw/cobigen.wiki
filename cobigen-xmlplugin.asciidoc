@@ -1,7 +1,7 @@
 :toc:
 toc::[]
 
-= CobiGen - XML Plug-in
+= XML Plug-in
 The CobiGen XML Plug-in comes with an input reader for xml artifacts, xml related trigger and matchers and provides different merge mechanisms for XML result documents.
 
 == Trigger extension
