@@ -6,8 +6,7 @@ toc::[]
 Create a new issue with the following markdown contents for each release of any plugin/module containing the following tasks to be performed on release:
 
 .*Template for release tasks (markdown)*
-[source]
-----
+```markdown
 
  **Release tasks:**
 ***1. Preparation***
@@ -17,14 +16,14 @@ Create a new issue with the following markdown contents for each release of any 
 * [] Check/Update documentation according to changelog to be released
   * [] especially update version number of module to be released [here](https://github.com/devonfw/tools-cobigen/wiki/CobiGen)
   * [] Update the wiki submodule and commit the latest version to target the updated release version of the wiki 
-    ```
+    \```
     cd cobigen-documentation/tools-cobigen.wiki
     git pull origin master
     cd ..
     git add tools-cobigen.wiki
     git commit -m"#<releaseIssueNo> update docs"
     git push
-    ```
+    \```
   * [] Check branch build to not fail in production line https://devon.s2-eu.capgemini.com/
 
 ***2. Merging / Review***
@@ -51,17 +50,17 @@ Create a new issue with the following markdown contents for each release of any 
 ***4. Deployment***
 * [] Close eclipse IDE
 * [] In case of non-eclipse component (for cobigen-core, just execute first line): 
-  ```
+  \```
   mvn clean deploy
   mvn clean package bundle:bundle -Pp2Bundle -Dmaven.test.skip=true
   mvn install bundle:bundle -Pp2Bundle p2:site -Dmaven.test.skip=true
   mvn install -Pstable -Dmaven.test.skip=true
-  ```
+  \```
 * [] In case of eclipse plug-in release: 
-  ```
+  \```
   cd cobigen-eclipse
   mvn clean install -PuploadRelease
-  ```
+  \```
 * [] Check the update site `http://de-mucevolve02/files/cobigen/updatesite/stable/` by installing/updating it once to an eclipse distribution.
 * [] Assure, that everything is committed and the working copy is clean
 * [] Create a tag according to the naming conventions
@@ -73,4 +72,4 @@ Create a new issue with the following markdown contents for each release of any 
 * [] Create new Milestone (minor version update)
 * [] increase version on dev branch to next minor version + SNAPSHOT
 * [] Push
-----
+```
