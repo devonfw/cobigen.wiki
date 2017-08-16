@@ -11,7 +11,7 @@ This document contains the documentation of the CobiGen core module as well as a
 
 ---
 
-* CobiGen v4.0.0
+* CobiGen v4.1.0
 * Cobigen - Java Plug-in v1.5.0
 * CobiGen - XML Plug-in v3.0.0
 * CobiGen - Property Plug-in v1.1.1
@@ -26,6 +26,7 @@ This document contains the documentation of the CobiGen core module as well as a
 * Malte Brunnlieb <malte.brunnlieb@capgemini.com>
 * Steffen Holzer <steffen.holzer@capgemini.com>
 * Ruben Diaz Martinez <ruben.diaz-martinez@capgemini.com>
+* Joerg Hohwiller <joerg.hohwiller@capgemini.com>
 * Fabian Kreis <fabian.kreis@capgemini.com>
 * Lukas Goerlach <lukas.goerlach@capgemini.com>
 * Marco Rose <marco.rose@capgemini.com>
