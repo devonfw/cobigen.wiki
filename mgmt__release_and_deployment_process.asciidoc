@@ -6,6 +6,7 @@ toc::[]
 Create a new issue with the following markdown contents for each release of any plugin/module containing the following tasks to be performed on release:
 
 .*Template for release tasks (markdown)*
+[source]
 ----
 
  **Release tasks:**
