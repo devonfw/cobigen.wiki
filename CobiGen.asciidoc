@@ -71,12 +71,12 @@ include::cobigen-tsplugin[]
 include::cobigen-htmlplugin[]
 
 :leveloffset: 0
-== Maven Build Plug-in
+== Maven Build Integration
 :leveloffset: 2
 include::cobigen-maven_configuration[]
 
 :leveloffset: 0
-== Eclipse Plug-in
+== Eclipse Integration
 :leveloffset: 2
 include::cobigen-eclipse_installation[]
 
