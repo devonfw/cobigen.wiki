@@ -369,3 +369,12 @@ toc::[]
 | updated | ts-merger | 2.0.0 | | 
 | removed| rhino | | | 
 |=============================================
+
+=== cobigen-tempeng-freemarker-plugin v1.0.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| added | cobigen-core-api | 4.1.0 |  | 
+| added | freemarker | 2.3.23 | Apache Software License 2.0 | http://freemarker.org/docs/app_license.html
+| added | Jaxen | 1.1.4 | "Apache-style open source license" | http://jaxen.codehaus.org/license.html
+|=============================================
