@@ -11,7 +11,7 @@ This document contains the documentation of the CobiGen core module as well as a
 
 ---
 
-* CobiGen v4.0.0
+* CobiGen v4.1.0
 * Cobigen - Java Plug-in v1.5.0
 * CobiGen - XML Plug-in v3.0.0
 * CobiGen - Property Plug-in v1.1.1
