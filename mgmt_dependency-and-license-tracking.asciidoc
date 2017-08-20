@@ -378,3 +378,21 @@ toc::[]
 | added | freemarker | 2.3.23 | Apache Software License 2.0 | http://freemarker.org/docs/app_license.html
 | added | Jaxen | 1.1.4 | "Apache-style open source license" | http://jaxen.codehaus.org/license.html
 |=============================================
+
+=== cobigen-eclipse v3.0.0
+
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| updated | cobigen-core | 4.1.0 |  | 
+| added | cobigen-javaplugin-model | 1.0.0 |  | 
+| removed | cobigen-jsonplugin |  |  | 
+| removed | cobigen-javaplugin |  |  | 
+| removed | cobigen-senchaplugin |  |  | 
+| removed | cobigen-htmlplugin |  |  | 
+| removed | cobigen-propertyplugin |  |  | 
+| removed | cobigen-textmerger |  |  | 
+| removed | cobigen-tsplugin | | |
+| removed | cobigen-xmlplugin | | |
+| removed | cobigen-tempeng-freemarkerplugin | | |
+|=============================================
