@@ -396,3 +396,10 @@ toc::[]
 | removed | cobigen-xmlplugin | | |
 | removed | cobigen-tempeng-freemarkerplugin | | |
 |=============================================
+
+=== cobigen-xmlplugin v3.1.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| updated | cobigen-core | 4.1.0 |  | 
+|=============================================
