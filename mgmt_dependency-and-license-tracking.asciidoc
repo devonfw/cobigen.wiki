@@ -365,8 +365,10 @@ toc::[]
 [options="header"]
 |=============================================
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
-| updated | cobigen-core | 4.1.0 |  | 
+| removed | cobigen-core | | |
+| updated | cobigen-core-api | v4.1.0 | |
 | updated | ts-merger | 2.0.0 | | 
+| updated | beautify | 1.6.14 | |
 | removed| rhino | | | 
 |=============================================
 
@@ -401,7 +403,8 @@ toc::[]
 [options="header"]
 |=============================================
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
-| updated | cobigen-core | 4.1.0 |  | 
+| removed | cobigen-core | | |
+| updated | cobigen-core-api | v4.1.0 | |
 |=============================================
 
 === cobigen-maven v3.0.0
@@ -421,6 +424,14 @@ toc::[]
 |=============================================
 
 === cobigen-propertyplugin v1.2.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| removed | cobigen-core | | |
+| updated | cobigen-core-api | v4.1.0 | |
+|=============================================
+
+=== cobigen-textmerger v1.2.0
 [options="header"]
 |=============================================
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
