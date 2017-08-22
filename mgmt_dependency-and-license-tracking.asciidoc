@@ -403,3 +403,19 @@ toc::[]
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
 | updated | cobigen-core | 4.1.0 |  | 
 |=============================================
+
+=== cobigen-maven v3.0.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| updated | cobigen-core | 4.1.0 |  | 
+| removed | cobigen-jsonplugin |  |  | 
+| removed | cobigen-javaplugin |  |  | 
+| removed | cobigen-senchaplugin |  |  | 
+| removed | cobigen-htmlplugin |  |  | 
+| removed | cobigen-propertyplugin |  |  | 
+| removed | cobigen-textmerger |  |  | 
+| removed | cobigen-tsplugin | | |
+| removed | cobigen-xmlplugin | | |
+| removed | cobigen-tempeng-freemarkerplugin | | |
+|=============================================
