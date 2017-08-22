@@ -16,7 +16,7 @@ This document contains the documentation of the CobiGen core module as well as a
 * CobiGen - XML Plug-in v3.1.0
 * CobiGen - TypeScript Plug-in v1.1.0
 * CobiGen - Property Plug-in v1.2.0
-* CobiGen - Text Merger v1.1.0
+* CobiGen - Text Merger v1.2.0
 * CobiGen - Sencha Plug-in v1.0.0
 * CobiGen - JSON Plug-in v1.1.0
 * CobiGen - HTML Plug-in v1.0.0
