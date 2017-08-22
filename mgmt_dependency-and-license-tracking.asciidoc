@@ -424,5 +424,6 @@ toc::[]
 [options="header"]
 |=============================================
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
-| updated | cobigen-core | v4.1.0 | |
+| removed | cobigen-core | | |
+| updated | cobigen-core-api | v4.1.0 | |
 |=============================================
