@@ -447,3 +447,12 @@ toc::[]
 | updated | cobigen-core-api | v4.1.0 | |
 | added | commons-io | 2.4 | Apache License 2.0 | https://commons.apache.org/proper/commons-io/
 |=============================================
+
+
+=== cobigen-jsonplugin v1.2.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| removed | cobigen-core | | |
+| updated | cobigen-core-api | v4.1.0 | |
+|=============================================
