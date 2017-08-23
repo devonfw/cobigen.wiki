@@ -7,7 +7,6 @@
 
 ==== HowTo's
 * link:howto_sencha-client-generation[EXT JS Client Generation]
-* link:howto_sencha-architect-project-generation[Sencha Architect project Generation]
 * link:howto_angular-client-generation[Angular Client Generation]
 
 === Configuration
