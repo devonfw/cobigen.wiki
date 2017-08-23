@@ -142,7 +142,7 @@ To get an intuition of the idea, the following will intially describe the first 
 <?xml version="1.0" encoding="UTF-8"?>
 <templatesConfiguration xmlns="http://capgemini.com" 
                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-                        version="1.0">
+                        version="1.0" templateEngine="FreeMarker">
     <templates>
             ...
     </templates>
