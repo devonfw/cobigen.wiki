@@ -38,10 +38,10 @@ This document contains the documentation of the CobiGen core module as well as a
 :leveloffset: 0
 include::Guide-to-the-Reader[]
 
-:leveloffset: 0
+:leveloffset: 2
 :toc:
 
-:leveloffset: 1
+:leveloffset: 0
 include::Home[]
 
 include::mgmt_license-agreement[]
