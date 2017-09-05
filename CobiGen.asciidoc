@@ -35,6 +35,7 @@ This document contains the documentation of the CobiGen core module as well as a
 
 :leveloffset: 2
 [preface]
+:leveloffset: 0
 include::Guide-to-the-Reader[]
 
 :leveloffset: 0
