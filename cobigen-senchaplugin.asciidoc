@@ -188,7 +188,7 @@ image:images/howtos/sencha-json-plugins/01_ast.png[AST,width="450",link="images/
 Is important to notice that the plugin is specific for EXT JS code
 =======
 
-=== 1. Getting the AST's
+=== Getting the AST
 
 First of all, a node visitor must be extended from the `NodeVisitor` interface from Rhino.
 The node visitor must override the method called visit that defines which nodes and
@@ -227,7 +227,7 @@ Calling the parser for the base and the patch strings will result on the respect
 SenchaNodeVisitor nodesBase = parseAst(nodeBase, baseString, file, env);
 SenchaNodeVisitor nodesPatch = parseAst(nodePatch, patch, patch, env);
 
-=== 2. Merging the AST's
+=== Merging the ASTs
 
 Actually, the merger only merge the second attribute of the Ext.define function. So, the merging will
 be performed on the ObjectLiteral stored on the respective base and patch node visitors
@@ -252,7 +252,7 @@ private void handleConflictOverride(ObjectLiteral nodesBase, AstNode patchValue,
     }
 }
 
-=== 3. Outputting
+=== Pretty Printing
 
 Having the resultant AST and using the JSBeutify script the source es returned as string with format:
 
