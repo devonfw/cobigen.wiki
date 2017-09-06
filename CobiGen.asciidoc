@@ -41,7 +41,7 @@ include::Guide-to-the-Reader[]
 :leveloffset: 2
 :toc:
 
-:leveloffset: 0
+:leveloffset: 1
 include::Home[]
 
 include::mgmt_license-agreement[]
