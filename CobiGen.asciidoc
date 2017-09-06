@@ -34,6 +34,7 @@ This document contains the documentation of the CobiGen core module as well as a
 * Lukas Goerlach <lukas.goerlach@capgemini.com>
 * Marco Rose <marco.rose@capgemini.com>
 
+[preface]
 include::Guide-to-the-Reader[]
 
 :leveloffset: 2
