@@ -12,7 +12,7 @@ It is discouraged to have `cobigen-core` dependencies ar runtime, except for `co
 
 == Plugin Activator
 
-Each plug-in has to have an plug-in activator class implementing the interface `GeneratorPluginActivator` from the core-api. This class will be used to load the plug-in using the PluginRegistry as explained link:Core-Development#3-2-loadplugin[here]. This class implements two methods:
+Each plug-in has to have an plug-in activator class implementing the interface `GeneratorPluginActivator` from the core-api. This class will be used to load the plug-in using the PluginRegistry as explained link:cobigen-core_development#loadplugin[here]. This class implements two methods:
 
 . `bindMerger()` -> returns a mapping of merge strategies and its implementation to be registered.
 . `bindTriggerInterpreter()`-> returns the trigger interpreters to be provided by this plug-in.
