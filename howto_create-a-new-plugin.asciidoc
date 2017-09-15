@@ -56,7 +56,7 @@ The methods to be implemented by the input reader of the new sub plugin are:
 === Model Constants
 
 The Input reader will create a model for FreeMarker. A Freemarker model must
-have variables to use them at the `.ftl` template file. Refer to https://github.com/devonfw/tools-cobigen/wiki/cobigen-javaplugin#java-input-reader[Java Model] to see the FreeMarker model example for java input files.
+have variables to use them at the `.ftl` template file. Refer to link:cobigen-javaplugin#java-input-reader[Java Model] to see the FreeMarker model example for java input files.
 
 === Registering the Input Reader
 
