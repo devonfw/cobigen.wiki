@@ -3,7 +3,7 @@ toc::[]
 
 = Implementing a new Plug-in
 
-New plug-ins can implement an input reader, a merger, a matcher, a trigger interpreter, and/or a template engine as explained link:Core-Development#3-1-mergers-matchers-trigger-interpreters-and-input-readers-provisional-title[here].
+New plug-ins can implement an input reader, a merger, a matcher, a trigger interpreter, and/or a template engine as explained link:cobigen-core_development#3-1-mergers-matchers-trigger-interpreters-and-input-readers-provisional-title[here].
 TODO: dead link + please adapt all links to the upper syntax to be compliant with the document generation.
 
 [NOTE]
