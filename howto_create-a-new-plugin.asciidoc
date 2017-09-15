@@ -63,7 +63,7 @@ have variables to use them at the `.ftl` template file. Refer to https://github.
 The input reader is an object that can be retrieved using the correspondent get
  method of the trigger interpreter object. The trigger interpreter object is
  loaded at the eclipse plug-in using the load plug-in method explained
- https://github.com/devonfw/tools-cobigen/wiki/Core-Development#2-2-loadplugin[here].
+ link:cobigen-core_development#loadplugin[here].
  That way, when the core needs the input reader, only needs to call that `getInputReader` method.
 
 == Adding Matcher
