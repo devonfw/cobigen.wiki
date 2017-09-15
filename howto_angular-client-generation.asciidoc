@@ -27,10 +27,5 @@ yarn
 
 This will start the installation of all node packages needed by the project into the node_modules folder.
 
-
-
-image::images/howtos/senchacligen/devon_guide_cobigen9_sencha_app_gen.png[link="images/howtos/senchacligen/devon_guide_cobigen9_sencha_app_gen.png"]
-
-
 Refresh your OASP4J project (F5).
 // TODO
