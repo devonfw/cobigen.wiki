@@ -165,7 +165,7 @@ First of all, run your Oasp4J java server by right clicking over SpringBootApp.j
 
 image::images/howtos/angular4-gen/ng4gen_4.png[Starting SpringBoot,width="450"link="images/howtos/angular4-gen/ng4gen_4.png"]
 
-Once the the server is running, open a Devon console at the oasp4js-application-template directory and run:
+Once the the server is running, open a Devon console at the output directory defined previously and run:
 
 [source, cmd]
 ng serve -o
