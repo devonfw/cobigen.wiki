@@ -3,7 +3,7 @@ toc::[]
 
 = Angular4 Client Generation
 
-The generation can create a full Angular4 client using the oasp4js-application-template package located at workspaces/examples folder of the distribution. For more details about this package, please refer link:https://github.com/oasp/oasp4js-application-template[here, window="_blank"].
+The generation can create a full Angular4 client using the oasp4js-application-template package located at workspaces/examples folder of the distribution. For more details about this package, please refer link:https://github.com/oasp/oasp4js-application-template[here].
 
 You have to have into account that the TypeScript merging using CobiGen needs Node 6 or higher to be installed at your machine.
 
