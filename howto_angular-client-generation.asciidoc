@@ -140,7 +140,7 @@ image::images/howtos/angular4-gen/ng4gen_6.png[APP SideMenu,width="450"link="ima
 
 == Step 5: Running
 
-First of all, run your Oasp4J java server by right clicking over SpringBootApp.java Run As -> Java Application. This will start to run the SpringBoot server. Once you see the Started SprinbBoot in XX seconds, the backend is running.
+First of all, run your Oasp4J java server by right clicking over SpringBootApp.java Run As -> Java Application. This will start to run the SpringBoot server. Once you see the Started SpringBoot in XX seconds, the backend is running.
 
 image::images/howtos/angular4-gen/ng4gen_4.png[Starting SpringBoot,width="450"link="images/howtos/angular4-gen/ng4gen_4.png"]
 
