@@ -156,7 +156,7 @@ http://localhost:4200
 
 image::images/howtos/angular4-gen/ng4gen_5.png[Running Angular4 app,width="450"link="images/howtos/angular4-gen/ng4gen_5.png"]
 
-
+Once finished, the browser will open automatically at the previous localhost URL showing the Angular4 application, using the credentials set at the OASP4J java server you will be able to access.
 
 
 
