@@ -16,7 +16,9 @@ npm install -g yarn
 
 == Angular4 workspace
 
-Copy from workspaces\examples of your DevonFW distribution the oasp4js-application-template folder into the root of your oasp4j project parent folder.
+The output of the genberation can be defined editing the __cobigen.properties__ file located at crud_angular_client_app/templates folder of the CobiGen_Templates project.
+
+By default, the output path would be into the __oasp4js-application-template__ folder at the root of the oasp4j project parent folder: 
 
 ----
 root/
@@ -25,6 +27,13 @@ root/
    |- core/
    |- server/
 ----
+
+However, this path can be changed, for example to __src/main/client__ folder of the OASP4J project:
+
+[source, txt]
+relocate: ./src/main/client/${cwd}
+
+Once the output path is chosen, copy the files of link:https://github.com/oasp/oasp4js-application-template[OASP4JS-APPLICATION-TEMPLATE] repository into this output path. 
 
 == Install Node dependencies
 
