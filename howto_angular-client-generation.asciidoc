@@ -7,14 +7,14 @@ The generation can create a full Angular4 client using the oasp4js-application-t
 
 You have to have into account that the TypeScript merging using CobiGen needs Node 6 or higher to be installed at your machine.
 
-== Pre-Requisites
+== Requisites
 
-Having installed yarn as global:
+Install yarn globally:
 
 [source, cmd]
 npm install -g yarn
 
-== Step 1: Angular4 workspace
+== Angular4 workspace
 
 Copy from workspaces\examples of your DevonFW distribution the oasp4js-application-template folder into the root of your oasp4j project parent folder.
 
@@ -26,7 +26,7 @@ root/
    |- server/
 ----
 
-== Step 2: Install Node dependencies
+== Install Node dependencies
 
 Open a terminal into oasp4js-application-template copied and just run the command:
 
@@ -35,7 +35,7 @@ yarn
 
 This will start the installation of all node packages needed by the project into the node_modules folder.
 
-== Step 3: Generating
+== Generating
 
 From an Eto object, right click, CobiGen -> Generate will show the CobiGen wizard relative to client generation:
 
@@ -54,7 +54,7 @@ As we done on other generations, we click Next to choose which fields to include
 
 image::images/howtos/angular4-gen/ng4gen_3.png[CobiGen Client Generation Wizard 3,width="450"link="images/howtos/angular4-gen/ng4gen_3.png"]
 
-== Step 4: Routing
+== Routing
 
 Due to the nature of the TypeScript merger, currently is not possible to merge properly the array of paths objects of the routings at app.routing.ts file so, this modification should be done by hand on this file. However, the import related to the new component generated is added.
 
@@ -138,7 +138,7 @@ export const routing = RouterModule.forRoot(appRoutes);
 
 image::images/howtos/angular4-gen/ng4gen_6.png[APP SideMenu,width="450"link="images/howtos/angular4-gen/ng4gen_6.png"]
 
-== Step 5: Running
+== Running
 
 First of all, run your Oasp4J java server by right clicking over SpringBootApp.java Run As -> Java Application. This will start to run the SpringBoot server. Once you see the Started SpringBoot in XX seconds, the backend is running.
 
