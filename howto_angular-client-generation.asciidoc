@@ -11,12 +11,13 @@ You have to have into account that the TypeScript merging using CobiGen needs No
 
 Copy from workspaces\examples of your DevonFW distribution the oasp4js-application-template folder into the root of your oasp4j project parent folder.
 
-[filetree]
-* root/
-** oasp4js-application-template/
-** oasp4j-project-parent/
-*** core/
-*** server/
+----
+root/
+ |- oasp4js-application-template/
+ |- oasp4j-project-parent/
+   |- core/
+   |- server/
+----
 
 == Step 2: Install Node dependencies
 
