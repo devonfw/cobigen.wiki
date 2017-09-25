@@ -43,10 +43,98 @@ image::images/howtos/angular4-gen/ng4gen_1.png[CobiGen Client Generation Wizard,
 
 Check all the increments realtive to Angular:
 
-image::images/howtos/angular4-gen/ng4gen_2.png[CobiGen Client Generation Wizard2,width="450"link="images/howtos/angular4-gen/ng4gen_2.png"]
+image::images/howtos/angular4-gen/ng4gen_2.png[CobiGen Client Generation Wizard 2,width="450"link="images/howtos/angular4-gen/ng4gen_2.png"]
 
 [NOTE]
 =======
-The Angular OASP4J URL increment is only needed for the first generation however, checking it again on next generation will not cause any problem.
+The Angular OASP4J URL increment is only needed for the first generations however, checking it again on next generation will not cause any problem.
 =======
+
+As we done on other generations, we click Next to choose which fields to include at the generation or simply clicking Finish will start the generation.
+
+image::images/howtos/angular4-gen/ng4gen_3.png[CobiGen Client Generation Wizard 3,width="450"link="images/howtos/angular4-gen/ng4gen_3.png"]
+
+== Step 4: Routing
+
+Due to the nature of the TypeScript merger, currently is not possible to merge properly the array of paths objects of the routings at app.routing.ts file so, this modification should be done by hand on this file. However, the import related to the new component generated is added.
+
+This would be the file generated:
+[source, ts]
+import { Routes, RouterModule } from '@angular/router';
+import { LoginComponent } from './login/login.component';
+import { AuthGuard } from './shared/security/auth-guard.service';
+import { InitialPageComponent } from './initial-page/initial-page.component';
+import { HomeComponent } from './home/home.component';
+import { SampledatamanagementDataGridComponent } from ./sampledatamanagementdataGrid/sampledatamanagementdataGrid.component';
+//Routing array
+const appRoutes: Routes = [{
+    path: 'login',
+    component: LoginComponent
+}, {
+    path: 'home',
+    component: HomeComponent,
+    canActivate: [AuthGuard],
+    children: [{
+        path: '',
+        redirectTo: '/home/initialPage',
+        pathMatch: 'full',
+        canActivate: [AuthGuard]
+    }, {
+        path: 'initialPage',
+        component: InitialPageComponent,
+        canActivate: [AuthGuard]
+    }]
+}, {
+    path: '**',
+    redirectTo: '/login',
+    pathMatch: 'full'
+}];
+export const routing = RouterModule.forRoot(appRoutes);
+
+Adding into the children object the following, will add into the side menu the entry for the component generated:
+
+[source, ts]
+{
+    path: 'sampledatamanagementdataGrid',
+    component: SampledatamanagementDataGridComponent,
+    canActivate: [AuthGuard]
+} 
+
+[source, ts]
+import { Routes, RouterModule } from '@angular/router';
+import { LoginComponent } from './login/login.component';
+import { AuthGuard } from './shared/security/auth-guard.service';
+import { InitialPageComponent } from './initial-page/initial-page.component';
+import { HomeComponent } from './home/home.component';
+import { SampledatamanagementDataGridComponent } from ./sampledatamanagementdataGrid/sampledatamanagementdataGrid.component';
+//Routing array
+const appRoutes: Routes = [{
+    path: 'login',
+    component: LoginComponent
+}, {
+    path: 'home',
+    component: HomeComponent,
+    canActivate: [AuthGuard],
+    children: [{
+        path: '',
+        redirectTo: '/home/initialPage',
+        pathMatch: 'full',
+        canActivate: [AuthGuard]
+    }, {
+        path: 'initialPage',
+        component: InitialPageComponent,
+        canActivate: [AuthGuard]
+    }, {
+        path: 'sampledatamanagementdataGrid',
+        component: SampledatamanagementDataGridComponent,
+        canActivate: [AuthGuard]
+    }]
+}, {
+    path: '**',
+    redirectTo: '/login',
+    pathMatch: 'full'
+}];
+export const routing = RouterModule.forRoot(appRoutes);
+
+
 
