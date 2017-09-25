@@ -7,6 +7,13 @@ The generation can create a full Angular4 client using the oasp4js-application-t
 
 You have to have into account that the TypeScript merging using CobiGen needs Node 6 or higher to be installed at your machine.
 
+== Pre-Requisites
+
+Having installed yarn as global:
+
+[source, cmd]
+npm install -g yarn
+
 == Step 1: Angular4 workspace
 
 Copy from workspaces\examples of your DevonFW distribution the oasp4js-application-template folder into the root of your oasp4j project parent folder.
@@ -28,5 +35,18 @@ yarn
 
 This will start the installation of all node packages needed by the project into the node_modules folder.
 
-Refresh your OASP4J project (F5).
-// TODO
+== Step 3: Generating
+
+From an Eto object, right click, CobiGen -> Generate will show the CobiGen wizard relative to client generation:
+
+image::images/howtos/angular4-gen/ng4gen_1.png[CobiGen Client Generation Wizard,width="450"link="images/howtos/angular4-gen/ng4gen_1.png"]
+
+Check all the increments realtive to Angular:
+
+image::images/howtos/angular4-gen/ng4gen_2.png[CobiGen Client Generation Wizard2,width="450"link="images/howtos/angular4-gen/ng4gen_2.png"]
+
+[NOTE]
+=======
+The Angular OASP4J URL increment is only needed for the first generation however, checking it again on next generation will not cause any problem.
+=======
+
