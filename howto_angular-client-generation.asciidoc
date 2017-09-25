@@ -16,7 +16,9 @@ npm install -g yarn
 
 == Angular4 workspace
 
-The output of the genberation can be defined editing the __cobigen.properties__ file located at crud_angular_client_app/templates folder of the CobiGen_Templates project.
+The output of the generation can be defined editing the *__cobigen.properties__* file located at *__crud_angular_client_app/templates__* folder of the *__CobiGen_Templates__* project.
+
+image::images/howtos/angular4-gen/ng4gen_7.png[cobigen.properties file,width="450"link="images/howtos/angular4-gen/ng4gen_7.png"]
 
 By default, the output path would be into the __oasp4js-application-template__ folder at the root of the oasp4j project parent folder: 
 
@@ -32,6 +34,16 @@ However, this path can be changed, for example to __src/main/client__ folder of 
 
 [source, txt]
 relocate: ./src/main/client/${cwd}
+
+----
+root/
+ |- oasp4j-project-parent/
+   |- core/
+      |- src
+        |- main
+          |- client
+   |- server/
+----
 
 Once the output path is chosen, copy the files of link:https://github.com/oasp/oasp4js-application-template[OASP4JS-APPLICATION-TEMPLATE] repository into this output path. 
 
