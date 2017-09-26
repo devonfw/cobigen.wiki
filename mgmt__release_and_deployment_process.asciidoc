@@ -59,7 +59,7 @@ Create a new issue with the following markdown contents for each release of any 
 * [ ] In case of eclipse plug-in release: 
   \```
   cd cobigen-eclipse
-  mvn clean install -Pp2-upload-stable,p2-build-mars
+  mvn clean deploy -Pp2-upload-stable,p2-build-mars
   \```
 * [ ] Check the update site `http://de-mucevolve02/files/cobigen/updatesite/stable/` by installing/updating it once to an eclipse distribution.
 * [ ] Assure, that everything is committed and the working copy is clean
