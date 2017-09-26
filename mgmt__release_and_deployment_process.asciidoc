@@ -52,14 +52,14 @@ Create a new issue with the following markdown contents for each release of any 
 * [ ] In case of non-eclipse component (for cobigen-core, just execute first line): 
   \```
   mvn clean deploy
-  mvn clean package bundle:bundle -Pp2Bundle -Dmaven.test.skip=true
-  mvn install bundle:bundle -Pp2Bundle p2:site -Dmaven.test.skip=true
-  mvn install -Pstable -Dmaven.test.skip=true
+  mvn clean package bundle:bundle -Pp2-bundle -Dmaven.test.skip=true
+  mvn install bundle:bundle -Pp2-bundle p2:site -Dmaven.test.skip=true
+  mvn deploy -Pp2-upload-stable -Dmaven.test.skip=true
   \```
 * [ ] In case of eclipse plug-in release: 
   \```
   cd cobigen-eclipse
-  mvn clean install -PuploadRelease
+  mvn clean install -Pp2-upload-stable,p2-build-mars
   \```
 * [ ] Check the update site `http://de-mucevolve02/files/cobigen/updatesite/stable/` by installing/updating it once to an eclipse distribution.
 * [ ] Assure, that everything is committed and the working copy is clean
