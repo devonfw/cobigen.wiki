@@ -456,7 +456,7 @@ toc::[]
 | updated | cobigen-core-api | v4.1.0 | |
 |=============================================
 
-=== cobigen-openapiplugin v1.0.0
+=== cobigen-openapiplugin v1.0.1
 [options="header"]
 |=============================================
 |*Action* | *Dependency Name*  | *Version* |*License* | *URL*
