@@ -1,0 +1,162 @@
+:toc:
+toc::[]
+
+= OpenApi Plug-in
+
+The OpenApi Plug-in enables the support for Swagger files that follows the OpenApi 3.0 standard as input for CobiGen. Until now, CobiGen was though to follow a "code first" generation, with this plugin, now can follow too the "contract first" strategy
+
+* *Code First*
+** Generating from a file with code (Java/XML code in our case)
+* *Contract First*
+** Generation from a full definition file (Swagger in this case). This file contains all the information about entities, operations, etc...
+
+== Trigger Extensions
+
+The OpenApi Plug-in provides a new trigger for Swagger OpenApi 3.0 related inputs. It accepts different representations as inputs (see xref:openapi-input-reader[OpenApi input reader]) and provides additional matching and variable assignment mechanisms. The configuration in the `context.xml` for this trigger looks like this:
+
+* type 'openapi'
++
+.Example of a openapi trigger definition
+[source,xml]
+<trigger id="..." type="openapi" templateFolder="...">
+    ...
+</trigger>
++
+This trigger type enables OpenApi elements as inputs.
+
+=== Matcher type
+With the trigger you might define matchers, which restrict the input upon specific aspects:
+
+* type 'element' -> An object
+
+This trigger will be enabled if the element (Java Object) of the input file is and EntityDef (`value`). 
+
+=== ContainerMatcher type
+Additionally, the java plugin provides the ability to match packages (`containers`) as follows:
+
+* type 'element'
+
+The container matcher matches elements as Java Objects, in this case will be always an OpenApiFile object. (See link:cobigen-core_configuration#containermatcher-node[containerMatcher semantics] to get more information about containerMatchers itself.)
+
+
+=== VariableAssignment types
+Furthermore, it provides the ability to extract information from each input for further processing in the templates. The values assigned by variable assignments will be made available in template and the `destinationPath` of context.xml through the namespace `variables.<key>`. The OpenApi Plug-in currently provides two different mechanisms:
+
+* type 'constant' -> constant parameter
++
+[source,xml]
+<trigger id="..." type="openapi" templateFolder="...">
+    <containerMatcher type="element" value="OpenApiFile"/>
+    <matcher type="element" value="EntityDef">
+        <variableAssignment type="constant" key="rootPackage" value="com.capgemini.demo" />
+    </matcher>
+</trigger>
+
+This variable assignment assigns the value of the given regular expression group number to the given `key`.
+In this case, the constant type variableAssignment is used to specify the root package where the generate will place the files generated.
+
+* type 'property' -> property of the Java Object
++
+[source,xml]
+<trigger id="..." type="openapi" templateFolder="...">
+    <containerMatcher type="element" value="OpenApiFile"/>
+    <matcher type="element" value="EntityDef">
+        <variableAssignment type="property" key="entityName" value="name" />
+    </matcher>
+</trigger>
+
+This variable assignment assigns the `value` to the `key` as a constant.
+
+=== Full trigger configuration
+
+[source,xml]
+<trigger id="..." type="openapi" templateFolder="...">
+    <containerMatcher type="element" value="OpenApiFile">
+    <matcher type="element" value="EntityDef">
+        <variableAssignment type="constant" key="rootPackage" value="com.capgemini.demo" />
+        <variableAssignment type="property" key="component" value="componentName" />
+        <variableAssignment type="property" key="entityName" value="name" />
+    </matcher>
+</trigger>
+
+== OpenApi3 Input reader
+
+The Cobigen OpenApi Plug-in implements an input reader for OpenApi 3.0 files. The XML input reader will create the following object model for template creation:
+
+
+* *model* ('Map<String, Object>' :: common element structure)
+** *name* ('String' :: Name of the current Entity)
+** *componentName* ('String' :: name oif the component that entity belongs to)
+** *component* ('ComponentDef' :: Full definition of the component that entity belongs to)
+** *description* ('String' :: Description of the Entity)
+** *properties* ('List<PropertyDef>' :: String representation of the attribute's value)
+** *relationShips* ('List<RelationShip' :: String representation of the attribute's value)
+
+* *ComponentDef* ('Map<String, Object>' :: common element structure)
+** *paths* ('List<PathDef>' :: List of services for this component)
+
+-- TODO: update the descriptions
+
+* *PropertyDef* ('Map<String, Object>' :: common element structure)
+** *name* ('String' :: Name of the current Entity)
+** *type* ('String' :: name oif the component that entity belongs to)
+** *format* ('ComponentDef' :: Full definition of the component that entity belongs to)
+** *isCollection* ('String' :: Description of the Entity)
+** *isEntity* ('List<PropertyDef>' :: String representation of the attribute's value)
+** *sameComponent* ('List<RelationShip' :: String representation of the attribute's value)
+** *description* ('String' :: Description of the Entity)
+** *required* ('List<PropertyDef>' :: String representation of the attribute's value)
+** *constraints* ('List<RelationShip' :: String representation of the attribute's value)
+
+* *RelationShip* ('Map<String, Object>' :: common element structure)
+** *type* ('String' :: Name of the current Entity)
+** *entity* ('String' :: name oif the component that entity belongs to)
+** *sameComponent* ('ComponentDef' :: Full definition of the component that entity belongs to)
+** *unidirectional* ('String' :: Description of the Entity)
+
+* *PathDef* ('Map<String, Object>' :: common element structure)
+** *pathURI* ('String' :: Name of the current Entity)
+** *version* ('String' :: name oif the component that entity belongs to)
+** *operations* ('ComponentDef' :: Full definition of the component that entity belongs to)
+
+* *OperationDef* ('Map<String, Object>' :: common element structure)
+** *type* ('String' :: Name of the current Entity)
+** *parameters* ('String' :: name oif the component that entity belongs to)
+** *operationId* ('ComponentDef' :: Full definition of the component that entity belongs to)
+** *description* ('String' :: Description of the Entity)
+** *summary* ('List<PropertyDef>' :: String representation of the attribute's value)
+** *tags* ('List<RelationShip' :: String representation of the attribute's value)
+** *response* ('List<RelationShip' :: String representation of the attribute's value)
+
+* *ParameterDef* ('Map<String, Object>' :: common element structure)
+** *isSearchCriteria* ('String' :: Name of the current Entity)
+** *inPath* ('String' :: name oif the component that entity belongs to)
+** *inQuery* ('ComponentDef' :: Full definition of the component that entity belongs to)
+** *inHeader* ('String' :: Description of the Entity)
+** *mediaType* ('List<PropertyDef>' :: String representation of the attribute's value)
+
+* *ResponseDef* ('Map<String, Object>' :: common element structure)
+** *isArray* ('String' :: Name of the current Entity)
+** *isPaginated* ('String' :: name oif the component that entity belongs to)
+** *isEntity* ('ComponentDef' :: Full definition of the component that entity belongs to)
+** *isVoid* ('String' :: Description of the Entity)
+** *type* ('List<PropertyDef>' :: String representation of the attribute's value)
+** *format* ('List<RelationShip' :: String representation of the attribute's value)
+** *mediaType* ('List<RelationShip' :: String representation of the attribute's value)
+
+
+
+== Merger extensions
+
+This plugin only provides an input reader, there is no support for OpenApi merging. Nevertheless, the files generated from an OpenApi file will be Java, XML, JSON, TS, etc... so, 
+for each file to be generated defined at templates.xml, must set the mergeStartegy for the specific language (javamerge, javamerge_override, jsonmerge, etc...)
+
+[source,xml]
+<templates>
+    ...
+    <templateExtension ref="${variables.entityName}.java" mergeStrategy="javamerge"/>
+    ...
+    <templateExtension ref="${variables.entityName}dataGrid.component.ts" mergeStrategy="tsmerge"/>
+    ...
+    <templateExtension ref="en.json" mergeStrategy="jsonmerge"/>
+</templates>
