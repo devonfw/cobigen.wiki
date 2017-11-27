@@ -28,6 +28,7 @@
 * link:cobigen-jsonplugin[JSON Plug-in]
 * link:cobigen-htmlplugin[HTML Plug-in]
 * link:cobigen-tsplugin[TypeScript Plug-in]
+* link:cobigen-openapiplugin[TypeScript Plug-in]
 
 === CobiGen Development
 * link:mgmt_ide-setup-oomph[IDE-Setup with Oomph]
