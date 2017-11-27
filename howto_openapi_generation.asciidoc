@@ -6,7 +6,9 @@ toc::[]
 The Swagger file must follow the OpenApi 3.0 standard to be redeable by CobiGen, otherwise and error will be thrown.
 A full documentation about how to follow this standard can be founded link: https://swagger.io/docs/specification/about/[Swagger3 Docs].
 
-To be compatible with CobiGen and OASP4J, the Swagger file must follow some specific configurations. This configurations also allows to avoid redundant definitions as SearchCriterias and PaginatedList objects used at the services definitions.
+The Swagger file must be at the core folder of your OASP4J project.
+image:images/howtos/openapi-gen/openapi_howto1.png[Swagger at OASP4J Project, width="450",link="images/howtos/openapi-gen/openapi_howto1.png"]
+To be compatible with CobiGen and OASP4J, must follow some specific configurations. This configurations also allows to avoid redundant definitions as SearchCriterias and PaginatedList objects used at the services definitions.
 
 == Paths
 
