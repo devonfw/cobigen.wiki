@@ -8,6 +8,7 @@
 ==== HowTo's
 * link:howto_sencha-client-generation[EXT JS Client Generation]
 * link:howto_angular-client-generation[Angular Client Generation]
+* link:howto_openapi-generation[Generation From OpenApi3]
 
 === Configuration
 * link:cobigen-core_configuration[CobiGen Configuration]
