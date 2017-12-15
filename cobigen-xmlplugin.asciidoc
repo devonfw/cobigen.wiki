@@ -29,7 +29,7 @@ This trigger type enables xml documents as inputs.
     ...
 </trigger>
 +
-This trigger type enables xml documents as container inputs, which consists of several inputs.
+This trigger type enables xml documents as container inputs, which consists of several subdocuments.
 
 === Matcher types
 With the trigger you might define matchers, which restrict the input upon specific aspects:
