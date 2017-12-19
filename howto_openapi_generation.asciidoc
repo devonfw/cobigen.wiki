@@ -202,7 +202,6 @@ components:
         - name
     MoreData:
       x-component: moredatamanagement
-      x-skip: true
       type: object
       properties:
         example:
