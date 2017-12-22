@@ -11,7 +11,7 @@ The XML Plug-in provides a trigger for xml related inputs. It accepts xml docume
 
 * type 'xml'
 +
-.Example of a xml trigger definition
+.Example of a xml trigger definition.
 [source,xml]
 <trigger id="..." type="xml" templateFolder="...">
     ...
@@ -23,13 +23,29 @@ This trigger type enables xml documents as inputs.
 
 * type 'xpath'
 +
-.Example of a xpath trigger definition
+.Example of a xpath trigger definition.
 [source,xml]
 <trigger id="..." type="xpath" templateFolder="...">
     ...
 </trigger>
 +
 This trigger type enables xml documents as container inputs, which consists of several subdocuments.
+
+=== ContainerMatcher type
+A ContainerMatcher check if the input is a valid container.
+
+* xpath: type: 'xpath'
++
+.Example of a xml trigger definition with a nodename matcher.
+[source,xml]
+<trigger id="..." type="xml" templateFolder="...">
+    <containerMatcher type="xpath" value="./uml:Model//packagedElement[@xmi:type='uml:Class']">
+        ...
+    </matcher>
+</trigger>
++
+
+Before applying any Matcher, this containerMatcher checks if the XML file contais a node "uml:Model" with a childnode "packagedElement" which contains an attribute "xmi:type" with the value "uml:Class".
 
 === Matcher types
 With the trigger you might define matchers, which restrict the input upon specific aspects:
@@ -48,7 +64,7 @@ This trigger will be enabled if the root name of the declaring input document ma
 
 * xpath: type: 'xpath' -> matching a node with a xpath value
 +
-.Example of a xpath trigger definition with a xpath matcher
+.Example of a xpath trigger definition with a xpath matcher.
 [source,xpath]
 <trigger id="..." type="xml" templateFolder="...">
     <matcher type="xpath" value="/packagedElement[@xmi:type='uml:Class']">
@@ -56,7 +72,7 @@ This trigger will be enabled if the root name of the declaring input document ma
     </matcher>
 </trigger>
 +
-This trigger will be enabled if the XML file contains a node /packagedElement where the "xmi:type" property equals "uml:Class".
+This trigger will be enabled if the XML file contains a node "/packagedElement" where the "xmi:type" property equals "uml:Class".
 
 === VariableAssignment types
 Furthermore, it provides the ability to extract information from each input for further processing in the templates. The values assigned by variable assignments will be made available in template and the `destinationPath` of context.xml through the namespace `variables.<key>`. The XML Plug-in currently provides only one mechanism:
