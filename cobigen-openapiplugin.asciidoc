@@ -95,8 +95,6 @@ The Cobigen OpenApi Plug-in implements an input reader for OpenApi 3.0 files. Th
 * *ComponentDef* ('Map<String, Object>' :: common element structure)
 ** *paths* ('List<PathDef>' :: List of services for this component)
 
--- TODO: update the descriptions
-
 * *PropertyDef* ('Map<String, Object>' :: common element structure)
 ** *name* ('String' :: Name of the property)
 ** *type* ('String' :: type of the property)
@@ -107,6 +105,8 @@ The Cobigen OpenApi Plug-in implements an input reader for OpenApi 3.0 files. Th
 ** *description* ('String' :: Description of the property)
 ** *required* ('boolean' :: *true* if the proiperty is set as required)
 ** *constraints* ('Map<String, Object>')
+
+-- TODO: update the descriptions
 
 * *RelationShip* ('Map<String, Object>' :: common element structure)
 ** *type* ('String' :: Name of the current Entity)
