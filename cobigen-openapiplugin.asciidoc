@@ -136,13 +136,13 @@ The Cobigen OpenApi Plug-in implements an input reader for OpenApi 3.0 files. Th
 ** *mediaType* ('String' :: String representation of the attribute's value)
 
 * *ResponseDef* ('Map<String, Object>' :: common element structure)
-** *isArray* ('String' :: Name of the current Entity)
-** *isPaginated* ('String' :: name oif the component that entity belongs to)
-** *isEntity* ('ComponentDef' :: Full definition of the component that entity belongs to)
-** *isVoid* ('String' :: Description of the Entity)
-** *type* ('List<PropertyDef>' :: String representation of the attribute's value)
-** *format* ('List<RelationShip' :: String representation of the attribute's value)
-** *mediaType* ('List<RelationShip' :: String representation of the attribute's value)
+** *isArray* ('boolean' :: Name of the current Entity)
+** *isPaginated* ('boolean' :: name oif the component that entity belongs to)
+** *isEntity* ('boolean' :: Full definition of the component that entity belongs to)
+** *isVoid* ('boolean' :: Description of the Entity)
+** *type* ('String' :: String representation of the attribute's value)
+** *format* ('String' :: String representation of the attribute's value)
+** *mediaType* ('String' :: String representation of the attribute's value)
 
 
 
