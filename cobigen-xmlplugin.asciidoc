@@ -65,7 +65,7 @@ This trigger will be enabled if the root name of the declaring input document ma
 * xpath: type: 'xpath' -> matching a node with a xpath value
 +
 .Example of a xpath trigger definition with a xpath matcher.
-[source,xpath]
+[source,xml]
 <trigger id="..." type="xml" templateFolder="...">
     <matcher type="xpath" value="/packagedElement[@xmi:type='uml:Class']">
         ...
