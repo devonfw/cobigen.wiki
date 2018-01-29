@@ -7,7 +7,7 @@ This document contains the documentation of the CobiGen core module as well as a
 
 **Current versions:**
 
-* CobiGen - Eclipse Plug-in v3.0.1
+* CobiGen - Eclipse Plug-in v3.1.0
 * CobiGen - Maven Build Plug-in v3.1.0
 
 ---
