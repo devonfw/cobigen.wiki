@@ -21,7 +21,7 @@ This document contains the documentation of the CobiGen core module as well as a
 * CobiGen - Sencha Plug-in v1.1.0
 * CobiGen - JSON Plug-in v1.2.0
 * CobiGen - HTML Plug-in v1.1.0
-* CobiGen - Open API Plug-in v1.0.1
+* CobiGen - Open API Plug-in v1.0.2
 * CobiGen - FreeMaker Template Engine v1.0.0
 * CobiGen - Velocity Template Engine v1.0.0
 
