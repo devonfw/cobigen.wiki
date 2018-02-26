@@ -80,7 +80,7 @@ image:images/howtos/ide-setup-oomph/04_installer.png[Variable page of the instal
 .. `devonfw repository`: Uses the remote URI from above.
 . The Eclipse version you want to develop cobigen for. This is *not* the Eclipse version to be installed. When running integration tests for the CobiGen Eclipse Plugin this Eclipse version is launched.
 . Your Github user id.
-. Your Github user password. Be aware that this is stored in plain text! Moreover, if you use special characters as ! or % in your password, you need to escape them in the batch file. See http://www.robvanderwoude.com/escapechars.php for further information.
+. Your Github user password. Be aware that this is stored in plain text! Moreover, if you use special characters as for example ! or % in your password, you need to escape them in the batch file. See http://www.robvanderwoude.com/escapechars.php for further information.
 . Reveals all variables that can be setted. Activated by default. If not activated preset variables and variables with default values are hidden.
 
 The _Next_ button can only be used if *all* variables are set. Proceeding the installer opens the _Confirmation page_. All tasks needed for installation are shown here with all variables resolved. Only the tasks needed for the installation are activated. Tasks like _Project import_ are triggered at first startup of Eclipse.
