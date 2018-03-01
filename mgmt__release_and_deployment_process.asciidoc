@@ -53,12 +53,12 @@ Create a new issue with the following markdown contents for each release of any 
   \```
   mvn clean package bundle:bundle -Pp2-bundle -Dmaven.test.skip=true
   mvn install bundle:bundle -Pp2-bundle p2:site -Dmaven.test.skip=true
-  mvn deploy -Pp2-upload-stable -Dmaven.test.skip=true
+  mvn deploy -Pp2-upload-stable -Dmaven.test.skip=true -Dp2.upload=stable
   \```
 * [ ] In case of eclipse plug-in release: 
   \```
   cd cobigen-eclipse
-  mvn clean deploy -Pp2-build-stable,p2-upload-stable,p2-build-mars
+  mvn clean deploy -Pp2-build-stable,p2-upload-stable,p2-build-mars -Dp2.upload=stable
   \```
 * [ ] Check the update site `http://de-mucevolve02/files/cobigen/updatesite/stable/` by installing/updating it once to an eclipse distribution.
 * [ ] Assure, that everything is committed and the working copy is clean
