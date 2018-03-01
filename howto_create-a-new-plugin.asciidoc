@@ -186,6 +186,6 @@ mvn clean package bundle:bundle -Pp2-bundle
 # Uses the created bundle and builds a p2 update site for it. Do NOT use clean
 mvn install bundle:bundle -Pp2-bundle,p2-build-mars,p2-build-experimental p2:site
 # Uploades the p2 update site to the experimental repository. Do NOT use clean
-mvn deploy -Pp2-build-mars,p2-build-experimental
+mvn deploy -Pp2-build-mars,p2-build-experimental -Dp2.upload=experimental
 ```
 You need write access to the link:http://de-mucevolve02[iCSD Fileserver] configured (e.g in the CobiGen IDE via the `variables-customized` script).
