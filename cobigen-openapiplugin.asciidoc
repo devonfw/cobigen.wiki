@@ -79,7 +79,7 @@ This variable assignment assigns the `value` to the `key` as a constant.
     </matcher>
 </trigger>
 
-== OpenApi3 Input reader
+== Input reader
 
 The Cobigen OpenApi Plug-in implements an input reader for OpenApi 3.0 files. The XML input reader will create the following object model for template creation:
 
