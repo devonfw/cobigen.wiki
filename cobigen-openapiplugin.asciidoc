@@ -93,7 +93,7 @@ The 'property' variable assignment tries to find the property `value` of the ent
 The value is assigned to the `key`. The current properties that you will able to get are:
 
 .   `ComponentDef *component*`: It is an object that stores the configuration of an oasp4j component. Its only
-    property is `List<PathDef>` which contains the paths as the ones shown <<paths,here>>.
+    property is `List<PathDef> *paths*` which contains the paths as the ones shown <<paths,here>>.
 
 .   `String *componentName*`: Stores the name of the `x-component` tag for this entity.
 
