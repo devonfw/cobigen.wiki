@@ -77,7 +77,7 @@ on the 'info' part of the file, and the local ones, that are defined inside each
 Therefore, if you want to define the root package, then you will have to declare it on the 'info' part.
 That way, all your entities will be generated under the same root package.
 
-image:images/howtos/openapi-gen/extensionPropertyFile.png[Swagger at OASP4J Project, height="450",link="images/howtos/openapi-gen/extensionPropertyFile.png"]
+image:images/howtos/openapi-gen/extensionPropertyFile.png[Swagger at OASP4J Project, height="520",link="images/howtos/openapi-gen/extensionPropertyFile.png"]
 
 * type 'property' -> property of the Java Object
 +
