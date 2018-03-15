@@ -12,7 +12,7 @@ The OpenApi Plug-in enables the support for Swagger files that follows the OpenA
 
 == Trigger Extensions
 
-The OpenApi Plug-in provides a new trigger for Swagger OpenApi 3.0 related inputs. It accepts different representations as inputs (see xref:openapi-input-reader[OpenApi input reader]) and provides additional matching and variable assignment mechanisms. The configuration in the `context.xml` for this trigger looks like this:
+The OpenApi Plug-in provides a new trigger for Swagger OpenApi 3.0 related inputs. It accepts different representations as inputs (see <<openapi-input-reader,OpenApi input reader>>) and provides additional matching and variable assignment mechanisms. The configuration in the `context.xml` for this trigger looks like this:
 
 * type 'openapi'
 +
@@ -55,6 +55,30 @@ Furthermore, it provides the ability to extract information from each input for 
 This variable assignment assigns the value of the given regular expression group number to the given `key`.
 In this case, the constant type variableAssignment is used to specify the root package where the generate will place the files generated.
 
+* type 'extension' -> Extraction of the info extensions and the extensions of each entity. (the tags that start with `"x-..."`).
++
+[source,xml]
+  <trigger id="..." type="openapi" templateFolder="...">
+    <containerMatcher type="element" value="OpenAPIFile"/>
+    <matcher type="element" value="EntityDef">
+      <variableAssignment type="extension" key="testingAttribute" value="x-test"/>
+      <variableAssignment type="extension" key="rootPackage" value="x-rootpackage"/>
+      <variableAssignment type="extension" key="globalVariable" value="x-global"/>
+    </matcher>
+  </trigger>
+
+The 'extension' variable assignment tries to find 'extensions' (tags that start with `"x-...")` on the 'info' 
+part of your file and on the extensions of each entity. `value` is the extension that our plug-in will try to find on your OpenAPI file. The result will 
+be stored in the variable `key`.
+
+As you will see on the figure below, there are two types of variables: The global ones, that are defined
+on the 'info' part of the file, and the local ones, that are defined inside each entity.
+
+Therefore, if you want to define the root package, then you will have to declare it on the 'info' part.
+That way, all your entities will be generated under the same root package.
+
+image:images/howtos/openapi-gen/extensionPropertyFile.png[Swagger at OASP4J Project, height="450",link="images/howtos/openapi-gen/extensionPropertyFile.png"]
+
 * type 'property' -> property of the Java Object
 +
 [source,xml]
@@ -65,7 +89,27 @@ In this case, the constant type variableAssignment is used to specify the root p
     </matcher>
 </trigger>
 
-This variable assignment assigns the `value` to the `key` as a constant.
+The 'property' variable assignment tries to find the property `value` of the entities defined on the schema. 
+The value is assigned to the `key`. The current properties that you will able to get are:
+
+.   `ComponentDef *component*`: It is an object that stores the configuration of an oasp4j component. Its only
+    property is `List<PathDef>` which contains the paths as the ones shown <<paths,here>>.
+
+.   `String *componentName*`: Stores the name of the `x-component` tag for this entity.
+
+.   `String *name*`: Name of this entity (as shown on the example above).
+
+.   `String *description*`: Description of this entity.
+
+.   `List<PropertyDef> *properties*`: List containing all the properties of this entity. PropertyDef is an object that has the next properties:
+    .. String name.
+    .. String type.
+    .. String format.
+    .. String description.
+    .. Boolean isCollection.
+    .. Boolean isEntity.
+    .. Boolean required.
+    .. Map<String, Object> constraints
 
 === Full trigger configuration
 
@@ -79,6 +123,7 @@ This variable assignment assigns the `value` to the `key` as a constant.
     </matcher>
 </trigger>
 
+[[openapi-input-reader]]
 == Input reader
 
 The Cobigen OpenApi Plug-in implements an input reader for OpenApi 3.0 files. The XML input reader will create the following object model for template creation:
@@ -160,3 +205,173 @@ for each file to be generated defined at templates.xml, must set the mergeStarte
     ...
     <templateExtension ref="en.json" mergeStrategy="jsonmerge"/>
 </templates>
+
+== Usage
+
+=== Writing OpenApi 3.0 contract file
+
+The Swagger file must follow the OpenApi 3.0 standard to be readable by CobiGen, otherwise and error will be thrown.
+A full documentation about how to follow this standard can be found link:https://swagger.io/docs/specification/about/[Swagger3 Docs].
+
+The Swagger file must be at the core folder of your OASP4J project, like shown below:
+
+image:images/howtos/openapi-gen/openapi_howto1.png[Swagger at OASP4J Project, width="450",link="images/howtos/openapi-gen/openapi_howto1.png"]
+
+To be compatible with CobiGen and OASP4J, it must follow some specific configurations. This configurations also allows to avoid redundant definitions as SearchCriterias and PaginatedList objects are used at the services definitions.
+
+[[paths]]
+=== Paths
+
+* Just adding the _tags_ property at the end of the service definitions with the items _SearchCriteria_ and/or _paginated_ put into CobiGen knowledge that an standard OASP4J SearchCriteria and/or PaginateListTo object must be generated. That way, the Swagger file will be easier to write and even more understandable.
+* The path must start with the component name, that way this operation would be included into the component services list.
+
+```yaml
+  /componentnamemanagement/v1/entityname/customOperation/:
+    post:
+      summary: 'Summary of the operation'
+      description: Description of the operation.
+      operationId: customOperation
+      responses:
+        '200':
+          description: Description of the response.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EntityName'
+      requestBody:
+        $ref: '#/components/requestBodies/EntityName'
+      tags:
+        - searchCriteria
+        - paginated
+```
+
+=== Full example
+
+This example yaml file can be download from link:files/devonfw.yml[here].
+
+[WARNING] 
+As you will see on the file, "x-component" tags are obligatory. They have to be defined for each component (entity).
+
+
+```yaml
+openapi: 3.0.0
+servers:
+  - url: 'https://localhost:8081/server/services/rest'
+info:
+  title: Devon Example
+  description: Example of a API definition
+  version: 1.0.0
+  x-rootpackage: rootPackage
+paths:
+  /datamanagement/v1/someData/{id}:
+    get:
+      operationId: findSomeData
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 0
+            maximum: 50
+      responses:
+        '200':
+          description: Any
+  /datamanagement/v1/moreData/{id}:
+    get:
+      operationId: findMoreData
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 10
+            maximum: 200
+      responses:
+        '200':
+          description: Any
+  /datamanagement/v1/someData/:
+    post:
+      responses:
+        '200':
+          description: Any
+      requestBody:
+        $ref: '#/components/requestBodies/SomeData'
+      tags:
+       - searchCriteria
+  /datamanagement/v1/moreData/validateMoreData:
+    post:
+      responses:
+       '200':
+          description: Any
+      requestBody:
+        $ref: '#/components/requestBodies/MoreData'
+components:
+    schemas:
+        SomeData:
+          x-component: DataManagement
+          description: Entity definiton of SomeData
+          type: object
+          properties:
+            AnyString:
+              type: string
+              maxLength: 100
+              minLength: 5
+              uniqueItems: true
+            furtherData:
+              type: array
+              items:
+                $ref: '#/components/schemas/FurtherData'
+        MoreData:
+          x-component: DataManagement
+          description: Entity definiton of Moredata
+          type: object
+          properties:
+            anyNumber:
+              type: number
+              format: int64
+              maximum: 100
+              minimum: 0
+            someData:
+              $ref: '#/components/schemas/SomeData'
+            allSomeData:
+              type: array
+              description: 'All SomeData'
+              items:
+                $ref: '#/components/schemas/SomeData'
+          required:
+            - saleExample
+        FurtherData:
+          x-component: AnotherComponent
+          type: object
+          properties:
+            parent:
+              $ref: '#/components/schemas/SomeData'
+            valid:
+              type: boolean
+            someList:
+              type: array
+              items:
+                type: string
+    requestBodies:
+        SomeData:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SomeData'
+          required: true
+        MoreData:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MoreData'
+          required: true
+ 
+```
+
+
