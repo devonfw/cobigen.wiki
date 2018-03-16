@@ -463,3 +463,11 @@ toc::[]
 | added | cobigen-core-api | v4.1.0 | |
 | added | kaizen.openapi-parser | v0.0.1.201709142043 | EPL v1.0 | link:https://github.com/RepreZen/KaiZen-OpenApi-Parser[KaiZen Open Api parser]
 |=============================================
+
+=== cobigen-openapiplugin v1.1.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| changed | kaizen.openapi-parser | v0.0.3.201803041924 | EPL v1.0 | link:https://github.com/RepreZen/KaiZen-OpenApi-Parser[KaiZen Open Api parser]
+| added | json-path | 2.4.0 | Apache License 2.0 | https://github.com/json-path/JsonPath/blob/master/LICENSE
+|=============================================
