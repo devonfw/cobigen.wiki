@@ -471,3 +471,21 @@ toc::[]
 | changed | kaizen.openapi-parser | v0.0.3.201803041924 | EPL v1.0 | link:https://github.com/RepreZen/KaiZen-OpenApi-Parser[KaiZen Open Api parser]
 | added | json-path | 2.4.0 | Apache License 2.0 | https://github.com/json-path/JsonPath/blob/master/LICENSE
 |=============================================
+
+
+=== cobigen-jsonplugin v1.2.1
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| removed | json | 20160810 | MIT | https://github.com/stleary/JSON-java
+|=============================================
+
+
+=== cobigen-maven v3.2.0
+[options="header"]
+|=============================================
+|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
+| updated | cobigen-core | 4.2.1 |  | 
+| added | cobigen-core-api | 4.2.1  |  | 
+
+|=============================================
