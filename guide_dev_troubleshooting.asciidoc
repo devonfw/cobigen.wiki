@@ -1,6 +1,8 @@
-== Troubleshooting forDevelopers
+:toc:
 
-== 1. Getting Not authorized , ReasonPhrase: Unauthorized
+= Troubleshooting for Developers
+
+== Getting Not authorized , ReasonPhrase: Unauthorized
 You are facing an error like
 ```
 [ERROR] [ERROR] Some problems were encountered while processing the POMs:
