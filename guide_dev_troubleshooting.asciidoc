@@ -34,6 +34,6 @@ xception
 Please not the message `Not authorized , ReasonPhrase: Unauthorized. -> [Help 2]`! 
 
 1. Please check, that you run the command by using the console.bat or a simliar console initialized with the IDE environment variables.
-2. Please check your corporate login in the variables-customized.bat to be correct (`DEVON_NEXUS_USER` and `DEVON_NEXUS_PASSWD`). 
+2. Please check your corporate login in the variables-customized.bat to be correct (`DEVON_NEXUS_USER` and `DEVON_NEXUS_PASSWD`). Make sure, that you restart the console.bat you are working in after changing the variables-customized.bat. Same holds for eclipse instances running. Please restart to make the new values accessible.
 3. Please check your password to http://www.robvanderwoude.com/escapechars.php[escape special characters].
 4. Please check whether you are able to login to https://devon.s2-eu.capgemini.com and Nexus is up and running. If you cannot login, contact one of the main developers.
