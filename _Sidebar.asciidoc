@@ -36,7 +36,7 @@
 * link:mgmt__release_and_deployment_process[Release and Deployment Process]
 * link:cobigen-documentation[Maintaining Documentation]
 * link:mgmt_dependency-and-license-tracking[License tracking of dependencies]
-* link:guide dev_troubleshooting[Troubleshooting]
+* link:guide_dev_troubleshooting[Troubleshooting]
 
 ==== Implementation Docs
 * link:eclipse-plugin_development[Eclipse-Plugin Development]
