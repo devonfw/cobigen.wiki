@@ -19,11 +19,13 @@ _Remark_: Only applicable if no anchors are defined
 == _The following is Work In Progress_
 
 == Anchor functionality
-If a template contains comments that fit the definition of `anchor:${documentpart}:${mergestrategy}:anchorend`, some additional functionality becomes available about specific parts of the incoming text and the way it will be merged with the existing text. These anchors have to be written as a comment of the language the template results in (As the merger doesn't know about freemarker comments). These anchors always change things about the text to come up until the next anchor, text before it is ignored.
+If a template contains text that fits the definition of `anchor:${documentpart}:${mergestrategy}:anchorend` or more specifically the regular expression `\n.* anchor:.* :.* :anchorend\n`, some additional functionality becomes available about specific parts of the incoming text and the way it will be merged with the existing text. These anchors always change things about the text to come up until the next anchor, text before it is ignored.
 
 If no anchors are defined, the complete patch will be appended depending on your choice for the whole document.
 
-The following functionality is available
+=== Anchor Definition
+Anchors should always be defined as a comment of the language the template results in, as you do not want them to appear in your readable version, but cannot define them as comments in the freemarker template, or the merger will not know about them.
+Anchors will not only be read when they are comments due to the merger being able to merge multiple types of text-based languages, thus making it practically impossible to filter for the correct comment declaration. *That is why anchors have to always be surrounded by line breaks*. That way there is a universal way to filter anchors that should have anchor functionality and ones that should appear in the text.
 
 === Documentparts
 In general, ${documentpart} is an id to mark a part of the document, that way the merger knows what parts of the text to merge with which parts of the patch (e.g. if the existing text contains `anchor:table:${}:anchorend` that part will be merged with the part tagged `anchor:table:${}:anchorend` of the patch). 
