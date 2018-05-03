@@ -14,14 +14,15 @@ _Remark_: If no anchors are defined, this will simply append the patch.
 _Remark_: empty patches will not result in appending a new line any more since v1.0.1
 _Remark_: Only applicable if no anchors are defined
 
-* merge strategy `textmerge_replace` (replaces the contents of the existing file with the patch)
+* merge strategy `textmerge_override` (replaces the contents of the existing file with the patch)
+_Remark_: If anchors are defined, override is set as the default mergestrategy for every text block if not redefined in an anchor specification.
 
 == _The following is Work In Progress_
 
 == Anchor functionality
 If a template contains text that fits the definition of `anchor:${documentpart}:${mergestrategy}:anchorend` or more specifically the regular expression `\n.* anchor:.* :.* :anchorend\n`, some additional functionality becomes available about specific parts of the incoming text and the way it will be merged with the existing text. These anchors always change things about the text to come up until the next anchor, text before it is ignored.
 
-If no anchors are defined, the complete patch will be appended depending on your choice for the whole document.
+If no anchors are defined, the complete patch will be appended depending on your choice for the template in the `templates.xml`.
 
 === Anchor Definition
 Anchors should always be defined as a comment of the language the template results in, as you do not want them to appear in your readable version, but cannot define them as comments in the freemarker template, or the merger will not know about them.
@@ -37,7 +38,7 @@ If a `${documentpart}` is defined in the document but not in the patch and they 
 The following documentparts have default functionality
 
 . `anchor:header:${mergestrategy}:anchorend` marks the beginning of a header, that will be added once when the document is created, but not again.
-_Remark:_ This is only done once, if you have `header` in another anchor, it will be treated as default text
+_Remark:_ This is only done once, if you have `header` in another anchor, it will be ignored
 . `anchor:footer:${mergestrategy}:anchorend` marks the beginning of a footer, that will be added once when the document is created, but not again. Once this is invoked, all following text will be included in the footer, including other anchors.
 . `anchor:default::anchorend` is a documentpart that will be placed in the beginning of the document if anchors have been defined but there is none at the beginning of the document.
 . `anchor:${mergestrategy}:anchorend` (${documentpart} left out) means that the following text is default text that will simply be appended in the place it is defined.
