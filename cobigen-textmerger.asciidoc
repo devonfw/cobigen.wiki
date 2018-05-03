@@ -38,7 +38,7 @@ If a `${documentpart}` is defined in the document but not in the patch and they 
 The following documentparts have default functionality
 
 . `anchor:header:${mergestrategy}:anchorend` marks the beginning of a header, that will be added once when the document is created, but not again.
-_Remark:_ This is only done once, if you have `header` in another anchor, it will be treated as default text
+_Remark:_ This is only done once, if you have `header` in another anchor, it will be ignored
 . `anchor:footer:${mergestrategy}:anchorend` marks the beginning of a footer, that will be added once when the document is created, but not again. Once this is invoked, all following text will be included in the footer, including other anchors.
 . `anchor:default::anchorend` is a documentpart that will be placed in the beginning of the document if anchors have been defined but there is none at the beginning of the document.
 . `anchor:${mergestrategy}:anchorend` (${documentpart} left out) means that the following text is default text that will simply be appended in the place it is defined.
