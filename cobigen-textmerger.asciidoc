@@ -46,7 +46,7 @@ _Remark:_ This is only done once, if you have `header` in another anchor, it wil
 === Mergestrategies
 Mergestrategies are only relevant in the patch, as the merger is only interested in how text in the patch should be managed, not how it was managed in the past.
 
-. `anchor:${documentpart}::anchorend` will use the merge strategy from templates.xml, see https://github.com/devonfw/tools-cobigen/wiki/cobigen-textmerger/_edit#merger-extensions[Merger Extensions].
+. `anchor:${documentpart}::anchorend` will use the merge strategy from templates.xml, see xref:merger-extensions[Merger Extensions].
 . `anchor:${}:${mergestrategy}_newline:anchorend` or `anchor:${}:newline_${mergestrategy}:anchorend` states that a new line should be appended before or after this anchors text, depending on where the newline is (before or after the mergestrategy). `anchor:${documentpart}:newline:anchorend` puts a new line after the anchors text.
 _Remark:_ Only works with appending strategies, not merging/replacing ones. These strategies currently include: `appendbefore`, `append`/`appendafter`
 . `achor:${documentpart}:override:anchorend` means that the new text of this documentpart will replace the existing one completely
@@ -168,6 +168,6 @@ Dolor Sit
 == Error List
 
 - If there are anchors in the text, but either base or patch do not start with one, the merging process wil be aborted, as text might go missing this way.
-- Using `_newline` or `newline_` with mergestrategies that don't support it , like `override`, will abort the merging process. See https://github.com/devonfw/tools-cobigen/wiki/cobigen-textmerger/_edit#mergestrategies[Merge Strategies]->2 for details.
+- Using `_newline` or `newline_` with mergestrategies that don't support it , like `override`, will abort the merging process. See xref:mergestrategies[Merge Strategies]->2 for details.
 - Using undefined mergestrategies will abort the merging process.
-- Wrong anchor definitions, for example `anchor:${}:anchorend` will abort the merging process, see https://github.com/devonfw/tools-cobigen/wiki/cobigen-textmerger/_edit#anchor-definition[Anchor definition]
+- Wrong anchor definitions, for example `anchor:${}:anchorend` will abort the merging process, see xref:anchor-definition[Anchor Definition] for details.
