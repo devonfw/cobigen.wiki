@@ -2,6 +2,13 @@
 
 = Troubleshooting for Developers
 
+== cobigen-eclipse or cobigen-eclipse-test has build errors after git clone or pull
+This might be caused as of the fact, that the `cobigen-eclipse*/lib` folder is not available after initial cloning or the contents of the lib folder are not synchonous with the dependencies specified in the pom.xml respectively with the classpath inclusions in the `plugin.xml` (tab runtime).
+
+==== Solution
+
+In any of these cases you can fix the issue by running a `mvn clean package -Pp2-build-mars`.
+
 == Getting Not authorized , ReasonPhrase: Unauthorized
 You are facing an error like
 ```
@@ -32,6 +39,8 @@ gException
 [ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/PluginManagerE
 xception
 ```
+
+==== Solution
 
 Please note the message `Not authorized , ReasonPhrase: Unauthorized. -> [Help 2]`! 
 
