@@ -44,10 +44,15 @@ After following those steps correctly, you should have the latest version of the
 We are going to generate the CRUD into a **sample application** that we have developed for 
 testing this functionality. You can clone or download it from link:https://github.com/oasp/oasp4js-ionic-application-template[here].
 
-After having that sample app, we are going to start implementing the ETO: You will find an example link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/offermanagement/logic/api/to/MenuItemEto.java[here].
+After having that sample app, we are going to start implementing the ETO: You will find an example link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/tablemanagement/logic/api/to/TableEto.java[here].
 
-As you can see, that ETO contains 2 attributes: name and description. Those attributes will be used
-for generating a page that shows a list. Each item of that list will show the values of those attributes. 
+As you can see, `TableEto` contains 3 attributes: 2 of them are `Long` and the third one `TableState` is an enum that you will find 
+link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/tablemanagement/common/api/datatype/TableState.java[here]. 
+The Ionic generation works fine for any Java primitive attribute (Strings, floats, chars, boolean...) and enums. However, if you want to use your own objects, you should 
+override the `toString()` method, as explained link:https://stackoverflow.com/questions/35361482/typescript-override-tostring[here]. 
+
+The attributes explained above will be used for generating a page that shows a list. Each item of that list 
+will show the values of those attributes. 
 
 For generating the files:
 
@@ -73,7 +78,7 @@ Now that we have generated the files, lets start testing them:
 * First change the **server path** of your application. For doing that, modify _src/assets/ServerPath.ts_.
 
 * Check that there are no duplicated imports. Sometimes there are duplicated imports in _src/app/app.module.ts_.
-This happens because the merger of CobiGen prefers to duplicate rather than delete.
+This happens because the merger of CobiGen prefers to duplicate rather than to delete.
 
 * Run ``Ionic serve`` on your console and install the dependencies if needed (``Looks like a fresh checkout! No ./node_modules directory found. Would you like to install the dependencies -> Yes``)
 
