@@ -4,6 +4,8 @@ toc::[]
 = Text Merger Plug-in
 The Text Merger Plug-in enables merging result free text documents to existing free text documents. Therefore, the algorithms are also very rudimentary.
 
+[[extensions]]
+
 == Merger extensions
 There are currently three main merge strategies that apply for the whole document:
 
@@ -24,6 +26,8 @@ If a template contains text that fits the definition of `anchor:${documentpart}:
 
 If no anchors are defined, the complete patch will be appended depending on your choice for the template in the file `templates.xml`.
 
+[[anchordef]]
+
 === Anchor Definition
 Anchors should always be defined as a comment of the language the template results in, as you do not want them to appear in your readable version, but cannot define them as freemarker comments in the template, or the merger will not know about them.
 Anchors will not only be read when they are comments due to the merger being able to merge multiple types of text-based languages, thus making it practically impossible to filter for the correct comment declaration. *That is why anchors have to always be surrounded by line breaks*. That way there is a universal way to filter anchors that should have anchor functionality and ones that should appear in the text.
@@ -43,10 +47,12 @@ The following documentparts have default functionality
 _Remark:_ This is only done once, if you have `header` in another anchor, it will be ignored
 . `anchor:footer:${mergestrategy}:anchorend` marks the beginning of a footer, that will be added once when the document is created, but not again. Once this is invoked, all following text will be included in the footer, including other anchors.
 
+[[mergestrategies]]
+
 === Mergestrategies
 Mergestrategies are only relevant in the patch, as the merger is only interested in how text in the patch should be managed, not how it was managed in the past.
 
-. `anchor:${documentpart}::anchorend` will use the merge strategy from templates.xml, see xref:merger-extensions[Merger Extensions].
+. `anchor:${documentpart}::anchorend` will use the merge strategy from templates.xml, see <<extensions,Merger-Extensions>>.
 . `anchor:${}:${mergestrategy}_newline:anchorend` or `anchor:${}:newline_${mergestrategy}:anchorend` states that a new line should be appended before or after this anchors text, depending on where the newline is (before or after the mergestrategy). `anchor:${documentpart}:newline:anchorend` puts a new line after the anchors text.
 _Remark:_ Only works with appending strategies, not merging/replacing ones. These strategies currently include: `appendbefore`, `append`/`appendafter`
 . `achor:${documentpart}:override:anchorend` means that the new text of this documentpart will replace the existing one completely
@@ -168,6 +174,6 @@ Dolor Sit
 == Error List
 
 - If there are anchors in the text, but either base or patch do not start with one, the merging process wil be aborted, as text might go missing this way.
-- Using `_newline` or `newline_` with mergestrategies that don't support it , like `override`, will abort the merging process. See xref:mergestrategies[Merge Strategies]->2 for details.
+- Using `_newline` or `newline_` with mergestrategies that don't support it , like `override`, will abort the merging process. See <<mergestrategies,Merge Strategies>> ->2 for details.
 - Using undefined mergestrategies will abort the merging process.
-- Wrong anchor definitions, for example `anchor:${}:anchorend` will abort the merging process, see xref:anchor-definition[Anchor Definition] for details.
+- Wrong anchor definitions, for example `anchor:${}:anchorend` will abort the merging process, see <<anchordef,Anchor Definition>> for details.
