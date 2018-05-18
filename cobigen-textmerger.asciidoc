@@ -30,7 +30,7 @@ If no anchors are defined, the complete patch will be appended depending on your
 
 === Anchor Definition
 Anchors should always be defined as a comment of the language the template results in, as you do not want them to appear in your readable version, but cannot define them as freemarker comments in the template, or the merger will not know about them.
-Anchors will not only be read when they are comments due to the merger being able to merge multiple types of text-based languages, thus making it practically impossible to filter for the correct comment declaration. *That is why anchors have to always be surrounded by line breaks*. That way there is a universal way to filter anchors that should have anchor functionality and ones that should appear in the text.
+Anchors will also be read when they are not comments due to the merger being able to merge multiple types of text-based languages, thus making it practically impossible to filter for the correct comment declaration. *That is why anchors have to always be followed by line breaks*. That way there is a universal way to filter anchors that should have anchor functionality and ones that should appear in the text.
 _Remark:_ If the resulting language has closing tags for comments, they have to appear in the next line.
 _Remark:_ If you do not put the anchor into a new line, all the text that appears before it will be added to the anchor.
 
