@@ -9,14 +9,14 @@ The Text Merger Plug-in enables merging result free text documents to existing f
 == Merger extensions
 There are currently three main merge strategies that apply for the whole document:
 
-* merge strategy `textmerge_append` (appends the text directly to the end of the existing document)
+* merge strategy `textmerge\_append` (appends the text directly to the end of the existing document)
 _Remark_: If no anchors are defined, this will simply append the patch.
 
-* merge strategy `textmerge_appendWithNewLine` (appends the text after adding a new line break to the existing document) 
+* merge strategy `textmerge\_appendWithNewLine` (appends the text after adding a new line break to the existing document) 
 _Remark_: empty patches will not result in appending a new line any more since v1.0.1
 _Remark_: Only suitable if no anchors are defined, otherwise it will simply act as `textmerge_append`
 
-* merge strategy `textmerge_override` (replaces the contents of the existing file with the patch)
+* merge strategy `textmerge\_override` (replaces the contents of the existing file with the patch)
 _Remark_: If anchors are defined, override is set as the default mergestrategy for every text block if not redefined in an anchor specification.
 
 == _The following is Work In Progress_
@@ -53,7 +53,7 @@ _Remark:_ This is only done once, if you have `header` in another anchor, it wil
 Mergestrategies are only relevant in the patch, as the merger is only interested in how text in the patch should be managed, not how it was managed in the past.
 
 . `anchor:${documentpart}::anchorend` will use the merge strategy from templates.xml, see <<extensions,Merger-Extensions>>.
-. `anchor:${}:${mergestrategy}_newline:anchorend` or `anchor:${}:newline_${mergestrategy}:anchorend` states that a new line should be appended before or after this anchors text, depending on where the newline is (before or after the mergestrategy). `anchor:${documentpart}:newline:anchorend` puts a new line after the anchors text.
+. `anchor:${}:${mergestrategy}\_newline:anchorend` or `anchor:${}:newline_${mergestrategy}:anchorend` states that a new line should be appended before or after this anchors text, depending on where the newline is (before or after the mergestrategy). `anchor:${documentpart}:newline:anchorend` puts a new line after the anchors text.
 _Remark:_ Only works with appending strategies, not merging/replacing ones. These strategies currently include: `appendbefore`, `append`/`appendafter`
 . `achor:${documentpart}:override:anchorend` means that the new text of this documentpart will replace the existing one completely
 . `anchor:${documentpart}:appendbefore:anchorend` or `anchor:${documentpart}:appendafter:anchorend`/`anchor:${documentpart}:append:anchorend` specifies whether the text of the patch should come before the existing text or after.
@@ -174,6 +174,6 @@ Dolor Sit
 == Error List
 
 - If there are anchors in the text, but either base or patch do not start with one, the merging process wil be aborted, as text might go missing this way.
-- Using `_newline` or `newline_` with mergestrategies that don't support it , like `override`, will abort the merging process. See <<mergestrategies,Merge Strategies>> ->2 for details.
+- Using `\_newline` or `newline_` with mergestrategies that don't support it , like `override`, will abort the merging process. See <<mergestrategies,Merge Strategies>> ->2 for details.
 - Using undefined mergestrategies will abort the merging process.
 - Wrong anchor definitions, for example `anchor:${}:anchorend` will abort the merging process, see <<anchordef,Anchor Definition>> for details.
