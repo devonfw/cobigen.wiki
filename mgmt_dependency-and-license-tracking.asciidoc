@@ -232,15 +232,6 @@ toc::[]
 | added | gson | 2.7 | Apache License 2.0 | https://github.com/google/gson
 |=============================================
 
-=== cobigen-senchaplugin v1.0.0
-[options="header"]
-|=============================================
-|*Action* | *Dependency Name*  | *Version* |*License* | *URL*
-| added | cobigen-core | 3.0.0 |  | 
-| added | rhino | 1.7R4 | Mozilla Public License 2.0 | https://github.com/mozilla/rhino/blob/master/LICENSE.txt
-| added | js-beautify | 1.6.3 | MIT | https://github.com/beautify-web/js-beautify
-|=============================================
-
 === cobigen-xmlplugin v3.0.0
 [options="header"]
 |=============================================
@@ -262,7 +253,6 @@ toc::[]
 | updated | cobigen-xmlplugin | 3.0.0 |  | 
 | updated | cobigen-propertyplugin | 1.1.0 |  | 
 | updated | cobigen-textmerger | 1.1.0 |  | 
-| added | cobigen-senchaplugin | 1.0.0 |  | 
 | added | cobigen-jsonplugin | 1.0.0 |  | 
 |=============================================
 
@@ -283,7 +273,6 @@ toc::[]
 | updated | cobigen-xmlplugin | 3.0.0 |  | 
 | updated | cobigen-propertyplugin | 1.1.0 |  | 
 | updated | cobigen-textmerger | 1.1.1 |  | 
-| added | cobigen-senchaplugin | 1.0.0 |  | 
 | added | cobigen-jsonplugin | 1.0.0 |  | 
 |=============================================
 
@@ -390,7 +379,6 @@ toc::[]
 | added | cobigen-javaplugin-model | 1.0.0 |  | 
 | removed | cobigen-jsonplugin |  |  | 
 | removed | cobigen-javaplugin |  |  | 
-| removed | cobigen-senchaplugin |  |  | 
 | removed | cobigen-htmlplugin |  |  | 
 | removed | cobigen-propertyplugin |  |  | 
 | removed | cobigen-textmerger |  |  | 
@@ -414,7 +402,6 @@ toc::[]
 | updated | cobigen-core | 4.1.0 |  | 
 | removed | cobigen-jsonplugin |  |  | 
 | removed | cobigen-javaplugin |  |  | 
-| removed | cobigen-senchaplugin |  |  | 
 | removed | cobigen-htmlplugin |  |  | 
 | removed | cobigen-propertyplugin |  |  | 
 | removed | cobigen-textmerger |  |  | 

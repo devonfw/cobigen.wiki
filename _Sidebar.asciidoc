@@ -6,7 +6,6 @@
 * link:cobigen-usecases[General CobiGen Use Cases]
 
 ==== HowTo's
-* link:howto_sencha-client-generation[EXT JS Client Generation]
 * link:howto_angular-client-generation[Angular Client Generation]
 * link:howto_ionic-client-generation[Ionic Client Generation]
 
@@ -25,7 +24,6 @@
 * link:cobigen-xmlplugin[XML Plug-in]
 * link:cobigen-propertyplugin[Property Plug-in]
 * link:cobigen-textmerger[Text Merger Plug-in]
-* link:cobigen-senchaplugin[Sencha Plug-in]
 * link:cobigen-jsonplugin[JSON Plug-in]
 * link:cobigen-htmlplugin[HTML Plug-in]
 * link:cobigen-tsplugin[TypeScript Plug-in]
