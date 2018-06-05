@@ -134,12 +134,25 @@ The Cobigen OpenApi Plug-in implements an input reader for OpenApi 3.0 files. Th
 
 
 * *model* ('Map<String, Object>' :: common element structure)
+** *header* ('HeaderDef' :: Definition of the header found at the top of the file)
 ** *name* ('String' :: Name of the current Entity)
-** *componentName* ('String' :: name oif the component that entity belongs to)
+** *componentName* ('String' :: name of the component the entity belongs to)
 ** *component* ('ComponentDef' :: Full definition of the component that entity belongs to)
 ** *description* ('String' :: Description of the Entity)
-** *properties* ('List<PropertyDef>' :: String representation of the attribute's value)
-** *relationShips* ('List<RelationShip' :: String representation of the attribute's value)
+** *properties* ('List<PropertyDef>' :: List of properties the entity has)
+** *relationShips* ('List<RelationShip' :: List of Relationships the entity has)
+
+* *HeaderDef* ('Map<String, Object>' :: common element structure)
+** *info* ('InfoDef' :: Definition of the info found in the header)
+** *servers* ('List<ServerDef>' :: List of servers the specification uses)
+
+* *InfoDef* ('Map<String, Object>' :: common element structure)
+** *title* ('String' :: The title of the specification)
+** *description* ('String' :: The description of the specification)
+
+* *ServerDef* ('Map<String, Object>' :: common element structure)
+** *URI* ('String' :: String representation of the Server location)
+** *description* ('String' :: description of the server)
 
 * *ComponentDef* ('Map<String, Object>' :: common element structure)
 ** *paths* ('List<PathDef>' :: List of services for this component)
@@ -152,7 +165,7 @@ The Cobigen OpenApi Plug-in implements an input reader for OpenApi 3.0 files. Th
 ** *isEntity* ('boolean' :: *true* if the property referes to another entity, false by default)
 ** *sameComponent* ('boolean' :: *true* if the entity that the property refers to belonmgs to the same component, false by default)
 ** *description* ('String' :: Description of the property)
-** *required* ('boolean' :: *true* if the proiperty is set as required)
+** *required* ('boolean' :: *true* if the property is set as required)
 ** *constraints* ('Map<String, Object>')
 
 * *RelationShip* ('Map<String, Object>' :: common element structure)
@@ -173,25 +186,24 @@ The Cobigen OpenApi Plug-in implements an input reader for OpenApi 3.0 files. Th
 ** *description* ('String' :: JavaDoc Description of the operation)
 ** *summary* ('List<PropertyDef>' :: JavaDoc operation Summary)
 ** *tags* ('List<String>' :: List of diferent tags)
-** *response* ('ResponseDef' :: Response of the operation)
-
--- TODO
+** *responses* ('List<ResponseDef>' :: Responses of the operation)
 
 * *ParameterDef* ('Map<String, Object>' :: common element structure)
 ** *isSearchCriteria* ('boolean' :: *true* if the response is an SearchCriteria object)
-** *inPath* ('boolean' :: name oif the component that entity belongs to)
-** *inQuery* ('boolean' :: Full definition of the component that entity belongs to)
-** *inHeader* ('boolean' :: Description of the Entity)
-** *mediaType* ('String' :: String representation of the attribute's value)
+** *inPath* ('boolean' :: *true* if this parameter is contained in the request path)
+** *inQuery* ('boolean' :: *true* if this parameter is contained in a query)
+** *inHeader* ('boolean' :: *true* if this parameter is contained in a header)
+** *mediaType* ('String' :: String representation of the media type of the parameter)
 
 * *ResponseDef* ('Map<String, Object>' :: common element structure)
-** *isArray* ('boolean' :: Name of the current Entity)
-** *isPaginated* ('boolean' :: name oif the component that entity belongs to)
-** *isEntity* ('boolean' :: Full definition of the component that entity belongs to)
-** *isVoid* ('boolean' :: Description of the Entity)
+** *isArray* ('boolean' :: *true* if the type of the response is an Array)
+** *isPaginated* ('boolean' :: *true* if the type of the response is paginated)
+** *isEntity* ('boolean' :: *true* if the type of the response is an Entity)
+** *isVoid* ('boolean' :: *true* if there is no type/an empty type)
 ** *type* ('String' :: String representation of the attribute's value)
-** *format* ('String' :: String representation of the attribute's value)
-** *mediaType* ('String' :: String representation of the attribute's value)
+** *code* ('String' :: String representation of the HTTP status code)
+** *mediaTypes* ('List<String>' :: List of media types that can be returned)
+** *description* ('String' :: Description of the response)
 
 
 
