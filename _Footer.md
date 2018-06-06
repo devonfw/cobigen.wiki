@@ -1,2 +1,2 @@
-![](https://camo.githubusercontent.com/171d004f9ccb9199e35ac8ec3d99ede916037a9f/687474703a2f2f692e6372656174697665636f6d6d6f6e732e6f72672f6c2f62792d6e642f342e302f38387833312e706e67)   
+[![](https://camo.githubusercontent.com/171d004f9ccb9199e35ac8ec3d99ede916037a9f/687474703a2f2f692e6372656174697665636f6d6d6f6e732e6f72672f6c2f62792d6e642f342e302f38387833312e706e67)](https://creativecommons.org/licenses/by-nd/4.0/)   
 This documentation is licensed under the [Creative Commons License (Attribution-NoDerivatives 4.0 International).](https://creativecommons.org/licenses/by-nd/4.0/)
