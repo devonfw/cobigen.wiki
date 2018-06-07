@@ -26,13 +26,18 @@ This document contains the documentation of the CobiGen core module as well as a
 
 **Authors:**
 
-* Malte Brunnlieb <malte.brunnlieb@capgemini.com>
-* Steffen Holzer <steffen.holzer@capgemini.com>
-* Ruben Diaz Martinez <ruben.diaz-martinez@capgemini.com>
-* Joerg Hohwiller <joerg.hohwiller@capgemini.com>
-* Fabian Kreis <fabian.kreis@capgemini.com>
-* Lukas Goerlach <lukas.goerlach@capgemini.com>
-* Marco Rose <marco.rose@capgemini.com>
+* Malte Brunnlieb
+* Jaime Diaz Gonzalez
+* Steffen Holzer
+* Ruben Diaz Martinez
+* Joerg Hohwiller
+* Fabian Kreis
+* Lukas Goerlach
+* Krati Shah
+* Christian Richter
+* Erik Grüner
+* Mike Schumacher
+* Marco Rose
 
 [preface]
 include::Guide-to-the-Reader[]
