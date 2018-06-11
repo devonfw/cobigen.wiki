@@ -1,0 +1,3 @@
+image:http://i.creativecommons.org/l/by-nd/4.0/88x31.png[]
+
+This documentation is licensed under the link:http://creativecommons.org/licenses/by-nd/4.0/[Creative Commons License (Attribution-NoDerivatives 4.0 International)]
