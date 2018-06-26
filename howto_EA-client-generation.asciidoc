@@ -29,7 +29,7 @@ After following those steps correctly, you should have the latest version of the
 
 In this tutorial, we are going to generate the entity infrastructure using as input a class diagram, modelled with link:http://sparxsystems.com/products/ea/[Enterprise Architect] (EA). First, create a class diagram, an example is shown on figure below:
 
-image::images/howtos/EA-gen/ClassDiagram.png[Eclipse CobiGen generation,width="500"link="images/howtos/EA-gen/ClassDiagram.PNG"]
+image::images/howtos/EA-gen/ClassDiagram.png[Eclipse CobiGen generation,width="500"link="images/howtos/EA-gen/classdiagram.png"]
 
 When you are finished, you will have to export that UML diagram into an XMI version 2.1 file. This is the file format that CobiGen understands. See below a figure showing this process:
 
