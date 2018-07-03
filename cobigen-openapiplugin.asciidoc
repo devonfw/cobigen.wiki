@@ -192,7 +192,7 @@ The Cobigen OpenApi Plug-in implements an input reader for OpenApi 3.0 files. Th
 ** *isSearchCriteria* ('boolean' :: *true* if the response is an SearchCriteria object)
 ** *inPath* ('boolean' :: *true* if this parameter is contained in the request path)
 ** *inQuery* ('boolean' :: *true* if this parameter is contained in a query)
-** *inBody* ('boolean' :: *true* if this parameter is contained in a response body)
+** *isBody* ('boolean' :: *true* if this parameter is a response body)
 ** *inHeader* ('boolean' :: *true* if this parameter is contained in a header)
 ** *mediaType* ('String' :: String representation of the media type of the parameter)
 
