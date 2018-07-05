@@ -49,14 +49,10 @@ include::Guide-to-the-Reader[]
 :leveloffset: 0
 include::Home[]
 
-include::mgmt_license-agreement[]
-
-include::mgmt_shared-service[]
-
 include::cobigen-usecases[]
 
 :leveloffset: 0
-== CobiGen
+= CobiGen
 :leveloffset: 2
 include::cobigen-core_configuration[]
 
@@ -78,12 +74,12 @@ include::cobigen-tsplugin[]
 include::cobigen-htmlplugin[]
 
 :leveloffset: 0
-== Maven Build Integration
+= Maven Build Integration
 :leveloffset: 2
 include::cobigen-maven_configuration[]
 
 :leveloffset: 0
-== Eclipse Integration
+= Eclipse Integration
 :leveloffset: 2
 include::cobigen-eclipse_installation[]
 
@@ -92,6 +88,6 @@ include::cobigen-eclipse_usage[]
 include::cobigen-eclipse_logging[]
 
 :leveloffset: 0
-== Template Development
+= Template Development
 :leveloffset: 2
 include::cobigen-templates_helpful-links[]
