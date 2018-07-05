@@ -1,4 +1,5 @@
 = CobiGen -- Code-based incremental Generator
+:title-logo-image: images/logo/cobigen_logo.png
 
 :leveloffset: 0
 [preface]
