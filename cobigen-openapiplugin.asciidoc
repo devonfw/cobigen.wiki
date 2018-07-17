@@ -38,7 +38,7 @@ Additionally, the java plugin provides the ability to match packages (`container
 
 The container matcher matches elements as Java Objects, in this case will be always an OpenApiFile object. (See link:cobigen-core_configuration#containermatcher-node[containerMatcher semantics] to get more information about containerMatchers itself.)
 
-
+[[openapi-variable-assignment]]
 === VariableAssignment types
 Furthermore, it provides the ability to extract information from each input for further processing in the templates. The values assigned by variable assignments will be made available in template and the `destinationPath` of context.xml through the namespace `variables.<key>`. The OpenApi Plug-in currently provides two different mechanisms:
 
@@ -271,23 +271,25 @@ This example yaml file can be download from link:files/devonfw.yml[here].
 
 [WARNING] 
 As you will see on the file, "x-component" tags are obligatory. They have to be defined for each component (entity).
+In addition, you will find the global variable "x-rootpackage" that are explained <<openapi-variable-assignment,here>>.
 
 
 ```yaml
 openapi: 3.0.0
 servers:
   - url: 'https://localhost:8081/server/services/rest'
+    description: Just some data
 info:
   title: Devon Example
   description: Example of a API definition
   version: 1.0.0
-  x-rootpackage: rootPackage
+  x-rootpackage: com.capgemini.spoc.openapi
 paths:
-  /datamanagement/v1/someData/{id}:
+  /shopmanagement/v1/shop/{shopId}:
     get:
-      operationId: findSomeData
+      operationId: findShop
       parameters:
-        - name: id
+        - name: shopId
           in: path
           required: true
           schema:
@@ -298,11 +300,33 @@ paths:
       responses:
         '200':
           description: Any
-  /datamanagement/v1/moreData/{id}:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Shop'
+            text/plain:
+              schema:
+                type: string
+        '404':
+          description: Not found
+  /salemanagement/v1/sale/{saleId}:
     get:
-      operationId: findMoreData
+      operationId: findSale
       parameters:
-        - name: id
+        - name: saleId
+          in: path
+          required: true
+          description: The id of the pet to retrieve
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Any
+  /salemanagement/v1/sale/{bla}:
+    get:
+      operationId: findSale
+      parameters:
+        - name: bla
           in: path
           required: true
           schema:
@@ -313,83 +337,62 @@ paths:
       responses:
         '200':
           description: Any
-  /datamanagement/v1/someData/:
+  /salemanagement/v1/sale/:
     post:
       responses:
         '200':
           description: Any
       requestBody:
-        $ref: '#/components/requestBodies/SomeData'
+        $ref: '#/components/requestBodies/ShopData'
       tags:
        - searchCriteria
-  /datamanagement/v1/moreData/validateMoreData:
+  /shopmanagement/v1/shop/new:
     post:
       responses:
        '200':
           description: Any
       requestBody:
-        $ref: '#/components/requestBodies/MoreData'
+        $ref: '#/components/requestBodies/ShopData'
 components:
     schemas:
-        SomeData:
-          x-component: DataManagement
-          description: Entity definiton of SomeData
+        Shop:
+          x-component: shopmanagement
+          description: Entity definiton of Shop
           type: object
           properties:
-            AnyString:
+            shopExample:
               type: string
               maxLength: 100
               minLength: 5
               uniqueItems: true
-            furtherData:
-              type: array
-              items:
-                $ref: '#/components/schemas/FurtherData'
-        MoreData:
-          x-component: DataManagement
-          description: Entity definiton of Moredata
+          x-manytomany: Shop
+          x-onetoone: Sale
+        Sale:
+          x-component: salemanagement
+          description: Entity definiton of Shop
           type: object
           properties:
-            anyNumber:
+            saleExample:
               type: number
               format: int64
               maximum: 100
               minimum: 0
-            someData:
-              $ref: '#/components/schemas/SomeData'
-            allSomeData:
-              type: array
-              description: 'All SomeData'
-              items:
-                $ref: '#/components/schemas/SomeData'
+          x-onetoone: Shop
+          x-onetomany: Shop
           required:
             - saleExample
-        FurtherData:
-          x-component: AnotherComponent
-          type: object
-          properties:
-            parent:
-              $ref: '#/components/schemas/SomeData'
-            valid:
-              type: boolean
-            someList:
-              type: array
-              items:
-                type: string
+
     requestBodies:
-        SomeData:
+        ShopData:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SomeData'
-          required: true
-        MoreData:
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/MoreData'
+                $ref: '#/components/schemas/Shop'
           required: true
  
+ 
 ```
+
+
 
 
