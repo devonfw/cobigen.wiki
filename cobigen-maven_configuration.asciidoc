@@ -10,8 +10,8 @@ For maven integration of CobiGen you can include the following build plugin into
 <build>
   <plugins>
     <plugin>
-      <groupId>com.capgemini</groupId>
-      <artifactId>cobigen-maven-plugin</artifactId>
+      <groupId>com.devonfw.cobigen</groupId>
+      <artifactId>maven-plugin</artifactId>
       <version>VERSION-YOU-LIKE</version>
       <executions>
         <execution>
@@ -64,8 +64,8 @@ For generation using the CobiGen maven plug-in, the CobiGen configuration can be
       ...
       <dependencies>
         <dependency>
-          <groupId>com.capgemini</groupId>
-          <artifactId>cobigen-templates-XYZ</artifactId>
+          <groupId>com.devonfw.cobigen</groupId>
+          <artifactId>templates-XYZ</artifactId>
           <version>VERSION-YOU-LIKE</version>
         </dependency>
       </dependencies>
@@ -126,8 +126,8 @@ Since version 3.0.0, the link:cobigen-core_configuration#plugin-mechanism[plug-i
 <build>
   <plugins>
     <plugin>
-      <groupId>com.capgemini</groupId>
-      <artifactId>cobigen-maven-plugin</artifactId>
+      <groupId>com.devonfw.cobigen</groupId>
+      <artifactId>maven-plugin</artifactId>
       <version>VERSION-YOU-LIKE</version>
       <executions>
         ...
@@ -137,18 +137,18 @@ Since version 3.0.0, the link:cobigen-core_configuration#plugin-mechanism[plug-i
       </configuration>
       <dependencies>
         <dependency>
-          <groupId>com.capgemini</groupId>
-          <artifactId>cobigen-templates-oasp4j</artifactId>
+          <groupId>com.devonfw.cobigen<groupId>
+          <artifactId>templates-oasp4j</artifactId>
           <version>2.0.0</version>
         </dependency>
         <dependency>
-          <groupId>com.capgemini</groupId>
-          <artifactId>cobigen-tempeng-freemarker</artifactId>
+          <groupId>com.devonfw.cobigen</groupId>
+          <artifactId>tempeng-freemarker</artifactId>
           <version>1.0.0</version>
         </dependency>
         <dependency>
-          <groupId>com.capgemini</groupId>
-          <artifactId>cobigen-javaplugin</artifactId>
+          <groupId>com.devonfw.cobigen</groupId>
+          <artifactId>javaplugin</artifactId>
           <version>1.6.0</version>
         </dependency>
       </dependencies>
@@ -164,8 +164,8 @@ Since version 3.0.0, the link:cobigen-core_configuration#plugin-mechanism[plug-i
 <build>
   <plugins>
     <plugin>
-      <groupId>com.capgemini</groupId>
-      <artifactId>cobigen-maven-plugin</artifactId>
+      <groupId>com.devonfw.cobigen</groupId>
+      <artifactId>maven-plugin</artifactId>
       <version>3.0.0</version>
       <executions>
         <execution>
@@ -188,18 +188,18 @@ Since version 3.0.0, the link:cobigen-core_configuration#plugin-mechanism[plug-i
       </configuration>
       <dependencies>
         <dependency>
-          <groupId>com.capgemini</groupId>
-          <artifactId>cobigen-templates-oasp4j</artifactId>
+          <groupId>com.devonfw.cobigen</groupId>
+          <artifactId>templates-oasp4j</artifactId>
           <version>2.0.0</version>
         </dependency>
         <dependency>
-          <groupId>com.capgemini</groupId>
-          <artifactId>cobigen-tempeng-freemarker</artifactId>
+          <groupId>com.devonfw.cobigen</groupId>
+          <artifactId>tempeng-freemarker</artifactId>
           <version>1.0.0</version>
         </dependency>
         <dependency>
-          <groupId>com.capgemini</groupId>
-          <artifactId>cobigen-javaplugin</artifactId>
+          <groupId>com.devonfw.cobigen</groupId>
+          <artifactId>javaplugin</artifactId>
           <version>1.6.0</version>
         </dependency>
       </dependencies>
