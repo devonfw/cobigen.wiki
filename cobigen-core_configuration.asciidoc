@@ -181,6 +181,8 @@ A template declaration consist of multiple information:
 * The attribute `mergeStrategy` _(optional)_ can be _optionally_ specified and declares the type of merge mechanism to be used, when the `destinationPath` points to an already existing file. CobiGen by itself just comes with a `mergeStrategy` `override`, which enforces file regeneration in total. Additional available merge strategies have to be obtained from the different plug-in's documentations (see here for link:cobigen-javaplugin#merger-extensions[java], link:cobigen-xmlplugin#merger-extensions[XML], link:cobigen-propertyplugin#merger-extensions[properties], and link:cobigen-textmerger#merger-extensions[text]). Default: _not set_ (means not mergable)
 * The attribute `targetCharset` _(optional)_ can be _optionally_ specified and declares the encoding with which the contents will be written into the destination file. This also includes reading an existing file at the destination path for merging its contents with the newly generated ones. Default: _UTF-8_
 
+_(Since version 4.1.0)_ It is possible to reference external `template` (templates defined on another trigger), thanks to using `<incrementRef ...>` that are explained xref:increment-node[here].
+
 === TemplateScan Node
 _(since cobigen-core-v1.2.0)_
 
@@ -214,6 +216,8 @@ A `templateScan` will result in the following **default configuration of templat
 * `mergeStrategy`: _(optional)_ not set means not mergable
 * `targetCharset`:  _(optional)_ defaults to UTF-8
 
+_(Since version 4.1.0)_ It is possible to reference external `templateScan` (templateScans defined on another trigger), thanks to using `<incrementRef ...>` that are explained xref:increment-node[here].
+
 === TemplateExtension Node
 _(since cobigen-core-v1.2.0)_
 
@@ -234,6 +238,8 @@ Lets assume, that the above example declares a `template-scan` for the folder `f
 
 Using the `templateExtension` declaration above will reference the scanned template by the attribute `ref` and overrides the `mergeStrategy` of the automatically configured template by the value `javamerge`. Thus we are able to minimize the needed templates configuration.
 
+_(Since version 4.1.0)_ It is possible to reference external `templateExtension` (templateExtensions defined on another trigger), thanks to using `<incrementRef ...>` that are explained xref:increment-node[here].
+
 === Increment Node
 The `<increments>` node groups multiple `<increment>` nodes, which can be seen as a collection of templates to be generated. An increment will be defined by a unique `id` and a human readable `description`.
 
@@ -249,7 +255,7 @@ The `<increments>` node groups multiple `<increment>` nodes, which can be seen a
 
 An increment might contain multiple increments and/or templates, which will be referenced using `<incrementRef ...>`, `<templateRef ...>`, resp. `<templateScanRef ...>` nodes. These nodes only declare the attribute `ref`, which will reference an increment, a template, or a template-scan by its `id` or `name`.
 
-An special case of `<incrementRef ...>` is the external incrementsRef. By default, `<incrementRef ...>` are used to reference increments defined in the same `templates.xml` file. So for example, we could have:
+_(Since version 4.1.0)_  An special case of `<incrementRef ...>` is the external incrementsRef. By default, `<incrementRef ...>` are used to reference increments defined in the same `templates.xml` file. So for example, we could have:
 
 ```xml
 <increments>
@@ -258,7 +264,7 @@ An special case of `<incrementRef ...>` is the external incrementsRef. By defaul
     </increment>
     <increment id="incB" description="...">
         <templateRef .... />
-        <templateRef .... />
+        <templateScan .... />
     </increment>
 </increments>
 ```
