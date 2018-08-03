@@ -222,7 +222,7 @@ Additionally to the xref:templatescan-node[templateScan declaration] it is easil
 .Example Configuration of a TemplateExtension
 ```xml
 <templates>
-    <templateExtension idref="prefix_FooClass.java" mergeStrategy="javamerge" />
+    <templateExtension ref="prefix_FooClass.java" mergeStrategy="javamerge" />
 </templates>
 
 <templateScans>
@@ -232,7 +232,7 @@ Additionally to the xref:templatescan-node[templateScan declaration] it is easil
 
 Lets assume, that the above example declares a `template-scan` for the folder `foo`, which contains a file `FooClass.java.ftl` in any folder depth. Thus the template scan will automatically create a virtual xref:template-node[template] declaration with `id=prefix_FooClass.java` and further xref:templatescan-node[default configuration].
 
-Using the `templateExtension` declaration above will reference the scanned template by the attribute `idref` and overrides the `mergeStrategy` of the automatically configured template by the value `javamerge`. Thus we are able to minimize the needed templates configuration.
+Using the `templateExtension` declaration above will reference the scanned template by the attribute `ref` and overrides the `mergeStrategy` of the automatically configured template by the value `javamerge`. Thus we are able to minimize the needed templates configuration.
 
 === Increment Node
 The `<increments>` node groups multiple `<increment>` nodes, which can be seen as a collection of templates to be generated. An increment will be defined by a unique `id` and a human readable `description`.
@@ -240,14 +240,38 @@ The `<increments>` node groups multiple `<increment>` nodes, which can be seen a
 ```xml
 <increments>
     <increment id="..." description="...">
-        <incrementRef idref="..." />
-        <templateRef idref="..." />
+        <incrementRef ref="..." />
+        <templateRef ref="..." />
         <templateScanRef ref="..." />
     </increment>
 </increments>
 ```
 
-An increment might contain multiple increments and/or templates, which will be referenced using `<incrementRef ...>`, `<templateRef ...>`, resp. `<templateScanRef ...>` nodes. These nodes only declare the attribute `idref` or `ref` respectively, which will reference an increment, a template, or a template-scan by its `id` or `name`.
+An increment might contain multiple increments and/or templates, which will be referenced using `<incrementRef ...>`, `<templateRef ...>`, resp. `<templateScanRef ...>` nodes. These nodes only declare the attribute `ref`, which will reference an increment, a template, or a template-scan by its `id` or `name`.
+
+An special case of `<incrementRef ...>` is the external incrementsRef. By default, `<incrementRef ...>` are used to reference increments defined in the same `templates.xml` file. So for example, we could have:
+
+```xml
+<increments>
+    <increment id="incA" description="...">
+        <incrementRef ref="incB" />
+    </increment>
+    <increment id="incB" description="...">
+        <templateRef .... />
+        <templateRef .... />
+    </increment>
+</increments>
+```
+
+However, if we want to reference an increment that it is not defined inside our `templates.xml` (an increment defined for another trigger), then we can use external incrementRef as shown below:
+
+```xml 
+<increment name="..." description="...">
+    <incrementRef ref="trigger_id::increment_id"/>
+</increment>
+```
+
+The ref string is split using as delimiter `::`. The first part of the string, is the `trigger_id` to reference. That trigger contains an `increment_id`. Currently, this functionality only works when both templates use the same kind of input file.
 
 == Java Template Logic
 
