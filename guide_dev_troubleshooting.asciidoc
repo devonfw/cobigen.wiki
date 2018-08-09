@@ -73,7 +73,8 @@ Build Issues could be like:
 ==== Solution
 In Eclipse, you can click the small downward arrow in the upper right corner of the Navigator/Project Explorer view and go to 'Top Level Elements' and point them to 'Projects'. This should show all the projects inside Project Explorer View. Also, Each plugin should point to respective branch.
 
-== Issue when testing Eclipse plugin by Running as Eclipse Application. Error message will be like:
+== Issue when testing Eclipse plugin by Running as Eclipse Application. 
+Error message will be like:
 ```
 1) Caused by: java.lang.ClassNotFoundException: An error occurred while automatically activating bundle com.devonfw.cobigen.eclipse
 2) org.osgi.framework.BundleException: Error starting module.
