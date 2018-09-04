@@ -72,3 +72,76 @@ Create a new issue with the following markdown contents for each release of any 
 * [ ] increase version on dev branch to next minor version + SNAPSHOT
 * [ ] Push
 ```
+
+== Testing process
+
+In this section, the testing process of certain CobiGen features will be described. This should be used as a quality assurance document to follow up before releasing these features:
+
+. Ionic and Angular templates: To properly test the Ionic and Angular templates we need to follow the next steps:
+
+* Copy the IonicJWT project from the worskpaces/examples folder and paste it to the workspaces/main folder, then import it into your workspace.
+* Add to the database of the project the following SQL script, so that we can test the retrieval of data.
+
+```SQL
+CREATE TABLE EMPLOYEE (
+
+  id BIGINT auto_increment ,
+
+  modificationCounter INTEGER NOT NULL,
+
+  employeeid BIGINT auto_increment,
+
+  name VARCHAR(255),
+
+  surname VARCHAR(255),
+
+  email VARCHAR(255),
+
+  PRIMARY KEY (employeeid)
+
+); 
+
+INSERT INTO EMPLOYEE (id, modificationCounter, employeeid, name, surname,email) VALUES (1, 1, 1, 'Mister','Boss','mister.boss@capgemini.com');
+
+INSERT INTO EMPLOYEE (id, modificationCounter, employeeid, name, surname,email) VALUES (2, 2, 2, 'Intern','Student', 'intern.student@capgemini.com'); 
+```
+* Create a Hibernate entity to map the data of the previous SQL script.
+
+```java
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Column;
+
+
+@Entity
+
+@javax.persistence.Table(name = "EMPLOYEE")
+
+public class EmployeeEntity {
+
+  @Column(name = "EMPLOYEEID")
+
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+  private Long employeeId;
+
+  @Column(name = "NAME")
+
+  private String name;
+
+  @Column(name = "SURNAME")
+
+  private String surname;
+
+  @Column(name = "EMAIL")
+
+  private String email;
+
+} 
+```
+* Using the EmployeeEntity, generate increments `CRUD DAO'S, CRUD REST services, CRUD SOAP services, CRUD logic (all in one), Entity infrastructture and TO's`. After generating, follow first the following tutorial related to link:howto_ionic-client-generation#generation[Ionic Client Generation] and afterwards the link:howto_angular-client-generation#generating[Angular tutorial].
+
+* Now you should be able to log-in in both applications and check whether you can see the data, create new items, remove them...
+
+

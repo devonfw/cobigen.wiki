@@ -42,7 +42,7 @@ After following those steps correctly, you should have the latest version of the
 == Generation
 
 We are going to generate the CRUD into a **sample application** that we have developed for 
-testing this functionality. You can clone or download it from link:https://github.com/oasp/oasp4js-ionic-application-template[here].
+testing this functionality. It is present on your `workspaces/examples` folder (oasp4js-ionic-application-template). If you do not see it, you can clone or download it from link:https://github.com/oasp/oasp4js-ionic-application-template[here].
 
 After having that sample app, please create an link:https://github.com/oasp/oasp4j/wiki/tutorial-newapp[OASP4J project] and then start implementing the ETO: You will find an example link:https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/tablemanagement/logic/api/to/TableEto.java[here].
 
