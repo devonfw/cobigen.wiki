@@ -105,7 +105,9 @@ INSERT INTO EMPLOYEE (id, modificationCounter, employeeid, name, surname,email
 
 INSERT INTO EMPLOYEE (id, modificationCounter, employeeid, name, surname,email) VALUES (2, 2, 2, 'Intern','Student', 'intern.student@capgemini.com'); 
 ```
+
 * Create a Hibernate entity to map the data of the previous SQL script.
+
 
 ```java
 import javax.persistence.Entity;
@@ -140,6 +142,7 @@ public class EmployeeEntity {
 
 } 
 ```
+
 * Using the EmployeeEntity, generate increments `CRUD DAO'S, CRUD REST services, CRUD SOAP services, CRUD logic (all in one), Entity infrastructture and TO's`. After generating, follow first the following tutorial related to link:howto_ionic-client-generation#generation[Ionic Client Generation] and afterwards the link:howto_angular-client-generation#generating[Angular tutorial].
 
 * Now you should be able to log-in in both applications and check whether you can see the data, create new items, remove them...
