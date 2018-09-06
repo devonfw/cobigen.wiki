@@ -77,7 +77,9 @@ Create a new issue with the following markdown contents for each release of any 
 
 In this section, the testing process of certain CobiGen features will be described. This should be used as a quality assurance document to follow up before releasing these features:
 
-. Ionic and Angular templates: To properly test the Ionic and Angular templates we need to follow the next steps:
+=== Ionic and Angular
+
+To properly test the Ionic and Angular templates we need to follow the next steps:
 
 * Copy the IonicJWT project from the worskpaces/examples folder and paste it to the workspaces/main folder, then import it into your workspace.
 * Add to the database of the project the following SQL script, so that we can test the retrieval of data.
@@ -145,6 +147,30 @@ public class EmployeeEntity {
 
 * Using the EmployeeEntity, generate increments `CRUD DAO'S, CRUD REST services, CRUD SOAP services, CRUD logic (all in one), Entity infrastructture and TO's`. After generating, follow first the following tutorial related to link:howto_ionic-client-generation#generation[Ionic Client Generation] and afterwards the link:howto_angular-client-generation#generating[Angular tutorial].
 
-* Now you should be able to log-in in both applications and check whether you can see the data, create new items, remove them...
+* The final step before releasing should be creating an issue with the following Markdown template. If every test scenario is completed, then testing phase is over and you can release.
+
+```markdown
+
+**Quality assurance plan Ionic and Angular:**
+
+***1. Preparation***
+* [ ] Follow [this tutorial](https://github.com/devonfw/tools-cobigen/wiki/mgmt__release_and_deployment_process#ionic-and-angular) to start the testing phase
+
+***2. Testing scenarios***
+* [ ] You are able to log-in into both Ionic and Angular apps using JWT authentication.
+* [ ] You are able to log-in into Angular using csrf authentication.
+* [ ] You are able to retrieve all the employees in both Ionic and Angular.
+* [ ] You are able to create an employee in both Ionic and Angular.
+* [ ] You are able to find an employee by any of its fields in both Ionic and Angular.
+* [ ] You are able to update an employee by any of its fields in both Ionic and Angular.
+* [ ] You are able to use [swipe functionality](https://ionicframework.com/docs/api/components/item/ItemSliding/) to update or delete an employee in Ionic.
+* [ ] You are able to use the [Ionic refresher](https://ionicframework.com/docs/api/components/refresher/Refresher/).
+
+
+***3. Deployment***
+
+If every of these test scenarios are checked out, then release process can continue.
+```
+
 
 
