@@ -77,7 +77,7 @@ Create a new issue with the following markdown contents for each release of any 
 
 In this section, the testing process of certain CobiGen features will be described. This should be used as a quality assurance document to follow up before releasing these features:
 
-== Update templates feature
+=== Update templates feature
 
 Starting from a clean devonfw 3.0.0 distribution, follow the next steps to test the link:https://github.com/devonfw/tools-cobigen/projects/9[new feature for updating templates]:
 
