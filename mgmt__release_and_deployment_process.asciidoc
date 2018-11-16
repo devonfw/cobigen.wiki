@@ -77,11 +77,50 @@ Create a new issue with the following markdown contents for each release of any 
 
 In this section, the testing process of certain CobiGen features will be described. This should be used as a quality assurance document to follow up before releasing these features:
 
+== Update templates feature
+
+Starting from a clean devonfw 3.0.0 distribution, follow the next steps to test the link:https://github.com/devonfw/tools-cobigen/projects/9[new feature for updating templates]:
+
+* Open devonfw distribution, right click on a Java entity. Click on `CobiGen -> Healtcheck`. It should:
+
+.. Throw message stating that there are no templates. It asks you to download them. If you cancel it, nothing happens, if you accept, it should say "Templates downloaded succesfully".
+
+.. After downloading the templates, you should see two `OK` values on _CobiGen_Templates_ and on _context.xml_.
+
+... If you click on `Advanced Health Check` everything should be green.
+
+.. Now, right click again on `CobiGen -> Generate`. As you have already downloaded the templates, it should directly start loading them, without asking to download them again. 
+
+.. Try to generate something. The generated files should be visible after generating.
+
+```markdown
+
+**Quality assurance plan Update Templates feature:**
+
+***1. Preparation***
+* [ ] Follow [this tutorial](https://github.com/devonfw/tools-cobigen/wiki/mgmt__release_and_deployment_process#update-templates-feature) to start the testing phase
+
+***2. Testing scenarios***
+* [ ] A message is thrown informing that there are no templates.
+* [ ] It asks you to download templates.
+* [ ] If you cancel it, nothing happens.
+* [ ] If you accept it, a new window is shown with: Templates downloaded succesfully.
+* [ ] You should see two OK values.
+* [ ] If you press on Advanced Health check, everything should be green.
+* [ ] If you try to generate, it directly reads the templates.
+* [ ] You are able to generate and you see the generated files.
+
+
+***3. Deployment***
+
+If every of these test scenarios are checked out, then release process can continue.
+```
+
 === Ionic and Angular
 
 To properly test the Ionic and Angular templates we need to follow the next steps:
 
-* Copy the IonicJWT project from the worskpaces/examples folder and paste it to the workspaces/main folder, then import it into your workspace.
+* Copy the _jwtsample_ project from the worskpaces/examples folder and paste it to the workspaces/main folder, then import it into your workspace.
 * Add to the database of the project the following SQL script, so that we can test the retrieval of data.
 
 ```SQL
