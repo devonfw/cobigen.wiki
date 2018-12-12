@@ -15,29 +15,13 @@ It includes installing:
 ** link:https://nodejs.org/en/[NodeJS]: We have to use "NPM" for downloading packages.
 ** Ionic CLI and Cordova.
 
-If _CobiGen_Templates_ is not already imported into your workspace, follow the next steps:
+If _CobiGen_Templates_ are not already downloaded, follow the next steps:
 
-- Click on the Eclipse's menu _File > Import > Existing Projects into Workspace_ and browse to select the `workspaces/main/CobiGen_Templates` directory. 
+- Right click on any file of your workspace _CobiGen > Update Templates_ and now you are able to start the generation. 
 
-- Click _Finish_ and you should have the _CobiGen_Templates_ as a new project in Eclipse's workspace.
-
-Also verify that you have the **latest templates of CobiGen**. Your templates folder must contain the `crud_ionic_client_app` folder.
-If you do not see it, please follow the next steps:
-
-** Download the link:https://github.com/devonfw/tools-cobigen[CobiGen repository] as a zip file, as shown on the image below:
-
-image::images/howtos/ionic-gen/downloadTemplates.png[CobiGen Download repository,width="500"link="images/howtos/ionic-gen/downloadTemplates.png"]
-
-** Open the zip file and extract only **\cobigen-templates\templates-oasp4j\** wherever you want.
-
-** From that extracted folder, copy the files `context.xml` and `crud_ionic_client_app`. Paste them into your `workspaces/main/CobiGen_Templates` directory. Therefore, you must override
-the old context.xml file with the new one.
+- If you want to adapt them, click _Adapt Templates_ and you should have the _CobiGen_Templates_ as a new project in Eclipse's workspace.
 
 After following those steps correctly, you should have the latest version of the templates ready to use.
-
-
-
-
 
 == Generation
 
