@@ -37,7 +37,7 @@ image::images/howtos/EA-gen/exporting.png[Eclipse CobiGen generation,width="500"
 
 To open that window, see link:http://sparxsystems.com/enterprise_architect_user_guide/13.5/model_publishing/exporttoxmi.html[this] tutorial.
 
-After having that exported file, change its extension from `xmi` to `xml`. Then create an link:https://github.com/oasp/oasp4j/wiki/tutorial-newapp[OASP4J project] and import the exported file into the `core` of your OASP4J project.
+After having that exported file, change its extension from `xmi` to `xml`. Then create an link:https://github.com/devonfw/devon4j/wiki/tutorial-newapp[devon4j project] and import the exported file into the `core` of your devon4j project.
 
 Now we are going to start the generation, right-click your exported file and select  _CobiGen > Generate_, finally select the entity infrastructure increment:
 

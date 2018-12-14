@@ -77,7 +77,7 @@ on the 'info' part of the file, and the local ones, that are defined inside each
 Therefore, if you want to define the root package, then you will have to declare it on the 'info' part.
 That way, all your entities will be generated under the same root package.
 
-image:images/howtos/openapi-gen/extensionPropertyFile.png[Swagger at OASP4J Project, height="520",link="images/howtos/openapi-gen/extensionPropertyFile.png"]
+image:images/howtos/openapi-gen/extensionPropertyFile.png[Swagger at devon4j Project, height="520",link="images/howtos/openapi-gen/extensionPropertyFile.png"]
 
 If no extension with that name was found, then an empty string will be assigned.
 
@@ -94,7 +94,7 @@ If no extension with that name was found, then an empty string will be assigned.
 The 'property' variable assignment tries to find the property `value` of the entities defined on the schema. 
 The value is assigned to the `key`. The current properties that you will able to get are:
 
-.   `ComponentDef *component*`: It is an object that stores the configuration of an oasp4j component. Its only
+.   `ComponentDef *component*`: It is an object that stores the configuration of an devon4j component. Its only
     property is `List<PathDef> *paths*` which contains the paths as the ones shown <<paths,here>>.
 
 .   `String *componentName*`: Stores the name of the `x-component` tag for this entity.
@@ -231,16 +231,16 @@ for each file to be generated defined at templates.xml, must set the mergeStarte
 The Swagger file must follow the OpenApi 3.0 standard to be readable by CobiGen, otherwise and error will be thrown.
 A full documentation about how to follow this standard can be found link:https://swagger.io/docs/specification/about/[Swagger3 Docs].
 
-The Swagger file must be at the core folder of your OASP4J project, like shown below:
+The Swagger file must be at the core folder of your devon4j project, like shown below:
 
-image:images/howtos/openapi-gen/openapi_howto1.png[Swagger at OASP4J Project, width="450",link="images/howtos/openapi-gen/openapi_howto1.png"]
+image:images/howtos/openapi-gen/openapi_howto1.png[Swagger at devon4j Project, width="450",link="images/howtos/openapi-gen/openapi_howto1.png"]
 
-To be compatible with CobiGen and OASP4J, it must follow some specific configurations. This configurations also allows to avoid redundant definitions as SearchCriterias and PaginatedList objects are used at the services definitions.
+To be compatible with CobiGen and devon4j, it must follow some specific configurations. This configurations also allows to avoid redundant definitions as SearchCriterias and PaginatedList objects are used at the services definitions.
 
 [[paths]]
 === Paths
 
-* Just adding the _tags_ property at the end of the service definitions with the items _SearchCriteria_ and/or _paginated_ put into CobiGen knowledge that an standard OASP4J SearchCriteria and/or PaginateListTo object must be generated. That way, the Swagger file will be easier to write and even more understandable.
+* Just adding the _tags_ property at the end of the service definitions with the items _SearchCriteria_ and/or _paginated_ put into CobiGen knowledge that an standard devon4j SearchCriteria and/or PaginateListTo object must be generated. That way, the Swagger file will be easier to write and even more understandable.
 * The path must start with the component name, that way this operation would be included into the component services list.
 
 ```yaml

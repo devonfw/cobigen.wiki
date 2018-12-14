@@ -96,6 +96,13 @@ image:images/howtos/eclipse-plugin/eclipse-plugin_sshot1.png[CobiGen Menu,width=
 
 The *workbenchcontrol* package provides to the plugin the listener regarding to the templates project, the listener for logging needs and the handler for the two main use cases (Generate and HealthCheck).
 
+== Update Templates: 
+Update Template: Select Entity file and right click then select cobigen Update Templates after that click on download then download successfully will be come .
+
+== Adapt Templates
+
+Adapt Template: Select Entity file and right click then select cobigen  Adapt Template.If cobigen template  jar not available then it download automatically.If Cobigen templates is already then it will oveeride existing template in workspace and click on OK then imported template successfully message will come .If Template not available the it automatically 
+
 === Generate Action Handler
 
 The wizard launching is the responsibility of the generate handler (*__GenerateHandler.java__*). In case of Generate action and depending of the input provided for that, the handler will create a JavaGeneratorWrapper or XMlGeneratorWrapper object.
@@ -203,7 +210,7 @@ if (((IStructuredSelection) sel).size() > 1 || (((IStructuredSelection) sel).siz
      wiz.open();
      LOG.info("Generate Wizard opened.");
 }
-
+Adapt Template: Select Entity file and right click then select cobigen  Adapt Template.If cobigen template  jar not available then it download automatically.If Cobigen templates is already then it will oveeride existing template in workspace and click on OK then imported template successfully message will come .If Template not available the it automatically 
 === Wizard and WizardPages
 
 The Wizard class from the *org.eclipse.jface.wizard* package provides the functionality to build custom wizards. This class controls the navigation between the different pages and provides the base user interface, for example, an area for error and information messages.

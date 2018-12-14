@@ -75,7 +75,7 @@ For generation using the CobiGen maven plug-in, the CobiGen configuration can be
 </build>
 ```
 +
-We currently provide a generic deployed version of the templates on the oasp-nexus for Register Factory (`<artifactId>cobigen-templates-rf</artifactId>`) and for the OASP itself (`<artifactId>cobigen-templates-oasp</artifactId>`).
+We currently provide a generic deployed version of the templates on the devonfw-nexus for Register Factory (`<artifactId>cobigen-templates-rf</artifactId>`) and for the devonfw itself (`<artifactId>cobigen-templates-devonfw</artifactId>`).
 
 == Build Configuration
 
@@ -138,7 +138,7 @@ Since version 3.0.0, the link:cobigen-core_configuration#plugin-mechanism[plug-i
       <dependencies>
         <dependency>
           <groupId>com.devonfw.cobigen<groupId>
-          <artifactId>templates-oasp4j</artifactId>
+          <artifactId>templates-devon4j</artifactId>
           <version>2.0.0</version>
         </dependency>
         <dependency>
@@ -189,7 +189,7 @@ Since version 3.0.0, the link:cobigen-core_configuration#plugin-mechanism[plug-i
       <dependencies>
         <dependency>
           <groupId>com.devonfw.cobigen</groupId>
-          <artifactId>templates-oasp4j</artifactId>
+          <artifactId>templates-devon4j</artifactId>
           <version>2.0.0</version>
         </dependency>
         <dependency>
