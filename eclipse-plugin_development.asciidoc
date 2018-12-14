@@ -96,12 +96,12 @@ image:images/howtos/eclipse-plugin/eclipse-plugin_sshot1.png[CobiGen Menu,width=
 
 The *workbenchcontrol* package provides to the plugin the listener regarding to the templates project, the listener for logging needs and the handler for the two main use cases (Generate and HealthCheck).
 
-== Update Templates: 
-Update Template: Select Entity file and right click then select cobigen Update Templates after that click on download then download successfully will be come .
+=== Update Templates: 
+Update Template: Select Entity file and right click, then select cobigen Update Templates after that click on download then download successfully will be come.
 
-== Adapt Templates
+=== Adapt Templates
 
-Adapt Template: Select Entity file and right click then select cobigen  Adapt Template.If cobigen template  jar not available then it download automatically.If Cobigen templates is already then it will oveeride existing template in workspace and click on OK then imported template successfully message will come .If Template not available the it automatically 
+Adapt Template: Select Entity file and right click then select cobigen _Adapt Template_ .If cobigen template jar not available then it download automatically. If Cobigen templates is already then it will override existing template in workspace and click on OK then imported template successfully message will come.
 
 === Generate Action Handler
 
