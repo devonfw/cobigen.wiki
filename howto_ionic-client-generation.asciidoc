@@ -6,6 +6,8 @@ toc::[]
 We are going to show you **how to** generate a CRUD Ionic application from an **ETO**
 using CobiGen. 
 
+NOTE: This is a short introduction to the Ionic generation. For a deeper tutorial including the generation of the backend, we strongly recommend you to follow link:files/HOW-TO-Devonfw-3.0.0-CobiGen-PoC-E2E_v3.6.pdf[this document] (visible from Capgemini's network).
+
 == Prerequisites
 
 Before starting, make sure you already have in your computer:
@@ -52,7 +54,7 @@ different projects_.
 
 image::images/howtos/ionic-gen/wizardCobiGen.png[CobiGen Ionic Wizard,width="500"link="images/howtos/ionic-gen/wizardCobiGen.png"]
 
-NOTE: By default, the generated files will be placed inside "oasp4ionic-application-template", next to the root of your project's folder.
+NOTE: By default, the generated files will be placed inside "devon4ng-ionic-application-template", next to the root of your project's folder.
 See the image below to know where they are generated. For **changing the generation path** and the name of the application go to _CobiGen_Templates/crud_ionic_client_app/cobigen.properties_.
 
 image::images/howtos/ionic-gen/pathOfGeneration.png[Generation path,width="500"link="images/howtos/ionic-gen/pathOfGeneration.png"]
