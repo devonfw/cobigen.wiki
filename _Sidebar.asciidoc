@@ -8,7 +8,8 @@
 ==== HowTo's
 * link:howto_angular-client-generation[Angular Client Generation]
 * link:howto_ionic-client-generation[Ionic Client Generation]
-* link:howto_EA-client-generation[Enterprise Architect UML diagram Generation]
+* link:-client-generatiohowto_EAn[Enterprise Architect UML diagram Generation]
+* link:howto_Cobigen-CLI-generation[Cobigen CLI Manual]
 
 === Configuration
 * link:cobigen-core_configuration[CobiGen Configuration]
