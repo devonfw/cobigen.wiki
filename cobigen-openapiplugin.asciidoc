@@ -324,7 +324,7 @@ paths:
           description: Any
   /salemanagement/v1/sale/{bla}:
     get:
-      operationId: findSale
+      operationId: findSaleBla
       parameters:
         - name: bla
           in: path
