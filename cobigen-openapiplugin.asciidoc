@@ -3,7 +3,7 @@ toc::[]
 
 = OpenApi Plug-in
 
-The OpenApi Plug-in enables the support for Swagger files that follows the OpenApi 3.0 standard as input for CobiGen. Until now, CobiGen was though to follow a "code first" generation, with this plugin, now can follow too the "contract first" strategy
+The OpenApi Plug-in enables the support for Swagger files that follows the OpenApi 3.0 standard as input for CobiGen. Until now, CobiGen was thought to follow a "code first" generation, with this plugin, now it can also the "contract first" strategy
 
 * *Code First*
 ** Generating from a file with code (Java/XML code in our case)
@@ -241,10 +241,11 @@ To be compatible with CobiGen and devon4j, it must follow some specific configur
 === Paths
 
 * Just adding the _tags_ property at the end of the service definitions with the items _SearchCriteria_ and/or _paginated_ put into CobiGen knowledge that an standard devon4j SearchCriteria and/or PaginateListTo object must be generated. That way, the Swagger file will be easier to write and even more understandable.
-* The path must start with the component name, that way this operation would be included into the component services list.
+* The path must start with the component name, and define an `x-component` tag with the component name. That way this service will be included into the component services list.
 
 ```yaml
   /componentnamemanagement/v1/entityname/customOperation/:
+    x-component: componentnamemanagement
     post:
       summary: 'Summary of the operation'
       description: Description of the operation.
@@ -265,14 +266,31 @@ To be compatible with CobiGen and devon4j, it must follow some specific configur
         - paginated
 ```
 
-=== Full example
+[[service]]
+=== Service based generation
 
-This example yaml file can be download from link:files/devonfw.yml[here].
+In previous CobiGen versions, we were able to generate code from a contract-first OpenApi specification only when we defined components like the following:
 
-[WARNING] 
-As you will see on the file, "x-component" tags are obligatory. They have to be defined for each component (entity).
-In addition, you will find the global variable "x-rootpackage" that are explained <<openapi-variable-assignment,here>>.
+```yaml
+components:
+    schemas:
+        Shop:
+          x-component: shopmanagement
+          description: Entity definiton of Shop
+          type: object
+          properties:
+            shopExample:
+              type: string
+              maxLength: 100
+              minLength: 5
+              uniqueItems: true
+```
 
+We could not generate services without the definition of those components. 
+
+In our current version, we have overcomed it, so that now we are able to generate all the services independently. You just need to add an `x-component` tag with the name of the component that will make use of that service. See <<paths, here>>.
+
+An small OpenAPI example defining only services can be found below:
 
 ```yaml
 openapi: 3.0.0
@@ -285,7 +303,67 @@ info:
   version: 1.0.0
   x-rootpackage: com.capgemini.spoc.openapi
 paths:
+  /salemanagement/v1/sale/{saleId}:
+    x-component: salemanagement
+    get:
+      operationId: findSale
+      parameters:
+        - name: saleId
+          in: path
+          required: true
+          description: The id of the pet to retrieve
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Any
+  /salemanagement/v1/sale/{bla}:
+    x-component: salemanagement
+    get:
+      operationId: findSaleBla
+      parameters:
+        - name: bla
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 10
+            maximum: 200
+      responses:
+        '200':
+          description: Any
+
+```
+
+Then, the increment that you need to select for generating those services is _Crud devon4ng Service based Angular_:
+
+image:images/howtos/openapi-gen/service_based.png[Service based generation, width="500",link="images/howtos/openapi-gen/service_based.png"]
+
+
+
+=== Full example
+
+This example yaml file can be download from link:files/devonfw.yml[here].
+
+[WARNING] 
+As you will see on the file, "x-component" tags are obligatory if you want to generate components (entities). They have to be defined for each one.
+In addition, you will find the global variable "x-rootpackage" that are explained <<openapi-variable-assignment,here>>.
+
+
+```yaml
+openapi: 3.0.0
+servers:
+  - url: 'https://localhost:8081/server/services/rest'
+    description: Just some data
+info:
+  title: Devon Example
+  description: Example of a API definition
+  version: 1.0.0
+  x-rootpackage: com.devonfw.angular.test
+paths:
   /shopmanagement/v1/shop/{shopId}:
+    x-component: shopmanagement
     get:
       operationId: findShop
       parameters:
@@ -310,6 +388,7 @@ paths:
         '404':
           description: Not found
   /salemanagement/v1/sale/{saleId}:
+    x-component: salemanagement
     get:
       operationId: findSale
       parameters:
@@ -322,31 +401,18 @@ paths:
       responses:
         '200':
           description: Any
-  /salemanagement/v1/sale/{bla}:
-    get:
-      operationId: findSaleBla
-      parameters:
-        - name: bla
-          in: path
-          required: true
-          schema:
-            type: integer
-            format: int64
-            minimum: 10
-            maximum: 200
-      responses:
-        '200':
-          description: Any
   /salemanagement/v1/sale/:
+    x-component: salemanagement
     post:
       responses:
         '200':
           description: Any
       requestBody:
-        $ref: '#/components/requestBodies/ShopData'
+        $ref: '#/components/requestBodies/SaleData'
       tags:
        - searchCriteria
   /shopmanagement/v1/shop/new:
+    x-component: shopmanagement
     post:
       responses:
        '200':
@@ -365,8 +431,10 @@ components:
               maxLength: 100
               minLength: 5
               uniqueItems: true
-          x-manytomany: Shop
-          x-onetoone: Sale
+            sales:
+              type: array # Many to One relationship
+              items:
+                $ref: '#/components/schemas/Sale'
         Sale:
           x-component: salemanagement
           description: Entity definiton of Shop
@@ -377,8 +445,6 @@ components:
               format: int64
               maximum: 100
               minimum: 0
-          x-onetoone: Shop
-          x-onetomany: Shop
           required:
             - saleExample
 
@@ -389,6 +455,13 @@ components:
               schema:
                 $ref: '#/components/schemas/Shop'
           required: true
+        SaleData:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sale'
+          required: true
+ 
  
  
 ```
