@@ -338,7 +338,7 @@ paths:
 
 Then, the increment that you need to select for generating those services is _Crud devon4ng Service based Angular_:
 
-image:images/howtos/openapi-gen/service_based.png[Service based generation, width="500",link="images/howtos/openapi-gen/service_based.png"]
+image:images/howtos/openapi-gen/service_based.png[Service based generation, width="450",link="images/howtos/openapi-gen/service_based.png"]
 
 
 
