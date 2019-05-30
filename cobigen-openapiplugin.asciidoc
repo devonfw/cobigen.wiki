@@ -177,8 +177,9 @@ The Cobigen OpenApi Plug-in implements an input reader for OpenApi 3.0 files. Th
 ** *unidirectional* ('boolean' :: *true* if the relationship is unidirectional, false by default)
 
 * *PathDef* ('Map<String, Object>' :: common element structure)
-** *pathURI* ('String' :: Uri of the path)
+** *rootComponent* ('String' :: the first segment of the path)
 ** *version* ('String' :: version of the service)
+** *pathURI* ('String' :: URI of the path, the segment after the version)
 ** *operations* ('List<OperationDef>' :: List of operations for this path)
 
 * *OperationDef* ('Map<String, Object>' :: common element structure)
