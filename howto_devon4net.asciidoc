@@ -16,13 +16,6 @@ In order to make it work we are using https://github.com/devonfw/tools-cobigen[C
 == [navy]#Getting things ready#
 
 
-=== [navy]#CobiGen Templates#
-
-In order to use CobiGen we will run *eclipse-main.bat* that we can find in the root folder of the devonfw distribution.
-
-[[img-cobigen]]
-image::images/howtos/devon4net/howtos/devon4net/cobigen_templates.png["cobigen", width="450", link="images/howtos/devon4net/cobigen_templates.png"]
-
 === [navy]#devon4net Templates#
 
 We are going to use the template of devon4net as a base to generate all the code, so what we have to do now is to download said template using the following steps.
