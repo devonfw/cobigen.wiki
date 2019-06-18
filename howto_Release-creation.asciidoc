@@ -9,7 +9,7 @@ Fire up a command prompt from the CobiGen IDE environment (using `console.bat` f
 
 [source,bash]
 ----
-python "<path_to_script_you_are_changing>" -d -g devonfw/tools-cobigen -r "<path_of_your_just_cloned_fork>" -k "yourcapgemini@mail.com" -c
+python "<path_to_release_script_parent_folder>/create_release.py" -d -g devonfw/tools-cobigen -r "<path_of_your_just_cloned_fork>" -k "yourcapgemini@mail.com" -c
 ----
 
 NOTE: The CobiGen development environment comes with all required python packages needed for the release script. However, if you encounter errors like `no module named xyz found` you might want to consider running the following command:
