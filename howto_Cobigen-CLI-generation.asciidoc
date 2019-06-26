@@ -64,6 +64,12 @@ First of all unzip the cobigen CLI doc file then execute the cobigen.bat file .
 after that provide value in below formate .
 cobigen generate <inputFile> --out <outputRootPath>
 
+Suppose if you are not providing input file like below then below output will be come .
+
+image::images/WithoutParam.PNG[Generation path, link="images/WithoutParam.PNG"]
+
+Below are example of with input file .
+
 image::images/CLIArgumentImage.png[Generation path, link="images/CLIArgumentImage.png"]
 
 In this image -i is as increment optional ,You can provide option how much increment you want to generate .
@@ -72,6 +78,7 @@ Option -h opens the man page about the selected command.
 Option -v debug information, verbose log
 out is specified the target of generate template .
 <outputRootPath> The project file path in which you want to generate your code .
+
 
 Increments: The increment you want to generate, with the option –list/ -l and no other parameters it will show you a complete list of all increments .
 
