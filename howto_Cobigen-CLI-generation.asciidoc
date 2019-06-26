@@ -71,12 +71,14 @@ Option -v debug information, verbose log .
 Option -h opens the man page about the selected command.
 Option -v debug information, verbose log
 out is specified the target of generate template .
-<outputRootPath> this is target path of Template .
+<outputRootPath> The project file path in which you want to generate your code .
+
+Increments: The increment you want to generate, with the option –list/ -l and no other parameters it will show you a complete list of all increments .
+
 Suppose if not provide any increment then it will be ask to user please provide yours choice increments .
 Below are some example .
 
 image::images/WithoutIncrOutPut.PNG[Generation path, link="images/WithoutIncrOutPut.PNG"]
-
 After choose some increment by user like below .
 
 image::images/selectedIncr.PNG[Generation path, link="images/selectedIncr.PNG.PNG"]
