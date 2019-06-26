@@ -7,29 +7,30 @@ toc::[]
 
 Following are the step need to be follow up .
 
-= Build Configuration
-Using the following configuration you will be able to customize your generation as follows:
+= Commands and options
+Using the following command and option you will be able to customize your generation as follows:
+
+•<cobigen>: Cobigen code generator name .
+
+•<generate>: This command  stand for generate template .
+
+•<InputGlob>: The glob pattern of the input file or the whole path of the input file from which the code will be generated.
+
+•<increment>: specifies an increment ID to be generated. You can specify one single increment with content ALL to generate all increments matching the input(s).
+
+•<outputRootPath>: The project file path in which you want to generate your code. In small project you don’t need to give a targetPath, cobigen should recognize this and should automatically use this project .
 
 
-•<destinationRoot> specifies the root directory the relative destinationPath of CobiGen templates configuration should depend on. Default ${basedir}
+•<template>: specifies a template ID to be generated. You can specify one single template with content ALL to generate all templates matching the input(s).
 
+•<Option -v>: This option is for debug information, verbose log .
 
-•<inputPackage> declares a package name to be used as input for batch generation. This refers directly to the CobiGen Java Plug-in container matchers of type package configuration.
+•<Option -h>: This option for the help about the selected command.
 
+•< --increment (-i)>:This is for as you want increment you can provide selected list value with comma.
 
-•<inputFile> declares a file to be used as input. The CobiGen maven plug-in will try to parse this file to get an appropriate input to be interpreted by any CobiGen plug-in.
+•<--out>: This option is specified the target of generate template .
 
-
-•<increment> specifies an increment ID to be generated. You can specify one single increment with content ALL to generate all increments matching the input(s).
-
-
-•<template> specifies a template ID to be generated. You can specify one single template with content ALL to generate all templates matching the input(s).
-
-
-•<forceOverride> specifies an overriding behavior, which enables non-mergable resources to be completely rewritten by generated contents. For mergable resources this flag indicates, that conflicting fragments during merge will be replaced by generated content. Default: false
-
-
-•<failOnNothingGenerated> specifies whether the build should fail if the execution does not generate anything.
 == Example for a simple build configuration
 
 <build>
@@ -73,12 +74,6 @@ Below are example of with input file .
 image::images/CLIArgumentImage.png[Generation path, link="images/CLIArgumentImage.png"]
 
 In this image -i is as increment optional ,You can provide option how much increment you want to generate .
-Option -v debug information, verbose log .
-Option -h opens the man page about the selected command.
-Option -v debug information, verbose log
-out is specified the target of generate template .
-<outputRootPath> The project file path in which you want to generate your code .
-
 
 Increments: The increment you want to generate, with the option –list/ -l and no other parameters it will show you a complete list of all increments .
 
