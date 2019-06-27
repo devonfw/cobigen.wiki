@@ -44,7 +44,7 @@ image::images/WithoutParam.PNG[Generation path, link="images/WithoutParam.PNG"]
 
 Below are example of with input file .
 
-image::images/CLIArgumentImage.png[Generation path, link="images/CLIArgumentImage.png"]
+image::images/CLIArgumentImage.PNG[Generation path, link="images/CLIArgumentImage.PNG"]
 
 In this image -i is as increment optional ,You can provide option how much increment you want to generate .
 
