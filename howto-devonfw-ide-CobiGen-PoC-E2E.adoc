@@ -70,9 +70,9 @@ image:images/howtos/e2e_gen/image16.png[sql file]
 *_WARNING_*: please note that there are 2 underscore in the name !
 
 [source, sql]
-INSERT INTO EMPLOYEE (id, modificationCounter, employeeid, name, surname,email) VALUES (1, 1, 1, 'Stefano','Rossini','stefano.rossini@capgemini.com');
-INSERT INTO  EMPLOYEE (id, modificationCounter, employeeid, name, surname,email) VALUES (2, 2, 2, 'Angelo','Muresu', 'angelo.muresu@capgemini.com');
-INSERT INTO EMPLOYEE (id, modificationCounter, employeeid, name, surname,email) VALUES (3, 3, 3, 'Jaime','Gonzalez', 'jaime.diaz-gonzalez@capgemini.com');
+INSERT INTO EMPLOYEE (id, modificationCounter, employeeid, name, surname,email) VALUES (1, 1, 1, 'Albert','Miller','albert.miller@capgemini.com');
+INSERT INTO  EMPLOYEE (id, modificationCounter, employeeid, name, surname,email) VALUES (2, 2, 2, 'Wills','Smith', 'wills.smith@capgemini.com');
+INSERT INTO EMPLOYEE (id, modificationCounter, employeeid, name, surname,email) VALUES (3, 3, 3, 'Jaime','Thomas', 'jaime.thomas@capgemini.com');
 
 image:images/howtos/e2e_gen/image17.png[sql insert]
 
@@ -163,7 +163,7 @@ service class path>/<service method path>
 * <server> refers to server with port no. (ie: localhost:8081)
 * <app> is in the application.propeeties (empty in our case, see above)
 * <rest service class path> refers to EmployeemanagementRestService: (i.e: /employeemanagement/v1)
-* <service method path>/employee/\{id}  (i.e: for  getEmployee method)
+* <service method path>/employee/\{id}  (i.e: for  getEmployee method)
 
 
 image:images/howtos/e2e_gen/image28.png[url mapping]
@@ -229,7 +229,7 @@ image:images/howtos/e2e_gen/image38.png[eclipse]
 image:images/howtos/e2e_gen/image39.png[angular ee layer]
 
 [arabic, start=6]
-. IMPORTANT now you have to add in the *_app-routing.module.ts_* file the next content, as a child of HomeComponent, in order to enable the route of the new generated component
+. IMPORTANT now you have to add in the *_app-routing.module.ts_* file the next content, as a child of HomeComponent, in order to enable the route of the new generated component
 
 [source, ts]
 ,\{
