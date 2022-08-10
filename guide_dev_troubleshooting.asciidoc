@@ -3,11 +3,11 @@
 = Troubleshooting for Developers
 
 == CobiGen-eclipse or CobiGen-eclipse-test has build errors after git clone or pull
-This might be caused as of the fact, that the `cobigen-eclipse*/lib` folder is not available after initial cloning or the contents of the lib folder are not in sync with the dependencies specified in the pom.xml respectively with the classpath inclusions in the `plugin.xml` (tab runtime).
+This might be caused by the fact, that the `cobigen-eclipse*/lib` folder is not available after initial cloning or the contents of the lib folder are not in sync with the dependencies specified in the pom.xml respectively with the classpath inclusions in the `plugin.xml` (tab runtime).
 
 ==== Solution
 
-In any of these cases you can fix the issue by running a `mvn clean package -Pp2-build-photon`.
+In any of these cases, you can fix the issue by running a `mvn clean package -Pp2-build-photon`.
 
 == Getting Not authorized , Reason Phrase: Unauthorized
 You are facing an error like
@@ -34,9 +34,9 @@ ic (https://devon.s2-eu.capgemini.com/nexus/content/groups/public/): Not authori
 Please note the message Not authorized , ReasonPhrase: Unauthorized. -> [Help 2]!
 
 1. Please check, that you run the command by using the console.bat or a similar console initialized with the IDE environment variables.
-2. Please check your corporate login in the variables-customized.bat to be correct (`DEVON_NEXUS_USER` and `DEVON_NEXUS_PASSWD`). Make sure, that you restart the console.bat you are working in after changing the variables-customized.bat. Same holds for eclipse instances running. Please restart to make the new values accessible.
+2. Please check your corporate login in the variables-customized.bat to be correct (`DEVON_NEXUS_USER` and `DEVON_NEXUS_PASSWD`). Make sure, that you restart the console.bat you are working in after changing the variables-customized.bat. The same holds for eclipse instances running. Please restart to make the new values accessible.
 3. Please check your password to http://www.robvanderwoude.com/escapechars.php[escape special characters].
-4. Please check whether you are able to login to https://devon.s2-eu.capgemini.com and Nexus is up and running. If you cannot login, contact one of the main developers.
+4. Please check whether you can log in to https://devon.s2-eu.capgemini.com and Nexus is up and running. If you cannot log in, contact one of the main developers.
 
 == Testing changes on the CobiGen-core
 
@@ -44,14 +44,14 @@ To test changes implemented on the `cobigen-core` you have to follow the next pr
 
 1. Open a console and step into `cobigen/cobigen-core-parent`. Run `mvn clean install` and remember the jar version you have just installed.
 2. On Eclipse, go to `cobigen/cobigen-eclipse` pom.xml and change the `<version>` of your `cobigen-core`.
-3. Also check on the `cobigen/cobigen-core-parent` pom-xml that it is using the just installed version.
+3. Also, check on the `cobigen/cobigen-core-parent` pom-xml that it is using the just installed version.
 4. Open a console and step into `cobigen/cobigen-eclipse`. Run `mvn clean package -Pp2-build-photon,p2-build-stable,p2-build-experimental`.
-5. On Eclipse, go to `cobigen/cobigen-eclipse` and double-click 'plugins.xml'. On the bottom, click on 'runtime' tab. On 'classpath', add a new library and choose the jars you have just installed.
+5. On Eclipse, go to `cobigen/cobigen-eclipse` and double-click 'plugins.xml'. On the bottom, click on the 'runtime' tab. On 'classpath', add a new library and choose the jars you have just installed.
 6. Refresh on Eclipse, press F5 on the `cobigen-eclipse` inside Eclipse.
 5. If you still see compilation errors: On Eclipse, right-click `cobigen/cobigen-eclipse` -> Maven -> Update projects.
 
 == Issues with workspace when Oomph automatic updates don't work (especially for Indian colleagues)
-Executing `eclipse-cobigen-development.bat` file will open Eclipse with all the projects automatically imported. Oomph creates 'Working Sets' and set 'Top Level Elements' pointing to that working set. For Countries where proxy restricts Oomph to execute, we see no projects imported into project explorer/Navigator. Rather than trying manual import which later can give build issues we should follow below solution.
+Executing `eclipse-cobigen-development.bat` file will open Eclipse with all the projects automatically imported. Oomph creates 'Working Sets' and sets 'Top Level Elements' pointing to that working set. For Countries where proxy restricts Oomph to execute, we see no projects imported into project explorer/Navigator. Rather than trying manual import which later can give build issues, we should follow the below solution.
 Build Issues could be like:
 
 ```
@@ -63,7 +63,7 @@ Build Issues could be like:
 ```
 
 ==== Solution
-In Eclipse, you can click the small downward arrow in the upper right corner of the Navigator/Project Explorer view and go to 'Top Level Elements' and point them to 'Projects'. This should show all the projects inside Project Explorer View. Also, Each plugin should point to respective branch.
+In Eclipse, you can click the small downward arrow in the upper right corner of the Navigator/Project Explorer view and go to 'Top Level Elements' and point them to 'Projects'. This should show all the projects inside Project Explorer View. Also, each plugin should point to the respective branch.
 
 == Issue when testing Eclipse plugin by Running as Eclipse Application.
 Error message will be like:
@@ -75,7 +75,7 @@ Error message will be like:
 ----
 
 ==== Solution
-Delete or rename the runtime-`EclipseApplication` inside workspaces folder. Re- run and try setting up workspace in that environment again. It should work!!
+Delete or rename the runtime-`EclipseApplication` inside workspaces folder. Re-run and try setting up the workspace in that environment again. It should work!!
 =======
 ```
 1) Caused by: java.lang.ClassNotFoundException: An error occurred while automatically activating bundle com.devonfw.cobigen.eclipse
@@ -91,7 +91,7 @@ org.eclipse.swtbot.swt.finder.widgets.TimeoutException: Timeout after: 15000 ms.
 ...
 at com.devonfw.cobigen.eclipse.test.common.utils.EclipseUtils.importExistingGeneralProject(EclipseUtils.java:101)
 ----
-But on the local system the build and test process works fine.
+But on the local system, the build and test process works fine.
 
 ==== Solution
-If you add an Eclipse test project, make sure that you git force add the .project file too. Otherwise the importExistingGeneralProject method will fail.
+If you add an Eclipse test project, make sure that you git force add the .project file too. Otherwise, the importExistingGeneralProject method will fail.
