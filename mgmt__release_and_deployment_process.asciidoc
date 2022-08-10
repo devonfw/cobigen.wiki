@@ -5,7 +5,7 @@ toc::[]
 
 *Updated:* This explains the manual process of releasing. We now have an automatic script that enables a fast and easy release. Please check it link:https://github.com/devonfw/cobigen/wiki/howto_Release-creation[here]
 
-Create a new issue with the following markdown contents for each release of any plugin/module containing the following tasks to be performed on release:
+Create a new issue with the following markdown contents for each release of any plugin/module containing the following tasks to be performed on the release:
 
 .*Template for release tasks (markdown)*
 ```markdown
@@ -13,10 +13,10 @@ Create a new issue with the following markdown contents for each release of any 
  **Release tasks:**
 ***1. Preparation***
 * [ ] Check running maven build on the development branch `mvn clean install`
-  * especially for eclipse plugin release run `mvn clean install -Pp2-build-mars,p2-build-stable` in cobigen-eclipse folder to run SWTBot UI tests locally. **Be patient, do not touch mouse and keyboard.**
-* [ ] Check if all tests are green and if there are no ignored ones left. As there are ignored ones, please check them if they can be removed or they only should be temporarily ignored. Potentially fix them.
-* [ ] Check/Update documentation according to changelog to be released
-  * [ ] especially update version number of module to be released [here](https://github.com/devonfw/cobigen/wiki/CobiGen)
+  * especially for eclipse plugin release run `mvn clean install -Pp2-build-mars,p2-build-stable` in cobigen-eclipse folder to run SWTBot UI tests locally. **Be patient, do not touch the mouse and keyboard.**
+* [ ] Check if all tests are green and if there are no ignored ones left. As there are ignored ones, please check if they can be removed or they only should be temporarily ignored. Potentially fix them.
+* [ ] Check/Update documentation according to the changelog to be released
+  * [ ] especially update the version number of module to be released [here](https://github.com/devonfw/cobigen/wiki/CobiGen)
   * [ ] Update the wiki submodule and commit the latest version to target the updated release version of the wiki 
     \```
     cd cobigen-documentation/cobigen.wiki
@@ -36,22 +36,22 @@ Create a new issue with the following markdown contents for each release of any 
     * [ ] document the changes in the [`ChangeLog` of the dependency tracking](https://github.com/devonfw/cobigen/wiki/mgmt_dependency-and-license-tracking).
     * [ ] create a new licensing document 
   * [ ] Perform final review of merged contents
-    * [ ] Are there any changes in a different module not corresponding to the current development branch? Try to find the cause and potentially discuss with the guy failing.
+    * [ ] Are there any changes in a different module not corresponding to the current development branch? Try to find the cause and potentially discuss it with the guy failing.
     * [ ] Any major issues, which would prevent from merging? Missing files, changes?
-    * if ok - commit (if not yet done) **but do not push** to master branch 
-    * if not - abort merge, cleanup working copy, and fix on dev branch
+    * if ok - commit (if not yet done) **but do not push** to the master branch 
+    * if not - abort merge, cleanup working copy, and fix on the dev branch
 
 ***3. Testing / Consolidation***
 * [ ] Higher component version number to release version
-* [ ] Fix snapshot versions of dependencies of all components to be released to its release versions
-* [ ] Install components locally and/or deploy to experimental update site
+* [ ] Fix snapshot versions of dependencies of all components to be released to their release versions
+* [ ] Install components locally and/or deploy them to experimental update site
 * [ ] Perform a final manual test of all issues resolved in the milestone to be released.
 * [ ] Perform integration tests
   * especially for cobigen-eclipse if cobigen internal dependencies have been changed
 
 ***4. Deployment***
 * [ ] Close eclipse IDE
-* [ ] In case of non-eclipse component (for cobigen-core, just execute first line): 
+* [ ] In case of non-eclipse component (for cobigen-core, just execute the first line): 
   \```
   mvn clean package bundle:bundle -Pp2-bundle -Dmaven.test.skip=true
   mvn install bundle:bundle -Pp2-bundle p2:site -Dmaven.test.skip=true
@@ -66,7 +66,7 @@ Create a new issue with the following markdown contents for each release of any 
 * [ ] Assure, that everything is committed and the working copy is clean
 * [ ] Create a tag according to the naming conventions
 * [ ] Push
-* [ ] Close milestone and create new release with binaries on GitHub
+* [ ] Close milestone and create a new release with binaries on GitHub
 
 ***5. Follow-up***
 * [ ] Merge master branch back to corresponding dev_ branch
@@ -85,13 +85,13 @@ Starting from a clean devonfw 3.0.0 distribution, follow the next steps to test 
 
 * Open devonfw distribution, right click on a Java entity. Click on `CobiGen -> Healtcheck`. It should:
 
-.. Throw message stating that there are no templates. It asks you to download them. If you cancel it, nothing happens. If you accept, it should say "Templates downloaded successfully".
+.. Throw a message stating that there are no templates. It asks you to download them. If you cancel it, nothing happens. If you accept, it should say "Templates downloaded successfully".
 
-.. After downloading the templates, you should see two `OK` values on _CobiGen_Templates_ and on _context.xml_.
+.. After downloading the templates, you should see two `OK` values on _CobiGen_Templates_ and _context.xml_.
 
 ... If you click on `Advanced Health Check` everything should be green.
 
-.. Now, right click again on `CobiGen -> Generate`. As you have already downloaded the templates, it should directly start loading them, without asking to download them again. 
+.. Now, right click again on `CobiGen -> Generate`. As you have already downloaded the templates, it should directly start loading them, without asking you to download them again. 
 
 .. Try to generate something. The generated files should be visible after generating.
 
@@ -103,14 +103,14 @@ Starting from a clean devonfw 3.0.0 distribution, follow the next steps to test 
 * [ ] Follow [this tutorial](https://github.com/devonfw/cobigen/wiki/mgmt__release_and_deployment_process#update-templates-feature) to start the testing phase
 
 ***2. Testing scenarios***
-* [ ] A message is thrown informing that there are no templates.
+* [ ] A message is thrown informing us that there are no templates.
 * [ ] It asks you to download templates.
 * [ ] If you cancel it, nothing happens.
 * [ ] If you accept it, a new window is shown with: Templates downloaded successfully.
 * [ ] You should see two OK values.
 * [ ] If you press on Advanced Health check, everything should be green.
 * [ ] If you try to generate, it directly reads the templates.
-* [ ] You are able to generate and you see the generated files.
+* [ ] You can generate and you see the generated files.
 
 
 ***3. Deployment***
@@ -185,9 +185,9 @@ public class EmployeeEntity {
 } 
 ```
 
-* Using the EmployeeEntity, generate increments `CRUD DAO'S, CRUD REST services, CRUD SOAP services, CRUD logic (all in one), Entity infrastructure and TO's`. After generating, follow first the following tutorial related to link:howto_ionic-client-generation#generation[Ionic Client Generation] and afterwards the link:howto_angular-client-generation#generating[Angular tutorial].
+* Using the EmployeeEntity, generate increments `CRUD DAO'S, CRUD REST services, CRUD SOAP services, CRUD logic (all in one), Entity infrastructure and TO's`. After generating, follow first the following tutorial related to link:howto_ionic-client-generation#generation[Ionic Client Generation] and afterward the link:howto_angular-client-generation#generating[Angular tutorial].
 
-* The final step before releasing should be creating an issue with the following Markdown template. If every test scenario is completed, then testing phase is over and you can release.
+* The final step before releasing should be creating an issue with the following Markdown template. If every test scenario is completed, then the testing phase is over and you can release it.
 
 ```markdown
 
@@ -197,18 +197,18 @@ public class EmployeeEntity {
 * [ ] Follow [this tutorial](https://github.com/devonfw/cobigen/wiki/mgmt__release_and_deployment_process#ionic-and-angular) to start the testing phase
 
 ***2. Testing scenarios***
-* [ ] You are able to log-in into both Ionic and Angular apps using JWT authentication.
-* [ ] You are able to log-in into Angular using CSRF authentication.
-* [ ] You are able to retrieve all the employees in both Ionic and Angular.
-* [ ] You are able to create an employee in both Ionic and Angular.
-* [ ] You are able to find an employee by any of its fields in both Ionic and Angular.
-* [ ] You are able to update an employee by any of its fields in both Ionic and Angular.
-* [ ] You are able to use [swipe functionality](https://ionicframework.com/docs/api/components/item/ItemSliding/) to update or delete an employee in Ionic.
-* [ ] You are able to use the [Ionic refresher](https://ionicframework.com/docs/api/components/refresher/Refresher/).
+* [ ] You can log-in into both Ionic and Angular apps using JWT authentication.
+* [ ] You can log-in into Angular using CSRF authentication.
+* [ ] You can retrieve all the employees in both Ionic and Angular.
+* [ ] You can create an employee in both Ionic and Angular.
+* [ ] You can find an employee by any of its fields in both Ionic and Angular.
+* [ ] You can update an employee by any of its fields in both Ionic and Angular.
+* [ ] You can use [swipe functionality](https://ionicframework.com/docs/api/components/item/ItemSliding/) to update or delete an employee in Ionic.
+* [ ] You can use the [Ionic refresher](https://ionicframework.com/docs/api/components/refresher/Refresher/).
 
 
 ***3. Deployment***
 
-If every of these test scenarios are checked out, then release process can continue.
+If every of these test scenarios is checked out, then the release process can continue.
 ```
 
