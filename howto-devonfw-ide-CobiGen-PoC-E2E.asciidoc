@@ -25,7 +25,8 @@ It will open eclipse
 
 [arabic]
 Create a project using a command from the command prompt. +
-To made it, it's necessary to open a CMD and open the folder where it's installed devonfw and launch this command under the path `_workspaces/main_`. +
+It's necessary to open a CMD and open the folder where devonfw is installed and launch the command below under the path `_workspaces/main_`. +
+Note for CobiGen developers: Create a new devonfw project for this tutorial to avoid conflicts!
 
 NOTE: To facilitate this step, you can go from your "_File Explorer_" under `*workspaces/main*` folder and with the right button of the mouse, choose "_Open devonfw CMD shell here_"
 image:images/howtos/e2e_gen/image85.png[eclipse devon]
@@ -36,7 +37,7 @@ Then launch this command from CMD:
 devon java create com.example.domain.myapp
 ----
 
-Import the project to eclipse as maven project
+Import the project to eclipse as maven project.
 image:images/howtos/e2e_gen/image14.png[eclipse devon]
 
 Click *FINISH*
@@ -86,12 +87,12 @@ image:images/howtos/e2e_gen/image65.png[SQL insert]
 *Let's create the Entity Class for the code generation*
 
 [arabic]
-Create a package ```*employeemanagement.dataaccess.api*``` under the folder _`myapp-core`_. +
+Create a package ```*employeemanagement.dataaccess.api*``` under the folder _`myapp-core` in the package `com.example.domain.myapp` under `src/main/java`_. +
 Note: It is important to follow this naming convention for CobiGen to work properly.
 
 image:images/howtos/e2e_gen/image66.png[package]
 
-Now create a `JPA` Entity class in this package
+Now create a `JPA` Entity class 'EmployeeEntity' in this package
 
 [source, java]
 ----
@@ -122,13 +123,7 @@ image:images/howtos/e2e_gen/image67.png[`getter & setter`]
 image:images/howtos/e2e_gen/image68.png[`getter & setter`]
 
 [arabic]
-Use CobiGen to generate code. Right click on `EmployeeEntity`. CobiGen -> Generate
-
-If it will ask you to download the templates, click on _update_:
-
-image:images/howtos/e2e_gen/image19.png[CobiGen generate]
-
-It will automatically download the latest version of _CobiGen_Templates_.
+Use CobiGen to generate code. First, right click on `EmployeeEntity`-> CobiGen -> Update Templates. After that, click on CobiGen -> Generate
 
 *Attention:* If you want to adapt the CobiGen_Templates, (normally this is not necessary), you will find at the end of this document (in a separate chapter) a tutorial on how to import them and adapt them!
 
@@ -233,7 +228,7 @@ For the specific employee (`GET`)
 http://localhost:8081/services/rest/employeemanagement/v1/employee/1
 ----
 
-Now download https://www.getpostman.com/apps[Postman] to test the rest services.
+Now download https://www.getpostman.com/apps[Postman] to test the rest services. You need to create an account first. Then you can click on APIs-> Import and select your project. 
 
 Once done, you have to create a `POST` Request for the LOGIN and insert in the body the JSON containing the username and password _admin_
 
